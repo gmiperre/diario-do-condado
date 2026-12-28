@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-GaNza1SFbUcp0kbuGL5eFUp0fIFUBWhHL5RO7Hjw+5g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/4SaFHLu1nZdN66CfZL3ZFsp0d1WN0clyyvRCHzWGRA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="theme-color" content="#FAF6EC" />
   <title>Diário do Condado</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgCiAgPHJlY3QgeD0iMTEiIHk9IjEwIiB3aWR0aD0iMiIgaGVpZ2h0PSI1IiBmaWxsPSIjMzQ0NzMyIiAvPgogIDxyZWN0IHg9IjYiIHk9IjciIHdpZHRoPSI1IiBoZWlnaHQ9IjMiIGZpbGw9IiM2RUE4NUMiIC8+CiAgPHJlY3QgeD0iNyIgeT0iNiIgd2lkdGg9IjMiIGhlaWdodD0iMSIgZmlsbD0iIzlCRDE4MyIgLz4KICA8cmVjdCB4PSIxMyIgeT0iNiIgd2lkdGg9IjUiIGhlaWdodD0iMyIgZmlsbD0iIzZFQTg1QyIgLz4KICA8cmVjdCB4PSIxNCIgeT0iNSIgd2lkdGg9IjMiIGhlaWdodD0iMSIgZmlsbD0iIzlCRDE4MyIgLz4KICA8cmVjdCB4PSI3IiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjIiIGZpbGw9IiM5MTQ5MzkiIC8+CiAgPHJlY3QgeD0iOCIgeT0iMTYiIHdpZHRoPSI4IiBoZWlnaHQ9IjQiIGZpbGw9IiNCNDYyNEUiIC8+CiAgPHJlY3QgeD0iOCIgeT0iMjAiIHdpZHRoPSI4IiBoZWlnaHQ9IjEiIGZpbGw9IiMyOTJCMjQiIC8+Cjwvc3ZnPg==" type="image/svg+xml">
@@ -8394,7 +8394,7 @@ function buildNav() {
   nav.querySelectorAll('[data-route]').forEach((b) => b.addEventListener('click', () => navigate(b.dataset.route)));
 
   const bottom = document.getElementById('bottom-nav');
-  const bottomRoutes = ROUTES.filter((r) => r.id !== 'dados' && r.nav !== false);
+  const bottomRoutes = ROUTES.filter((r) => r.nav !== false);
   bottom.style.gridTemplateColumns = `repeat(${bottomRoutes.length}, 1fr)`;
   bottom.innerHTML = bottomRoutes
     .map((r) => `<button type="button" data-route="${r.id}">${icon(r.icon)}<span>${r.label}</span></button>`)
