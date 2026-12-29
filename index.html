@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- Diário do Condado · versão 7 · arquivo único (HTML + CSS + JS). Sem dependências externas. -->
+<!-- Diário do Condado · versão 8 · arquivo único (HTML + CSS + JS). Sem dependências externas. -->
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-5rx6zfSsRP9sGFsQLjh/YpZ7AWpRZ9s5ztqPM83l//4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-wiioXkT0VAUNsRjKGZj8qZlWCuyt3N+l28A0cT7yt+Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="theme-color" content="#FAF6EC" />
   <title>Diário do Condado</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgCiAgPHJlY3QgeD0iMTEiIHk9IjEwIiB3aWR0aD0iMiIgaGVpZ2h0PSI1IiBmaWxsPSIjMzQ0NzMyIiAvPgogIDxyZWN0IHg9IjYiIHk9IjciIHdpZHRoPSI1IiBoZWlnaHQ9IjMiIGZpbGw9IiM2RUE4NUMiIC8+CiAgPHJlY3QgeD0iNyIgeT0iNiIgd2lkdGg9IjMiIGhlaWdodD0iMSIgZmlsbD0iIzlCRDE4MyIgLz4KICA8cmVjdCB4PSIxMyIgeT0iNiIgd2lkdGg9IjUiIGhlaWdodD0iMyIgZmlsbD0iIzZFQTg1QyIgLz4KICA8cmVjdCB4PSIxNCIgeT0iNSIgd2lkdGg9IjMiIGhlaWdodD0iMSIgZmlsbD0iIzlCRDE4MyIgLz4KICA8cmVjdCB4PSI3IiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjIiIGZpbGw9IiM5MTQ5MzkiIC8+CiAgPHJlY3QgeD0iOCIgeT0iMTYiIHdpZHRoPSI4IiBoZWlnaHQ9IjQiIGZpbGw9IiNCNDYyNEUiIC8+CiAgPHJlY3QgeD0iOCIgeT0iMjAiIHdpZHRoPSI4IiBoZWlnaHQ9IjEiIGZpbGw9IiMyOTJCMjQiIC8+Cjwvc3ZnPg==" type="image/svg+xml">
@@ -1479,6 +1479,119 @@ details.fold > summary { padding: .95rem 1.05rem; }
   .guidance-box { flex-direction: column; align-items: stretch; }
   .guidance-box .btn { align-self: flex-start; }
 }
+
+/* =========================================================
+   v8 — A Jornada
+   Mapa em pixel art da gestação até o parto.
+   ========================================================= */
+
+/* entrada no Hoje */
+.journey-entry {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  gap: .8rem 1.4rem; align-items: center;
+  background-image: linear-gradient(120deg, #FFFEFA 0%, var(--surface) 45%, #F8F1E0 100%);
+}
+.journey-entry h3 { margin: .1rem 0 .25rem; font-size: 1.32rem; }
+.journey-entry .je-copy { min-width: 0; }
+.journey-entry .je-strip { min-width: 0; }
+.jy-strip-svg { display: block; width: 100%; height: auto; }
+.je-strip { background: linear-gradient(180deg, #FFFDF7, #F6EFDE); border: 1px solid var(--line); border-radius: var(--r-sm); padding: .3rem .55rem; }
+.journey-entry .btn { margin-top: .7rem; }
+
+/* tela */
+.jy-layout { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+#view-root .card.jy-map-card { padding: .6rem .6rem .35rem; }
+.jy-map-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .3rem .4rem .35rem; flex-wrap: wrap; }
+.jy-map-head .eyebrow { margin: 0; }
+.jy-keys { display: flex; gap: .7rem; flex-wrap: wrap; }
+.jy-key { display: inline-flex; align-items: center; gap: .3rem; font-size: .7rem; font-weight: 600; color: var(--ink-faint); letter-spacing: .02em; }
+.jy-key i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.jy-key .k-done { background: var(--moss); }
+.jy-key .k-next { background: #FFFDF7; border: 2px solid var(--gold); }
+.jy-key .k-future { background: #F5EEDD; border: 1.5px dashed var(--line-strong); }
+.jy-svg { display: block; width: 100%; height: auto; border-radius: 14px; }
+.jy-hint { margin: .45rem .45rem .2rem; font-size: .78rem; color: var(--ink-faint); }
+
+.jy-node { cursor: pointer; }
+.jy-node:focus { outline: none; }
+.jy-node:focus-visible .jy-disc { stroke: var(--focus); stroke-width: 3; }
+.jy-node .jy-disc { transition: stroke-width .15s ease, fill .2s ease; }
+.jy-node:hover .jy-disc { stroke-width: 2.8; }
+.jy-label {
+  font-family: var(--font-sans); font-size: 10.1px; font-weight: 600;
+  fill: var(--ink-faint); letter-spacing: .01em; pointer-events: none;
+}
+.jy-node.is-done .jy-label { fill: var(--ink-soft); }
+.jy-node.is-next .jy-label { fill: #8C6A2E; font-weight: 700; }
+.jy-node.is-selected .jy-label { fill: var(--clay); font-weight: 700; }
+.jy-node.is-next .jy-halo { animation: jyPulse 3.4s ease-in-out infinite; }
+.jy-node.is-done .jy-halo { animation: jyGlow 6s ease-in-out infinite; }
+@keyframes jyPulse { 0%, 100% { opacity: .35; } 50% { opacity: .85; } }
+@keyframes jyGlow { 0%, 100% { opacity: .6; } 50% { opacity: .95; } }
+.jy-cloud { opacity: .85; }
+.jy-twinkle { animation: jyTwinkle 5s ease-in-out infinite; }
+@keyframes jyTwinkle { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+
+/* painel do marco */
+.jy-detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .7rem; }
+.jy-detail-head h3 { margin: .1rem 0 .2rem; font-size: 1.34rem; }
+.jy-detail-head .badge { flex: none; margin-top: .1rem; }
+.jy-detail-text { margin: .1rem 0 .75rem; color: var(--ink-soft); font-size: .93rem; }
+.jy-box {
+  display: flex; gap: .5rem; align-items: flex-start;
+  background: var(--gold-tint); border: 1px solid #E9D6B0; color: #7A5719;
+  border-radius: var(--r-sm); padding: .55rem .7rem; font-size: .87rem; line-height: 1.4;
+}
+.jy-box svg { width: 15px; height: 15px; flex: none; margin-top: .12rem; }
+.jy-box.is-done { background: var(--ok-tint); border-color: #CBE0CB; color: #2F5436; }
+.jy-pager { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .95rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.jy-pager .btn[disabled] { opacity: .35; cursor: default; }
+.jy-count { font-family: var(--font-num); font-size: .78rem; font-weight: 700; color: var(--ink-soft); }
+.jy-stat-small { font-size: .72rem; font-weight: 600; color: var(--ink-soft); letter-spacing: 0; }
+.stat-val.is-text { font-family: var(--font-serif); font-size: 1.06rem; line-height: 1.25; letter-spacing: -.01em; }
+
+/* trilha em lista */
+.jy-trail { list-style: none; margin: .2rem 0 .3rem; padding: 0; columns: 2; column-gap: 1.6rem; }
+.jy-trail li { break-inside: avoid; display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: .55rem; padding: .5rem 0; border-bottom: 1px dashed var(--line); }
+.jy-trail li:last-child { border-bottom: none; }
+.jy-dot { width: 9px; height: 9px; border-radius: 50%; margin-top: .38rem; background: #F5EEDD; border: 1.5px dashed var(--line-strong); }
+.jy-trail li.is-done .jy-dot { background: var(--moss); border: 1.5px solid var(--moss); }
+.jy-trail li.is-next .jy-dot { background: #FFFDF7; border: 2px solid var(--gold); box-shadow: 0 0 0 3px var(--gold-tint); }
+.jy-row-title { margin: 0; font-size: .92rem; font-weight: 600; color: var(--ink); }
+.jy-trail li.is-future .jy-row-title { color: var(--ink-soft); font-weight: 500; }
+.jy-row-sub { margin: .08rem 0 0; font-size: .8rem; color: var(--ink-faint); line-height: 1.35; }
+.jy-trail li.is-next .jy-row-sub { color: #8C6A2E; }
+.jy-week {
+  font-size: .64rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--ink-faint); margin-left: .4rem; white-space: nowrap;
+}
+.jy-note { margin: .9rem 0 0; padding-top: .7rem; border-top: 1px solid var(--line); font-size: .79rem; }
+
+@media (max-width: 980px) {
+  .jy-layout { grid-template-columns: minmax(0, 1fr); }
+  #view-root .card.jy-map-card { max-width: 520px; margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 780px) {
+  .journey-entry { grid-template-columns: minmax(0, 1fr); }
+  .jy-trail { columns: 1; }
+}
+@media (max-width: 560px) {
+  .jy-detail-head h3 { font-size: 1.2rem; }
+  .jy-keys { gap: .5rem; }
+  .jy-key { font-size: .66rem; }
+  #view-root .card.jy-map-card { padding: .45rem .45rem .3rem; }
+  .jy-stats { gap: .55rem; }
+  .jy-stats .stat { padding: .7rem .8rem .65rem; }
+  .jy-stats .stat-note { display: none; }
+  .jy-stats .stat-val { font-size: 1.32rem; }
+  .jy-stats .stat-val.is-text { font-size: .96rem; }
+}
+@media (max-width: 380px) {
+  .jy-stats .stat-label { font-size: .58rem; letter-spacing: .07em; }
+  .jy-stats .stat-val { font-size: 1.16rem; }
+  .jy-stats .stat-val.is-text { font-size: .88rem; }
+  .jy-map-head .eyebrow { font-size: .62rem; }
+}
 </style>
 </head>
 <body>
@@ -2119,7 +2232,7 @@ const DEFAULT_LIST_SECTIONS = [
 function defaultListSections() {
   return DEFAULT_LIST_SECTIONS.map((s) => ({ ...s }));
 }
-const SCHEMA_VERSION = 7;
+const SCHEMA_VERSION = 8;
 
 const ENXOVAL_CATEGORIES = [
   'Roupas e acessórios',
@@ -2759,7 +2872,7 @@ function icon(name, cls = '') {
   return `<svg viewBox="0 0 24 24" aria-hidden="true" class="${cls}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 }
 
-return { icon };
+return { icon, paths: P };
 })();
 __m['js/charts.js'] = (function () {
 const { escapeHtml } = __m['js/components.js'];
@@ -3454,6 +3567,207 @@ function formatWeight([a, b]) {
 
 return { formatLength, formatWeight, pixelArt, weekInfo };
 })();
+__m['js/journey.js'] = (function () {
+/* A Jornada — marcos do caminho até o parto.
+   Cada marco acende pelo tempo (semana gestacional) ou pelo preparo real
+   (enxoval, plano de parto, mala). O app só lê o que já está registrado. */
+const { calculateGestationalAge, todayLocalISO, formatDateBR, addDaysISO, getItemQuantities, enxovalProgress, plural } = __m['js/calculations.js'];
+
+const MILESTONES = [
+  { id: 'descoberta', kind: 'tempo', week: 6, icon: 'sparkle', short: 'Descoberta', title: 'A descoberta',
+    text: 'O primeiro sinal de que a família ia crescer.' },
+  { id: 'ultrassom', kind: 'tempo', week: 8, icon: 'heart', short: 'Ultrassom', title: 'Primeiro ultrassom',
+    text: 'A primeira imagem, e o coração batendo na tela.' },
+  { id: 'chute', kind: 'tempo', week: 18, icon: 'baby', short: '1º chute', title: 'O primeiro chute',
+    text: 'O movimento que muda o dia inteiro.' },
+  { id: 'metade', kind: 'tempo', week: 20, icon: 'map', short: 'Metade', title: 'Metade do caminho',
+    text: '20 de 40 semanas. Daqui para frente a barriga cresce rápido.' },
+  { id: 'terceiro', kind: 'tempo', week: 28, icon: 'calendar', short: '3º trimestre', title: 'Terceiro trimestre',
+    text: 'A contagem regressiva começa a aparecer na rotina de vocês.' },
+  { id: 'enxoval-essencial', kind: 'preparo', icon: 'basket', short: 'Enxoval', title: 'Enxoval essencial',
+    text: 'Tudo o que não pode faltar nos primeiros dias, sem o que pode esperar.' },
+  { id: 'plano', kind: 'preparo', icon: 'note', short: 'Plano de parto', title: 'Plano de parto',
+    text: 'Maternidade, caminho, telefones e quem avisar primeiro.' },
+  { id: 'enxoval-completo', kind: 'preparo', icon: 'grid', short: 'Enxoval completo', title: 'Enxoval completo',
+    text: 'A lista inteira resolvida, inclusive o que podia esperar.' },
+  { id: 'mala', kind: 'preparo', icon: 'list', short: 'Mala', title: 'Mala conferida',
+    text: 'O que não pode ficar de fora, conferido item por item.' },
+  { id: 'reta', kind: 'tempo', week: 36, icon: 'clock', short: 'Reta final', title: 'Reta final',
+    text: 'Consultas mais próximas e o caminho até a maternidade na ponta da língua.' },
+  { id: 'termo', kind: 'tempo', week: 37, icon: 'star', short: 'A termo', title: 'Bebê a termo',
+    text: 'A partir daqui o bebê pode chegar a qualquer momento.' },
+  { id: 'chegada', kind: 'tempo', week: 40, icon: 'home', short: 'Chegada', title: 'A chegada',
+    text: 'O dia em que o Condado ganha mais um morador.' },
+];
+
+const PLAN_FIELDS = [
+  ['maternity', 'maternidade'],
+  ['address', 'endereço'],
+  ['route', 'caminho'],
+  ['firstCall', 'quem avisar primeiro'],
+  ['teamPhone', 'telefone da equipe'],
+  ['maternityPhone', 'telefone da maternidade'],
+];
+
+function essentialsProgress(state) {
+  const essentials = (Array.isArray(state.enxovalItems) ? state.enxovalItems : []).filter((i) => i && i.priority !== 'Pode esperar');
+  let planned = 0; let met = 0; let missing = 0; let itemsMissing = 0;
+  for (const item of essentials) {
+    const q = getItemQuantities(item);
+    planned += q.plannedQty;
+    met += q.metQty;
+    missing += q.missingQty;
+    if (q.missingQty > 0) itemsMissing += 1;
+  }
+  return { planned, met, missing, items: essentials.length, itemsMissing, pct: planned ? Math.round((met / planned) * 100) : 0 };
+}
+
+function planProgress(state) {
+  const bp = state.birthPlan || {};
+  const filledKeys = PLAN_FIELDS.filter(([key]) => String(bp[key] || '').trim());
+  const missing = PLAN_FIELDS.filter(([key]) => !String(bp[key] || '').trim()).map(([, label]) => label);
+  const phones = ['teamPhone', 'maternityPhone'].filter((key) => String(bp[key] || '').trim());
+  const done = ['maternity', 'address', 'route', 'firstCall'].every((key) => String(bp[key] || '').trim()) && phones.length > 0;
+  return { total: PLAN_FIELDS.length, filled: filledKeys.length, missing, done };
+}
+
+function bagProgress(state) {
+  const bag = Array.isArray((state.birthPlan || {}).bag) ? state.birthPlan.bag : [];
+  const done = bag.filter((b) => b && b.done).length;
+  return { total: bag.length, done, complete: bag.length >= 3 && done === bag.length };
+}
+
+function buildJourney(state, todayISO = todayLocalISO()) {
+  const ga = calculateGestationalAge(state.gestationRef, todayISO);
+  const ess = essentialsProgress(state);
+  const all = enxovalProgress(state);
+  const plan = planProgress(state);
+  const bag = bagProgress(state);
+  const movements = (Array.isArray(state.movements) ? state.movements : [])
+    .filter((m) => m && /^\d{4}-\d{2}-\d{2}$/.test(m.date || ''))
+    .sort((a, b) => `${a.date}${a.time || ''}`.localeCompare(`${b.date}${b.time || ''}`));
+  const firstMovement = movements[0] || null;
+  const exams = (Array.isArray(state.prenatalAppointments) ? state.prenatalAppointments : [])
+    .filter((a) => a && a.kind === 'exame' && a.status === 'Realizado' && a.date)
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const firstExam = exams[0] || null;
+
+  const list = MILESTONES.map((m, index) => {
+    let done = false; let missing = ''; let sub = ''; let progress = null;
+    if (m.kind === 'tempo') {
+      if (!ga) {
+        missing = 'Falta a data da gestação para este marco acender.';
+      } else if (ga.weeks >= m.week) {
+        done = true;
+        const ref = state.gestationRef || {};
+        const offset = m.week * 7 - ((ref.weeks || 0) * 7 + (ref.days || 0));
+        sub = ref.date ? `Chegou em ${formatDateBR(addDaysISO(ref.date, offset))}` : `Acendeu na semana ${m.week}`;
+      } else {
+        const rem = m.week * 7 - ga.totalDays;
+        const w = Math.floor(rem / 7);
+        const d = rem % 7;
+        missing = `Faltam ${w} ${w === 1 ? 'semana' : 'semanas'}${d ? ` e ${d} ${d === 1 ? 'dia' : 'dias'}` : ''} — acende na semana ${m.week}.`;
+      }
+      if (m.id === 'chute' && firstMovement) sub = `Primeiro registro em ${formatDateBR(firstMovement.date)}`;
+      if (m.id === 'ultrassom' && firstExam) sub = `Registrado: ${firstExam.title || 'exame'} em ${formatDateBR(firstExam.date)}`;
+    } else if (m.id === 'enxoval-essencial') {
+      if (ess.items === 0) missing = 'A lista do enxoval está vazia.';
+      else if (ess.missing === 0) { done = true; sub = `${plural(ess.items, 'item essencial completo', 'itens essenciais completos')}`; }
+      else missing = `Faltam ${plural(ess.missing, 'peça', 'peças')} em ${plural(ess.itemsMissing, 'item essencial', 'itens essenciais')}.`;
+      progress = { pct: ess.pct, label: `${ess.pct}% do essencial` };
+    } else if (m.id === 'enxoval-completo') {
+      if (all.planned === 0) missing = 'A lista do enxoval está vazia.';
+      else if (all.missing === 0) { done = true; sub = `${plural(all.planned, 'peça na lista', 'peças na lista')}`; }
+      else missing = `Faltam ${plural(all.missing, 'peça', 'peças')} em ${plural(all.items - all.done, 'item', 'itens')}.`;
+      progress = { pct: all.pct, label: `${all.pct}% do enxoval` };
+    } else if (m.id === 'plano') {
+      if (plan.done) { done = true; sub = `${plan.filled} de ${plan.total} campos preenchidos`; }
+      else if (plan.filled === 0) missing = 'O plano está em branco: comece pela maternidade.';
+      else missing = `Falta preencher: ${plan.missing.join(', ')}.`;
+      progress = { pct: Math.round((plan.filled / plan.total) * 100), label: `${plan.filled} de ${plan.total} campos` };
+    } else if (m.id === 'mala') {
+      if (bag.total === 0) missing = 'A lista da mala está vazia: comece pelo essencial.';
+      else if (bag.complete) { done = true; sub = `${bag.done} de ${bag.total} itens conferidos`; }
+      else if (bag.done === bag.total) missing = `A lista tem só ${plural(bag.total, 'item', 'itens')}. Acrescente o resto do essencial e confira.`;
+      else missing = `Faltam ${bag.total - bag.done} de ${bag.total} itens para conferir.`;
+      progress = bag.total ? { pct: Math.round((bag.done / bag.total) * 100), label: `${bag.done} de ${bag.total} conferidos` } : null;
+    }
+    return { ...m, index, done, missing, sub, progress, status: done ? 'done' : 'future' };
+  });
+
+  const nextIndex = list.findIndex((m) => !m.done);
+  if (nextIndex >= 0) list[nextIndex].status = 'next';
+  const done = list.filter((m) => m.done).length;
+
+  return {
+    ga,
+    list,
+    done,
+    total: list.length,
+    pct: Math.round((done / list.length) * 100),
+    next: nextIndex >= 0 ? list[nextIndex] : null,
+    hasGestation: Boolean(ga),
+    weekLabel: ga ? `${ga.weeks} sem ${ga.days} d` : '',
+    ess,
+    all,
+    plan,
+    bag,
+  };
+}
+
+/* Caminho suave (Catmull-Rom) que passa por todos os marcos. */
+function trailPath(points) {
+  if (!Array.isArray(points) || points.length < 2) return '';
+  const p = [points[0], ...points, points[points.length - 1]];
+  let d = `M${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const p0 = p[i]; const p1 = p[i + 1]; const p2 = p[i + 2]; const p3 = p[i + 3];
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+
+/* Fração do caminho já percorrida (0 a 1), pelo último marco aceso. */
+function litFraction(journey) {
+  const n = journey.list.length;
+  const frontier = journey.list.findIndex((m) => !m.done);
+  if (frontier < 0) return 1;
+  if (frontier === 0) return 0;
+  return (frontier - 1) / (n - 1);
+}
+
+/* Tira horizontal compacta usada no Hoje: a mesma trilha, sem rótulos. */
+function stripSvg(journey) {
+  const W = 320; const H = 62;
+  const n = journey.list.length;
+  const pad = 18;
+  const step = (W - pad * 2) / (n - 1);
+  const points = journey.list.map((m, i) => [pad + i * step, 34 + Math.sin(i * 0.85) * 10]);
+  const d = trailPath(points);
+  const frac = litFraction(journey);
+  const dots = journey.list.map((m, i) => {
+    const [x, y] = points[i];
+    const st = m.status;
+    const r = st === 'next' ? 5.6 : st === 'done' ? 4.6 : 3.8;
+    const fill = st === 'done' ? '#2E4A33' : st === 'next' ? '#FFFDF7' : '#F1E7D3';
+    const stroke = st === 'done' ? '#2E4A33' : st === 'next' ? '#B98B3F' : '#C8B99C';
+    const sw = st === 'next' ? 2.6 : 1.3;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="jy-strip-svg" aria-hidden="true" focusable="false">
+    <path d="${d}" fill="none" stroke="#E9DEC6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d}" pathLength="100" fill="none" stroke="#3D6244" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="${(frac * 100).toFixed(2)} 100"/>
+    ${dots}
+  </svg>`;
+}
+
+return { MILESTONES, buildJourney, litFraction, stripSvg, trailPath };
+})();
+
 __m['js/views/today.js'] = (function () {
 const { calculateGestationalAge, todayLocalISO, formatDateBR, formatDuration, formatBRL, routineDaySummary, routineRangeSeries, careDay, waterTotalMl, careRange, glucoseSeries, glucoseStats, enxovalProgress, vaccineSummary, sleepMinutesOf, formatRelativeDay, litersLabel, plural } = __m['js/calculations.js'];
 const { escapeHtml: esc, openModal, toast } = __m['js/components.js'];
@@ -3461,6 +3775,7 @@ const { icon } = __m['js/icons.js'];
 const { ring, barChart } = __m['js/charts.js'];
 const { addWater, quickLog, startSleep, stopSleep, sleepElapsedMinutes } = __m['js/actions.js'];
 const { weekInfo, pixelArt, formatLength, formatWeight } = __m['js/weeks.js'];
+const { buildJourney, stripSvg } = __m['js/journey.js'];
 
 
 
@@ -3540,6 +3855,21 @@ function renderTodayView(root, ctx) {
         ${ga ? ring(weekPct, `${weekPct}%`) : `<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgCiAgPHJlY3QgeD0iNyIgeT0iNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjIiIGZpbGw9IiMyOTJCMjQiIC8+CiAgPHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjciIGZpbGw9IiMyOTJCMjQiIC8+CiAgPHJlY3QgeD0iNyIgeT0iNSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjciIGZpbGw9IiNGNENGQTgiIC8+CiAgPHJlY3QgeD0iOCIgeT0iNCIgd2lkdGg9IjgiIGhlaWdodD0iMiIgZmlsbD0iIzdENUEzQiIgLz4KICA8cmVjdCB4PSIxMCIgeT0iMyIgd2lkdGg9IjQiIGhlaWdodD0iMiIgZmlsbD0iIzdENUEzQiIgLz4KICAKICA8cmVjdCB4PSI5IiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIyIiBmaWxsPSIjMjkyQjI0IiAvPgogIDxyZWN0IHg9IjE0IiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIyIiBmaWxsPSIjMjkyQjI0IiAvPgogIDxyZWN0IHg9IjgiIHk9IjEwIiB3aWR0aD0iMiIgaGVpZ2h0PSIxIiBmaWxsPSIjRTM5QThCIiAvPgogIDxyZWN0IHg9IjE0IiB5PSIxMCIgd2lkdGg9IjIiIGhlaWdodD0iMSIgZmlsbD0iI0UzOUE4QiIgLz4KICA8cmVjdCB4PSIxMSIgeT0iMTAiIHdpZHRoPSIyIiBoZWlnaHQ9IjEiIGZpbGw9IiM5MTQ5MzkiIC8+CiAgCiAgPHJlY3QgeD0iNSIgeT0iMTIiIHdpZHRoPSIxNCIgaGVpZ2h0PSI4IiBmaWxsPSIjMjkyQjI0IiAvPgogIDxyZWN0IHg9IjYiIHk9IjEzIiB3aWR0aD0iMTIiIGhlaWdodD0iNiIgZmlsbD0iIzZGOUE3MyIgLz4KICA8cmVjdCB4PSI2IiB5PSIxMyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjIiIGZpbGw9IiM5Q0M0OUEiIC8+CiAgPHJlY3QgeD0iOCIgeT0iMTUiIHdpZHRoPSI4IiBoZWlnaHQ9IjEiIGZpbGw9IiM0RDczNTIiIC8+CiAgPHJlY3QgeD0iNyIgeT0iMjAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxIiBmaWxsPSIjMjkyQjI0IiAvPgo8L3N2Zz4=" alt="" class="sprite sprite-lg" />`}
       </div>
     </section>
+
+    ${(() => {
+      const journey = buildJourney(state, today);
+      return `<section class="card journey-entry">
+        <div class="je-copy">
+          <p class="eyebrow">A Jornada</p>
+          <h3>${journey.done} de ${journey.total} marcos acesos</h3>
+          <p class="help-text">${journey.next
+            ? `Próximo: <strong>${esc(journey.next.title)}</strong>${journey.next.missing ? ` · ${esc(journey.next.missing)}` : ''}`
+            : 'Todos os marcos acesos. O caminho está completo.'}</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-journey">${icon('map')} Abrir o mapa</button>
+        </div>
+        <div class="je-strip">${stripSvg(journey)}</div>
+      </section>`;
+    })()}
 
     ${(() => {
       const info = ga ? weekInfo(ga.weeks) : null;
@@ -3629,6 +3959,7 @@ function renderTodayView(root, ctx) {
   `;
 
   root.querySelector('#btn-gestation').onclick = () => openGestationModal(ctx);
+  root.querySelector('#btn-journey').onclick = () => ctx.navigate('jornada');
   root.querySelector('#btn-consulta').onclick = () => ctx.navigate('consulta');
   root.querySelectorAll('[data-go]').forEach((b) => {
     b.onclick = () => ctx.navigate(b.dataset.go, b.dataset.section);
@@ -6866,7 +7197,7 @@ function renderSettingsView(root, ctx) {
         <h3>Baixar backup</h3>
         <p class="help-text">Um arquivo JSON com todo o diário. Ele pode conter dados privados sobre a gestação, a rotina e as compras: guarde em local privado.</p>
         <button type="button" class="btn btn-primary" id="btn-export">${icon('download')} Baixar backup JSON</button>
-        <p class="help-text" style="margin-top:.5rem">Versão do formato: ${SCHEMA_VERSION}. Backups das versões 3 a 6 continuam aceitos.</p>
+        <p class="help-text" style="margin-top:.5rem">Versão do formato: ${SCHEMA_VERSION}. Backups das versões 3 a 7 continuam aceitos.</p>
       </section>
 
       <section class="card">
@@ -7658,6 +7989,390 @@ function openMemoryModal(ctx, existing) {
 
 return { renderMemoriasView };
 })();
+__m['js/views/jornada.js'] = (function () {
+/* A Jornada — mapa em pixel art do caminho até o parto.
+   Lê só os dados que já estão no diário: semana gestacional, enxoval, plano e mala. */
+const { buildJourney, litFraction, trailPath } = __m['js/journey.js'];
+const { todayLocalISO } = __m['js/calculations.js'];
+const { escapeHtml: esc } = __m['js/components.js'];
+const { icon, paths: ICON_PATHS } = __m['js/icons.js'];
+const { openGestationModal } = __m['js/views/today.js'];
+
+const MAP_W = 360;
+const MAP_H = 676;
+
+/* Posição de cada marco: [x, y, lado do rótulo] (1 direita, -1 esquerda, 0 embaixo).
+   A trilha sobe da casa (descoberta) até o castelo (chegada). */
+const POS = [
+  [130, 620, 0], [182, 586, 1], [226, 550, 1], [250, 508, 1], [240, 466, -1], [206, 428, -1],
+  [168, 390, -1], [142, 350, -1], [146, 306, 1], [178, 268, 1], [214, 230, 1], [228, 176, 0],
+];
+
+/* ---------- pixel art ---------- */
+const PAL = {
+  r: '#A65A43', R: '#8C4634', c: '#F5EAD4', d: '#7A5A3A', g: '#E9C559', s: '#C9BB9E',
+  k: '#5E7355', w: '#F3E7CE', y: '#D8AE6B', p: '#7A5A3A',
+  T: '#7FA05F', t: '#5D7A45', b: '#8A6B4A', G: '#A9C08C', f: '#C0795F', W: '#FCF9F2',
+};
+
+const ART = {
+  house: [
+    '....rrrr....',
+    '...rrrrrr...',
+    '..rrrrrrrr..',
+    '.rrrrrrrrrr.',
+    '..RRRRRRRR..',
+    '.cccccccccc.',
+    '.ccggccggcc.',
+    '.ccggccggcc.',
+    '.ccccddcccc.',
+    '.ssssssssss.',
+  ],
+  castle: [
+    '......yy......',
+    '......pp......',
+    '..k...pp...k..',
+    '.kkk.kkkk.kkk.',
+    '.kkkkkkkkkkkk.',
+    '.kkkwkkkkwkkk.',
+    '.kkkkkkkkkkkk.',
+    '.kkkddddddkkk.',
+    '.kkkddddddkkk.',
+    '.kkkddddddkkk.',
+    '.kkkkkkkkkkkk.',
+    '.ssssssssssss.',
+  ],
+  tree: [
+    '...T...',
+    '..TtT..',
+    '.TTTtT.',
+    '.TTTtT.',
+    '..tbt..',
+    '...b...',
+    '...b...',
+  ],
+  bush: ['.GGG.', 'GGGGG', '.GGG.'],
+  cloud: ['..WWW....', '.WWWWWW..', 'WWWWWWWW.', '.WWWWWW..'],
+  flower: ['.f.', 'fff', '.G.'],
+  star: ['.y.', 'yyy', '.y.'],
+};
+
+function sprite(rows, px, ox, oy, cls = '') {
+  let out = '';
+  rows.forEach((row, y) => {
+    let x = 0;
+    while (x < row.length) {
+      const ch = row[x];
+      if (ch === '.' || !PAL[ch]) { x += 1; continue; }
+      let run = 1;
+      while (x + run < row.length && row[x + run] === ch) run += 1;
+      out += `<rect x="${(ox + x * px).toFixed(1)}" y="${(oy + y * px).toFixed(1)}" width="${run * px}" height="${px}" fill="${PAL[ch]}"/>`;
+      x += run;
+    }
+  });
+  return `<g class="jy-sprite ${cls}" aria-hidden="true" shape-rendering="crispEdges">${out}</g>`;
+}
+
+function decor(rows, px, cx, cy, cls = '') {
+  const w = rows[0].length * px;
+  const h = rows.length * px;
+  return sprite(rows, px, cx - w / 2, cy - h / 2, cls);
+}
+
+/* ---------- marcos no mapa ---------- */
+function medallion(m, x, y, side, selected) {
+  const done = m.status === 'done';
+  const next = m.status === 'next';
+  const fill = done ? '#2E4A33' : next ? '#FFFDF7' : '#F6EFE0';
+  const stroke = done ? '#24402A' : next ? '#B98B3F' : '#C6B79C';
+  const ink = done ? '#F7F3E5' : next ? '#8C6A2E' : '#ABA28E';
+  const label = `${m.title} — ${done ? 'aceso' : next ? 'próximo marco' : 'ainda não aceso'}`;
+  const anchor = side < 0 ? 'end' : 'start';
+  const lx = x + side * 27;
+  return `<g class="jy-node is-${m.status}${selected ? ' is-selected' : ''}" data-jy="${m.id}" tabindex="0" role="button" aria-label="${esc(label)}">
+    ${done || next ? `<circle class="jy-halo" cx="${x}" cy="${y}" r="24" fill="${done ? '#E7EFE3' : '#F7EDD8'}" opacity="${done ? '.7' : '.85'}"/>` : ''}
+    ${selected ? `<circle cx="${x}" cy="${y}" r="21.5" fill="none" stroke="#A65A43" stroke-width="1.3" stroke-dasharray="2.5 3.5" opacity=".8"/>` : ''}
+    <circle class="jy-hit" cx="${x}" cy="${y}" r="21" fill="transparent"/>
+    <circle class="jy-disc" cx="${x}" cy="${y}" r="16.5" fill="${fill}" stroke="${stroke}" stroke-width="${done ? 2 : 1.5}" ${m.status === 'future' ? 'stroke-dasharray="3 3.4"' : ''}/>
+    <svg x="${x - 8.5}" y="${y - 8.5}" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="${ink}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[m.icon] || ''}</svg>
+    <text class="jy-label" x="${lx}" y="${y + 3.4}" text-anchor="${anchor}">${esc(m.short)}</text>
+  </g>`;
+}
+
+function landmark(m, x, y, selected) {
+  const done = m.status === 'done';
+  const next = m.status === 'next';
+  const isCastle = m.id === 'chegada';
+  const rows = ART[isCastle ? 'castle' : 'house'];
+  const px = 4;
+  const w = rows[0].length * px;
+  const h = rows.length * px;
+  const label = `${m.title} — ${done ? 'aceso' : next ? 'próximo marco' : 'ainda não aceso'}`;
+  const labelY = isCastle ? y - h / 2 - 9 : y + h / 2 + 15;
+  return `<g class="jy-node jy-landmark is-${m.status}${selected ? ' is-selected' : ''}" data-jy="${m.id}" tabindex="0" role="button" aria-label="${esc(label)}">
+    ${done || next ? `<ellipse cx="${x}" cy="${y + h / 2 - 3}" rx="${w / 2 + 10}" ry="8" fill="${done ? '#DCE8D6' : '#F5E9CE'}"/>` : ''}
+    ${selected ? `<rect x="${x - w / 2 - 6}" y="${y - h / 2 - 6}" width="${w + 12}" height="${h + 12}" rx="10" fill="none" stroke="#A65A43" stroke-width="1.3" stroke-dasharray="2.5 3.5" opacity=".8"/>` : ''}
+    <rect x="${x - w / 2 - 4}" y="${y - h / 2 - 4}" width="${w + 8}" height="${h + 8}" fill="transparent"/>
+    <g opacity="${done || next ? 1 : '.62'}">${sprite(rows, px, x - w / 2, y - h / 2)}</g>
+    <text class="jy-label" x="${x}" y="${labelY}" text-anchor="middle">${esc(m.short)}</text>
+  </g>`;
+}
+
+/* ---------- mapa ---------- */
+function mapSvg(journey) {
+  const pts = journey.list.map((m, i) => POS[i]);
+  const d = trailPath(pts);
+  const frac = litFraction(journey);
+
+  const contours = [
+    'M-8 588 C 52 570, 104 602, 168 584 S 300 548, 372 566',
+    'M-8 404 C 60 386, 118 418, 182 400 S 306 364, 372 382',
+    'M-8 232 C 56 214, 116 246, 180 228 S 304 192, 372 210',
+  ].map((p) => `<path d="${p}" fill="none" stroke="#E8DCC4" stroke-width="1" stroke-dasharray="1 8" stroke-linecap="round"/>`).join('');
+
+  const trees = [
+    [34, 598, 3], [326, 584, 3], [44, 512, 4], [318, 468, 3], [36, 420, 4],
+    [328, 372, 3], [48, 322, 4], [324, 292, 3], [64, 214, 3], [300, 148, 3], [40, 176, 3],
+  ].map(([x, y, px]) => decor(ART.tree, px, x, y)).join('');
+  const bushes = [[72, 664, 3], [272, 556, 3], [96, 470, 3], [292, 404, 3], [102, 288, 3], [262, 248, 3], [58, 442, 3], [306, 214, 3]]
+    .map(([x, y, px]) => decor(ART.bush, px, x, y)).join('');
+  const flowers = [[196, 648], [252, 606], [112, 542], [300, 330], [118, 246], [246, 302]]
+    .map(([x, y]) => decor(ART.flower, 3, x, y)).join('');
+  const clouds = [[66, 72, 4], [268, 58, 3], [176, 34, 3]]
+    .map(([x, y, px]) => decor(ART.cloud, px, x, y, 'jy-cloud')).join('');
+  const stars = [[140, 128], [286, 116], [96, 96], [252, 210]]
+    .map(([x, y]) => decor(ART.star, 3, x, y, 'jy-twinkle')).join('');
+
+  const nodes = journey.list.map((m, i) => {
+    const [x, y, side] = POS[i];
+    const selected = m.id === selectedId;
+    if (m.id === 'descoberta' || m.id === 'chegada') return landmark(m, x, y, selected);
+    return medallion(m, x, y, side, selected);
+  }).join('');
+
+  return `<svg class="jy-svg" viewBox="0 0 ${MAP_W} ${MAP_H}" role="group" aria-label="Mapa da jornada: ${journey.done} de ${journey.total} marcos acesos. Use Tab para percorrer os marcos.">
+    <title>Mapa da jornada com ${journey.done} de ${journey.total} marcos acesos</title>
+    <defs>
+      <linearGradient id="jyPaper" x1="0" y1="0" x2="0.25" y2="1">
+        <stop offset="0" stop-color="#FCF9F0"/>
+        <stop offset="0.55" stop-color="#F8F1E2"/>
+        <stop offset="1" stop-color="#F2E8D4"/>
+      </linearGradient>
+      <radialGradient id="jyDawn" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#F5E2B2" stop-opacity="0.45"/>
+        <stop offset="1" stop-color="#F5E2B2" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect x="0" y="0" width="${MAP_W}" height="${MAP_H}" rx="16" fill="url(#jyPaper)"/>
+    <circle cx="228" cy="180" r="84" fill="url(#jyDawn)"/>
+    ${contours}
+    ${clouds}
+    ${stars}
+    ${trees}
+    ${bushes}
+    ${flowers}
+    <path d="${d}" fill="none" stroke="#EADFC6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d}" fill="none" stroke="#CBB998" stroke-width="1.3" stroke-dasharray="1.5 6.5" stroke-linecap="round"/>
+    <path d="${d}" pathLength="100" fill="none" stroke="#3D6244" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${(frac * 100).toFixed(2)} 100" opacity=".72"/>
+    ${nodes}
+  </svg>`;
+}
+
+/* ---------- painel do marco ---------- */
+const ACTIONS = {
+  ultrassom: { label: 'Abrir o pré-natal', route: 'agenda', section: 'prenatal', icon: 'calendar' },
+  chute: { label: 'Registrar movimento', route: 'cuidados', section: 'parto', icon: 'baby' },
+  metade: { label: 'Ver a semana de vocês', route: 'today', icon: 'sun' },
+  terceiro: { label: 'Ver a semana de vocês', route: 'today', icon: 'sun' },
+  'enxoval-essencial': { label: 'Abrir o enxoval', route: 'enxoval', icon: 'basket' },
+  plano: { label: 'Abrir o plano de parto', route: 'cuidados', section: 'parto', icon: 'note' },
+  'enxoval-completo': { label: 'Abrir o enxoval', route: 'enxoval', icon: 'basket' },
+  mala: { label: 'Conferir a mala', route: 'cuidados', section: 'parto', icon: 'list' },
+  reta: { label: 'Ver a agenda', route: 'agenda', icon: 'calendar' },
+  termo: { label: 'Ver o plano de parto', route: 'cuidados', section: 'parto', icon: 'note' },
+};
+
+function detailHtml(m, journey) {
+  if (!m) return '';
+  const kindLabel = m.kind === 'tempo' ? `semana ${m.week}` : 'preparo';
+  const badge = m.done ? 'badge-ok' : m.status === 'next' ? 'badge-gold' : '';
+  const stateLabel = m.done ? 'Aceso' : m.status === 'next' ? 'Próximo' : 'A caminho';
+  const action = ACTIONS[m.id];
+  const needsGestation = !journey.hasGestation && m.kind === 'tempo';
+  return `
+    <div class="jy-detail-head">
+      <div>
+        <p class="eyebrow">Marco ${m.index + 1} de ${journey.total} · ${kindLabel}</p>
+        <h3>${esc(m.title)}</h3>
+      </div>
+      <span class="badge ${badge}">${stateLabel}</span>
+    </div>
+    <p class="jy-detail-text">${esc(m.text)}</p>
+    ${m.done
+      ? `<div class="jy-box is-done">${icon('check')}<span><strong>Aceso.</strong> ${esc(m.sub || 'Marco cumprido.')}</span></div>`
+      : `<div class="jy-box">${icon(m.icon)}<span>${esc(m.missing)}</span></div>`}
+    ${m.progress && !m.done
+      ? `<div class="progress-row" style="margin-top:.7rem"><div class="progress"><div class="progress-fill" style="width:${m.progress.pct}%"></div></div><span class="progress-num">${esc(m.progress.label)}</span></div>`
+      : ''}
+    <div class="btn-row" style="margin-top:.9rem">
+      ${needsGestation
+        ? `<button type="button" class="btn btn-primary btn-sm" data-jy-gest>${icon('baby')} Informar a gestação</button>`
+        : action
+          ? `<button type="button" class="btn btn-primary btn-sm" data-jy-go="${action.route}|${action.section || ''}">${icon(action.icon)} ${action.label}</button>`
+          : ''}
+    </div>
+    <div class="jy-pager">
+      <button type="button" class="btn btn-ghost btn-sm" data-jy-step="-1" ${m.index === 0 ? 'disabled' : ''}>‹ Anterior</button>
+      <span class="jy-count">${m.index + 1} / ${journey.total}</span>
+      <button type="button" class="btn btn-ghost btn-sm" data-jy-step="1" ${m.index === journey.total - 1 ? 'disabled' : ''}>Seguinte ›</button>
+    </div>`;
+}
+
+function trailHtml(journey) {
+  return journey.list.map((m) => {
+    const when = m.kind === 'tempo' ? `semana ${m.week}` : 'preparo';
+    return `<li class="is-${m.status}">
+      <span class="jy-dot" aria-hidden="true"></span>
+      <div>
+        <p class="jy-row-title">${esc(m.title)}<span class="jy-week">${when}</span></p>
+        <p class="jy-row-sub">${esc(m.done ? (m.sub || 'Aceso') : m.missing)}</p>
+      </div>
+    </li>`;
+  }).join('');
+}
+
+/* ---------- tela ---------- */
+let selectedId = null;
+
+function renderJornadaView(root, ctx) {
+  const { state, navigate } = ctx;
+  const journey = buildJourney(state, todayLocalISO());
+  if (!selectedId || !journey.list.some((m) => m.id === selectedId)) {
+    selectedId = journey.next ? journey.next.id : journey.list[journey.list.length - 1].id;
+  }
+  const selected = journey.list.find((m) => m.id === selectedId);
+  const babyLabel = state.babyName ? esc(state.babyName) : 'o bebê';
+  const prepTotal = journey.list.filter((m) => m.kind === 'preparo').length;
+  const prepDone = journey.list.filter((m) => m.kind === 'preparo' && m.done).length;
+  const daysLeft = journey.ga ? Math.max(0, 280 - journey.ga.totalDays) : null;
+
+  root.innerHTML = `
+    <div class="page-header">
+      <div>
+        <p class="eyebrow">A Jornada</p>
+        <h2 class="page-title">O caminho até ${babyLabel}</h2>
+        <p class="page-subtitle">Os marcos do tempo acendem sozinhos; os de preparo acendem quando ficam prontos de verdade.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="jy-back">${icon('arrowLeft')} Hoje</button>
+        <button type="button" class="btn btn-secondary" id="jy-gestation">${icon('baby')} Gestação</button>
+      </div>
+    </div>
+
+    <div class="stat-strip jy-stats">
+      <div class="stat">
+        <span class="stat-label">Semana</span>
+        <span class="stat-val">${journey.ga ? `${journey.ga.weeks}` : '—'}${journey.ga ? '<small class="jy-stat-small"> sem</small>' : ''}</span>
+        <span class="stat-note">${journey.ga ? `${journey.ga.days} d · ${daysLeft} dias para 40 semanas` : 'informe a gestação'}</span>
+      </div>
+      <div class="stat ${journey.done === journey.total ? 'ok' : ''}">
+        <span class="stat-label">Marcos</span>
+        <span class="stat-val">${journey.done}<small class="jy-stat-small"> de ${journey.total}</small></span>
+        <span class="stat-note">${journey.pct}% do caminho</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Preparo</span>
+        <span class="stat-val">${prepDone}<small class="jy-stat-small"> de ${prepTotal}</small></span>
+        <span class="stat-note">enxoval, plano e mala</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Próximo</span>
+        <span class="stat-val is-text">${!journey.hasGestation ? 'A definir' : journey.next ? esc(journey.next.title) : 'Caminho completo'}</span>
+        <span class="stat-note">${!journey.hasGestation ? 'o mapa acende com a data' : journey.next ? (journey.next.kind === 'tempo' ? `semana ${journey.next.week}` : 'preparo') : 'todos os marcos acesos'}</span>
+      </div>
+    </div>
+
+    <div class="jy-layout">
+      <section class="card jy-map-card">
+        <div class="jy-map-head">
+          <p class="eyebrow">O mapa</p>
+          <div class="jy-keys">
+            <span class="jy-key"><i class="k-done"></i>aceso</span>
+            <span class="jy-key"><i class="k-next"></i>agora</span>
+            <span class="jy-key"><i class="k-future"></i>o que vem</span>
+          </div>
+        </div>
+        ${mapSvg(journey)}
+        <p class="jy-hint">${journey.hasGestation
+          ? 'Toque em um marco do mapa para ver o que falta para ele acender.'
+          : 'Sem a data da gestação, os marcos de tempo ficam apagados. Os de preparo continuam valendo.'}</p>
+      </section>
+
+      <div class="stack">
+        <section class="card jy-detail" id="jy-detail" aria-live="polite">${detailHtml(selected, journey)}</section>
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h3>A trilha inteira</h3>
+              <p class="help-text">Os ${journey.total} marcos, na ordem do caminho.</p>
+            </div>
+          </div>
+          <ul class="jy-trail">${trailHtml(journey)}</ul>
+          <p class="help-text jy-note">O mapa só mostra o que vocês registraram. O que cada etapa significa para a gestação de vocês é conversa com a equipe de pré-natal.</p>
+        </section>
+      </div>
+    </div>
+  `;
+
+  const panel = root.querySelector('#jy-detail');
+  const svg = root.querySelector('.jy-svg');
+
+  const select = (id) => {
+    const m = journey.list.find((x) => x.id === id);
+    if (!m) return;
+    selectedId = id;
+    panel.innerHTML = detailHtml(m, journey);
+    svg.querySelectorAll('[data-jy]').forEach((g) => g.classList.toggle('is-selected', g.dataset.jy === id));
+    const box = panel.getBoundingClientRect();
+    if (box.top > window.innerHeight - 80 || box.bottom < 0) {
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
+  const layout = root.querySelector('.jy-layout');
+  layout.addEventListener('click', (e) => {
+    const node = e.target.closest('[data-jy]');
+    if (node) { select(node.dataset.jy); return; }
+    const step = e.target.closest('[data-jy-step]');
+    if (step) {
+      const m = journey.list.find((x) => x.id === selectedId);
+      const target = journey.list[m.index + Number(step.dataset.jyStep)];
+      if (target) select(target.id);
+      return;
+    }
+    const go = e.target.closest('[data-jy-go]');
+    if (go) {
+      const [route, section] = go.dataset.jyGo.split('|');
+      navigate(route, section || undefined);
+      return;
+    }
+    if (e.target.closest('[data-jy-gest]')) openGestationModal(ctx);
+  });
+  layout.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const node = e.target.closest('[data-jy]');
+    if (!node) return;
+    e.preventDefault();
+    select(node.dataset.jy);
+  });
+
+  root.querySelector('#jy-back').onclick = () => navigate('today');
+  root.querySelector('#jy-gestation').onclick = () => openGestationModal(ctx);
+}
+
+return { renderJornadaView };
+})();
+
 __m['js/quickEntry.js'] = (function () {
 /* Lançamento rápido — chat local, sem IA externa, sem dependências.
    Interpreta frases curtas, pergunta só o que falta e só salva após confirmação. */
@@ -8764,6 +9479,7 @@ const { renderBebeView } = __m['js/views/bebe.js'];
 const { renderSettingsView } = __m['js/views/settings.js'];
 const { renderConsultaView } = __m['js/views/consulta.js'];
 const { renderMemoriasView } = __m['js/views/memorias.js'];
+const { renderJornadaView } = __m['js/views/jornada.js'];
 
 
 
@@ -8784,6 +9500,7 @@ const ROUTES = [
   { id: 'bebe', label: 'Bebê', icon: 'moon' },
   { id: 'memorias', label: 'Memórias', icon: 'sparkle' },
   { id: 'dados', label: 'Dados', icon: 'gear' },
+  { id: 'jornada', label: 'Jornada', icon: 'map', nav: false },
   { id: 'consulta', label: 'Preparar consulta', icon: 'note', nav: false },
 ];
 
@@ -8897,6 +9614,9 @@ function render() {
       break;
     case 'consulta':
       renderConsultaView(rootEl, ctx);
+      break;
+    case 'jornada':
+      renderJornadaView(rootEl, ctx);
       break;
     case 'dados':
       renderSettingsView(rootEl, ctx);
