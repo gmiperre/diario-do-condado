@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9jXO51UyVVgkmZrgIclpAw3AyDH5xEpniRIm8p7SyMA=' 'sha256-lO88bYCtiEWuXil7WZw/KQXr/CRklcpH2OIBb66oRUc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9jXO51UyVVgkmZrgIclpAw3AyDH5xEpniRIm8p7SyMA=' 'sha256-rRGC3mQTWjsWZeqrwYTd+rPmBzm694qwfOaesY8PTaY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="theme-color" content="#FAF6EC" />
   <script>try{var s=JSON.parse(localStorage.getItem('diario-do-condado-v1')||'null');var t=s&&s.theme;var h=document.documentElement;if(t==='claro'||t==='escuro'){h.setAttribute('data-theme',t);h.setAttribute('data-theme-resolved',t);}else{var d=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);h.setAttribute('data-theme-resolved',d?'escuro':'claro');}}catch(e){}</script>
   <title>Diário do Condado</title>
@@ -1854,6 +1854,52 @@ html[data-theme-resolved="escuro"] .bottom-nav button.active { color: #A9CEAA; b
 html[data-theme="escuro"] .modal-backdrop,
 html[data-theme-resolved="escuro"] .modal-backdrop { background: rgba(8, 10, 6, .72); }
 
+/* ---------- v9.1: fase visível, painel de fase, ajuda do lançamento rápido ---------- */
+.phase-slot { flex: 0 0 auto; margin: 0 0 .1rem; }
+.phase-chip {
+  width: 100%; min-height: 42px; display: flex; align-items: center; gap: .5rem; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill);
+  padding: .4rem .6rem .4rem .55rem; cursor: pointer; color: var(--ink);
+  font: inherit; box-shadow: var(--shadow-xs);
+  transition: border-color .15s ease, background .15s ease;
+}
+.phase-chip:hover { border-color: var(--line-strong); }
+.phase-chip > svg { width: 14px; height: 14px; margin-left: auto; color: var(--ink-faint); flex: none; }
+.phase-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px var(--gold-tint); flex: none; }
+.phase-chip.is-baby .phase-dot { background: var(--ok); box-shadow: 0 0 0 3px var(--ok-tint); }
+.phase-copy { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.phase-copy b { font-size: .78rem; font-weight: 700; }
+.phase-copy small { font-size: .7rem; color: var(--ink-soft); }
+
+.phase-bar { display: none; }
+
+.phase-modal .phase-options { display: grid; gap: .5rem; margin-top: .6rem; }
+.phase-option {
+  display: flex; gap: .6rem; align-items: flex-start; text-align: left;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm);
+  padding: .6rem .7rem; cursor: pointer; font: inherit; color: var(--ink);
+}
+.phase-option:hover { border-color: var(--line-strong); }
+.phase-option.is-current { border-color: var(--moss); box-shadow: inset 0 0 0 1px var(--moss); background: var(--moss-tint); }
+.phase-option-icon { color: var(--moss); display: grid; place-items: center; padding-top: .1rem; }
+.phase-option-icon svg { width: 20px; height: 20px; }
+.phase-option b { display: block; font-size: .92rem; }
+.phase-option small { color: var(--ink-soft); font-size: .78rem; }
+
+.qe-help-list { margin: .5rem 0 .3rem; padding: 0; list-style: none; display: grid; gap: .25rem; }
+.qe-help-list li { display: grid; grid-template-columns: 8.5rem 1fr; gap: .4rem; font-size: .8rem; }
+.qe-help-list li b { color: var(--ink); }
+.qe-help-list li span { color: var(--ink-soft); font-style: italic; }
+
+.jy-origin { margin: .5rem 0 .2rem; }
+.jy-detail-empty h3 { margin: .1rem 0 .3rem; }
+
+@media (max-width: 900px) {
+  .phase-slot { display: none; }
+  .phase-bar { display: block; margin-bottom: .85rem; }
+  .qe-help-list li { grid-template-columns: 1fr; gap: 0; }
+}
+
 </style>
 </head>
 <body>
@@ -1867,6 +1913,7 @@ html[data-theme-resolved="escuro"] .modal-backdrop { background: rgba(8, 10, 6, 
           <span class="brand-title">Diário do Condado</span>
         </span>
       </div>
+      <div id="phase-slot" class="phase-slot"></div>
       <nav id="main-nav" class="nav-list" aria-label="Módulos"></nav>
       <div class="sidebar-footer">
         <span class="dot-live" aria-hidden="true"></span>
@@ -1875,6 +1922,7 @@ html[data-theme-resolved="escuro"] .modal-backdrop { background: rgba(8, 10, 6, 
     </aside>
 
     <main id="app-main" class="main-content" tabindex="-1">
+      <div id="phase-bar" class="phase-bar"></div>
       <div id="global-alert" class="alert-banner hidden" role="alert"></div>
       <div id="view-root" class="view-root"></div>
     </main>
@@ -3998,6 +4046,7 @@ function buildJourney(state, todayISO = todayLocalISO()) {
     pct: Math.round((done / list.length) * 100),
     next: nextIndex >= 0 ? list[nextIndex] : null,
     hasGestation: Boolean(ga),
+    hasBirth: Boolean(birthDate),
     weekLabel: ga ? `${ga.weeks} sem ${ga.days} d` : '',
     ess,
     all,
@@ -4288,6 +4337,18 @@ function resumeBaby(ctx) {
   if (ok) toast('Fase bebê de volta');
 }
 
+function undoBirth(ctx) {
+  if (!confirmAction('Desfazer o nascimento? A data é apagada e o diário volta para a fase gestante. Os registros da rotina, das vacinas e do crescimento continuam guardados, e você pode registrar o nascimento de novo quando quiser.')) return;
+  const previous = { birth: ctx.state.birth };
+  const ok = ctx.updateState((s) => { s.phase = 'gestacao'; s.birth = null; });
+  if (ok) {
+    toast('Nascimento desfeito. O diário voltou para a gestação.', {
+      label: 'Refazer',
+      run: () => ctx.updateState((s) => { s.birth = previous.birth; s.phase = previous.birth ? 'bebe' : 'gestacao'; }),
+    });
+  }
+}
+
 function birthSummary(state) {
   if (!birthValid(state.birth)) return '';
   return state.birth.time
@@ -4295,7 +4356,7 @@ function birthSummary(state) {
     : formatDateBR(state.birth.date);
 }
 
-return { birthSummary, openBirthModal, reopenGestation, resumeBaby };
+return { birthSummary, openBirthModal, reopenGestation, resumeBaby, undoBirth };
 })();
 
 __m['js/views/todayBebe.js'] = (function () {
@@ -4350,7 +4411,7 @@ function renderTodayBebeView(root, ctx) {
       <div>
         <p class="eyebrow">${new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <h2 class="page-title">Hoje</h2>
-        <p class="page-subtitle">O essencial do dia com ${babyLabel}, em um toque.</p>
+        <p class="page-subtitle">O essencial de hoje com ${babyLabel}. O histórico completo fica na aba Bebê.</p>
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-secondary" id="btn-arquivo">${icon('note')} Arquivo da gestação</button>
@@ -4442,10 +4503,6 @@ function renderTodayBebeView(root, ctx) {
           ${insightRow('bath', bathDays === null ? 'Banho sem registro' : bathDays === 0 ? 'Banho hoje' : `Último banho há ${plural(bathDays, 'dia', 'dias')}`, routine.banhos.count ? `Hoje: ${plural(routine.banhos.count, 'banho', 'banhos')}${routine.banhos.lastTime ? ` · último às ${esc(routine.banhos.lastTime)}` : ''}` : 'Nenhum banho registrado hoje.')}
         </section>
 
-        <section class="card">
-          <div class="section-head"><div><h3>Mamadas por dia</h3><p class="help-text">Últimos 7 dias.</p></div></div>
-          ${barChart(series.map((d) => ({ label: d.label, value: d.mamadas, title: `${formatDateBR(d.day)}: ${d.mamadas} mamada(s)` })), { ariaLabel: 'Mamadas nos últimos 7 dias' })}
-        </section>
       </div>
 
       <div class="stack">
@@ -4952,6 +5009,96 @@ function openGestationModal(ctx) {
 
 return { openGestationModal, renderTodayView };
 })();
+__m['js/phaseUi.js'] = (function () {
+/* A fase do diário visível em todo lugar: etiqueta na lateral (desktop) e faixa no topo (celular),
+   mais o painel para trocar de fase, corrigir datas e desfazer um nascimento registrado por engano. */
+const { escapeHtml: esc, openModal, toast } = __m['js/components.js'];
+const { icon } = __m['js/icons.js'];
+const { todayLocalISO, calculateGestationalAge, formatDateBR } = __m['js/calculations.js'];
+const { babyAge, formatBabyAge, birthLabel, birthValid, phaseOf } = __m['js/phase.js'];
+const { openBirthModal, reopenGestation, resumeBaby, undoBirth } = __m['js/phaseActions.js'];
+const { openGestationModal } = __m['js/views/today.js'];
+
+function phaseDetail(state) {
+  if (phaseOf(state) === 'bebe') {
+    const age = birthValid(state.birth) ? babyAge(state.birth.date, todayLocalISO()) : null;
+    return age ? formatBabyAge(age) : 'sem data de nascimento';
+  }
+  const ga = calculateGestationalAge(state.gestationRef, todayLocalISO());
+  return ga ? `${ga.weeks} sem ${ga.days} d` : 'gestação não informada';
+}
+
+function phaseChipHtml(state) {
+  const baby = phaseOf(state) === 'bebe';
+  return `<button type="button" class="phase-chip ${baby ? 'is-baby' : ''}" data-phase-open aria-haspopup="dialog" aria-label="Fase do diário: ${baby ? 'bebê' : 'gestante'}, ${esc(phaseDetail(state))}. Toque para trocar de fase.">
+    <span class="phase-dot" aria-hidden="true"></span>
+    <span class="phase-copy"><b>${baby ? 'Fase bebê' : 'Fase gestante'}</b><small>${esc(phaseDetail(state))}</small></span>
+    ${icon('chevronDown')}
+  </button>`;
+}
+
+function bindPhaseChip(container, ctx) {
+  const btn = container.querySelector('[data-phase-open]');
+  if (btn) btn.onclick = () => openPhaseModal(ctx);
+}
+
+function openPhaseModal(ctx) {
+  const { state } = ctx;
+  const baby = phaseOf(state) === 'bebe';
+  const hasBirth = birthValid(state.birth);
+  openModal(
+    'Fase do diário',
+    `<div class="phase-modal">
+      <p class="help-text">O Diário do Condado tem duas fases no mesmo app. Na fase gestante o Hoje acompanha a semana; na fase bebê ele passa a cuidar de mamada, sono, fralda e banho, e a gestação fica guardada no Arquivo. Nada é apagado ao trocar.</p>
+      <div class="phase-options" role="group" aria-label="Escolher a fase">
+        <button type="button" class="phase-option ${baby ? '' : 'is-current'}" data-phase-set="gestacao" aria-pressed="${!baby}">
+          <span class="phase-option-icon">${icon('heart')}</span>
+          <span><b>Fase gestante</b><small>${hasBirth ? 'A gestação de volta ao Hoje; o nascimento continua guardado' : 'Semana, cuidados e a Jornada'}</small></span>
+        </button>
+        <button type="button" class="phase-option ${baby ? 'is-current' : ''}" data-phase-set="bebe" aria-pressed="${baby}">
+          <span class="phase-option-icon">${icon('baby')}</span>
+          <span><b>Fase bebê</b><small>${hasBirth ? `Desde ${esc(birthLabel(state.birth))}` : 'Precisa da data do nascimento'}</small></span>
+        </button>
+      </div>
+      <div class="btn-row" style="margin-top:.9rem">
+        ${baby
+          ? `<button type="button" class="btn btn-secondary btn-sm" id="pm-edit-birth">${icon('baby')} Corrigir a data do nascimento</button>
+             <button type="button" class="btn btn-ghost btn-sm" id="pm-undo-birth">Ainda não nasceu — desfazer</button>`
+          : `<button type="button" class="btn btn-secondary btn-sm" id="pm-birth">${icon('baby')} Registrar o nascimento</button>`}
+        <button type="button" class="btn btn-ghost btn-sm" id="pm-gestation">${icon('calendar')} Corrigir a gestação</button>
+      </div>
+      <p class="help-text" style="margin-top:.7rem">${baby
+        ? 'Se você registrou o nascimento só para ver como fica, use "Ainda não nasceu — desfazer": a data é apagada e o diário volta para a gestação.'
+        : 'O nascimento só deve ser registrado quando o bebê chegar. Se registrar por engano, dá para desfazer aqui mesmo depois.'}</p>
+    </div>`,
+    (body, close) => {
+      body.querySelectorAll('[data-phase-set]').forEach((b) => {
+        b.onclick = () => {
+          const wanted = b.dataset.phaseSet;
+          close();
+          if (wanted === 'bebe') {
+            if (hasBirth) resumeBaby(ctx);
+            else openBirthModal(ctx);
+          } else if (baby) {
+            reopenGestation(ctx);
+          }
+        };
+      });
+      const birthBtn = body.querySelector('#pm-birth');
+      if (birthBtn) birthBtn.onclick = () => { close(); openBirthModal(ctx); };
+      const editBtn = body.querySelector('#pm-edit-birth');
+      if (editBtn) editBtn.onclick = () => { close(); openBirthModal(ctx, { editing: true }); };
+      const undoBtn = body.querySelector('#pm-undo-birth');
+      if (undoBtn) undoBtn.onclick = () => { close(); undoBirth(ctx); };
+      const gestBtn = body.querySelector('#pm-gestation');
+      if (gestBtn) gestBtn.onclick = () => { close(); openGestationModal(ctx); };
+    }
+  );
+}
+
+return { bindPhaseChip, openPhaseModal, phaseChipHtml, phaseDetail };
+})();
+
 __m['js/views/appointment.js'] = (function () {
 const { escapeHtml: esc, openModal, confirmAction } = __m['js/components.js'];
 const { generateId } = __m['js/state.js'];
@@ -7452,6 +7599,7 @@ const { icon } = __m['js/icons.js'];
 const { barChart, lineChart } = __m['js/charts.js'];
 const { generateId } = __m['js/state.js'];
 const { quickLog, startSleep, stopSleep, sleepElapsedMinutes, removeLogWithUndo } = __m['js/actions.js'];
+const { isBaby } = __m['js/phase.js'];
 
 
 
@@ -7480,7 +7628,9 @@ function renderBebeView(root, ctx) {
       <div>
         <p class="eyebrow">Diário de bordo</p>
         <h2 class="page-title">Bebê</h2>
-        <p class="page-subtitle">Rotina registrada em um toque, com leitura do que os dados mostram, e o registro de vacinas.</p>
+        <p class="page-subtitle">${isBaby(ctx.state)
+          ? 'O histórico da rotina, das vacinas e do crescimento. O resumo do dia fica no Hoje.'
+          : 'Rotina, vacinas e crescimento do bebê — já pronto para quando ele chegar. O resumo do dia fica no Hoje.'}</p>
       </div>
       <div class="btn-row" id="bebe-actions"></div>
     </div>
@@ -8082,7 +8232,8 @@ const { escapeHtml: esc, confirmAction, toast } = __m['js/components.js'];
 const { icon } = __m['js/icons.js'];
 const { plural, calculateGestationalAge, formatDateBR, todayLocalISO } = __m['js/calculations.js'];
 const { isBaby, birthLabel, birthValid } = __m['js/phase.js'];
-const { openBirthModal, reopenGestation } = __m['js/phaseActions.js'];
+const { openBirthModal, reopenGestation, undoBirth } = __m['js/phaseActions.js'];
+const { openGestationModal } = __m['js/views/today.js'];
 const theme = __m['js/theme.js'];
 
 
@@ -8132,7 +8283,8 @@ function renderSettingsView(root, ctx) {
         <div class="btn-row">
           ${baby
             ? `<button type="button" class="btn btn-secondary" id="btn-edit-birth">${icon('baby')} Corrigir nascimento</button>
-               <button type="button" class="btn btn-secondary" id="btn-back-gest">${icon('arrowLeft')} Voltar para a fase gestante</button>`
+               <button type="button" class="btn btn-secondary" id="btn-back-gest">${icon('arrowLeft')} Voltar para a fase gestante</button>
+               <button type="button" class="btn btn-ghost" id="btn-undo-birth">Ainda não nasceu — desfazer</button>`
             : `<button type="button" class="btn btn-primary" id="btn-birth">${icon('baby')} O bebê nasceu</button>`}
         </div>
       </section>
@@ -8168,12 +8320,14 @@ function renderSettingsView(root, ctx) {
       </section>
 
       <section class="card">
-        <h3>Manutenção</h3>
+        <h3>Reajustar o diário</h3>
+        <p class="help-text">Se algo ficou fora do lugar — a fase, a data da gestação, um teste que virou registro — é por aqui.</p>
         <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-fix-gestation">Corrigir a gestação</button>
           <button type="button" class="btn btn-secondary" id="btn-seed">Recarregar lista base do enxoval</button>
           <button type="button" class="btn btn-danger" id="btn-reset">Apagar tudo</button>
         </div>
-        <p class="help-text" style="margin-top:.6rem">A lista base adiciona os itens do enxoval que ainda não existem, sem duplicar. “Apagar tudo” limpa este navegador e começa um diário novo.</p>
+        <p class="help-text" style="margin-top:.6rem">Corrigir a gestação reabre a data de referência e o nome do bebê. A lista base adiciona os itens do enxoval que ainda não existem, sem duplicar. “Apagar tudo” limpa este navegador e começa um diário novo.</p>
       </section>
     </div>
   `;
@@ -8184,6 +8338,10 @@ function renderSettingsView(root, ctx) {
   if (editBirthBtn) editBirthBtn.onclick = () => openBirthModal(ctx, { editing: true });
   const backGestBtn = root.querySelector('#btn-back-gest');
   if (backGestBtn) backGestBtn.onclick = () => reopenGestation(ctx);
+  const undoBirthBtn = root.querySelector('#btn-undo-birth');
+  if (undoBirthBtn) undoBirthBtn.onclick = () => undoBirth(ctx);
+  const fixGestBtn = root.querySelector('#btn-fix-gestation');
+  if (fixGestBtn) fixGestBtn.onclick = () => openGestationModal(ctx);
   root.querySelectorAll('[data-theme-set]').forEach((b) => {
     b.onclick = () => {
       const value = b.dataset.themeSet;
@@ -8968,6 +9126,7 @@ const { buildJourney, litFraction, trailPath } = __m['js/journey.js'];
 const { todayLocalISO, calculateGestationalAge, formatDateBR } = __m['js/calculations.js'];
 const theme = __m['js/theme.js'];
 const { isBaby } = __m['js/phase.js'];
+const { undoBirth } = __m['js/phaseActions.js'];
 const { escapeHtml: esc } = __m['js/components.js'];
 const { icon, paths: ICON_PATHS } = __m['js/icons.js'];
 const { openGestationModal } = __m['js/views/today.js'];
@@ -9167,7 +9326,11 @@ const ACTIONS = {
 };
 
 function detailHtml(m, journey) {
-  if (!m) return '';
+  if (!m) return `<div class="jy-detail-empty">
+      <p class="eyebrow">Como o mapa funciona</p>
+      <h3>Toque em um marco</h3>
+      <p class="help-text">Os marcos de tempo acendem sozinhos pela semana gestacional. Os de preparo acendem pelo que já está no enxoval, no plano de parto e na mala — nada aqui é marcado à mão. Toque de novo no mesmo marco para soltar a seleção.</p>
+    </div>`;
   const kindLabel = m.kind === 'tempo' ? `semana ${m.week}` : 'preparo';
   const badge = m.done ? 'badge-ok' : m.status === 'next' ? 'badge-gold' : '';
   const stateLabel = m.done ? 'Aceso' : m.status === 'next' ? 'Próximo' : 'A caminho';
@@ -9185,6 +9348,12 @@ function detailHtml(m, journey) {
     ${m.done
       ? `<div class="jy-box is-done">${icon('check')}<span><strong>Aceso.</strong> ${esc(m.sub || 'Marco cumprido.')}</span></div>`
       : `<div class="jy-box">${icon(m.icon)}<span>${esc(m.missing)}</span></div>`}
+    <p class="help-text jy-origin">${m.kind === 'preparo'
+      ? `Este marco vem de: ${({ 'enxoval-essencial': 'enxoval essencial', 'enxoval-completo': 'enxoval completo', plano: 'plano de parto', mala: 'mala da maternidade' })[m.id]}. Ele não é marcado à mão: para desmarcar, edite a origem.`
+      : 'Este marco acende sozinho pela semana gestacional; não precisa marcar.'}</p>
+    ${m.id === 'chegada' && journey.hasBirth
+      ? `<button type="button" class="btn btn-ghost btn-sm" data-jy-undo-birth>${icon('arrowLeft')} Ainda não nasceu — desfazer o registro</button>`
+      : ''}
     ${m.progress && !m.done
       ? `<div class="progress-row" style="margin-top:.7rem"><div class="progress"><div class="progress-fill" style="width:${m.progress.pct}%"></div></div><span class="progress-num">${esc(m.progress.label)}</span></div>`
       : ''}
@@ -9309,6 +9478,12 @@ function renderJornadaView(root, ctx) {
   const select = (id) => {
     const m = journey.list.find((x) => x.id === id);
     if (!m) return;
+    if (selectedId === id) {
+      selectedId = null;
+      panel.innerHTML = detailHtml(null, journey);
+      svg.querySelectorAll('[data-jy]').forEach((g) => g.classList.remove('is-selected'));
+      return;
+    }
     selectedId = id;
     panel.innerHTML = detailHtml(m, journey);
     svg.querySelectorAll('[data-jy]').forEach((g) => g.classList.toggle('is-selected', g.dataset.jy === id));
@@ -9336,6 +9511,7 @@ function renderJornadaView(root, ctx) {
       return;
     }
     if (e.target.closest('[data-jy-gest]')) openGestationModal(ctx);
+    if (e.target.closest('[data-jy-undo-birth]')) undoBirth(ctx);
   });
   layout.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -9900,7 +10076,385 @@ const INTENTS = {
   },
 };
 
-const INTENT_ORDER = ['enxoval', 'tarefa', 'glicose', 'agua', 'movimento', 'mamada', 'troca', 'banho', 'sono', 'anotacao'];
+/* ---------- v9.1: mais funções no Lançamento rápido ---------- */
+Object.assign(INTENTS, {
+  vacina: {
+    label: 'Vacina',
+    icon: 'syringe',
+    accent: 'sky',
+    slots: ['name'],
+    defs: {
+      name: { type: 'text', ask: 'Qual vacina?', placeholder: 'ex.: BCG' },
+    },
+    detect(text) {
+      const t = norm(text);
+      if (!/vacina|vacinei|vacinou|imuniz|bcg|pentavalente|hepatite|rotavirus|pneumococica|meningococica|triplice|varicela|febre amarela|influenza|dtpa/.test(t)) return null;
+      const out = { date: todayLocalISO() };
+      const dose = t.match(/(\d)\s*(?:a|\u00aa)?\s*dose/);
+      if (dose) out.dose = `${dose[1]}\u00aa dose`;
+      const cleaned = String(text)
+        .replace(/^\s*(vacina|vacinei|vacinou|tomei|tomou|aplicou|aplicamos|registrar|registra)\b[:\s-]*/i, '')
+        .replace(/\b(hoje|agora|ontem)\b/gi, ' ')
+        .replace(/\b\d\s*(?:a|\u00aa)?\s*dose\b/gi, ' ')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+      if (cleaned.length >= 2) out.name = cleaned;
+      return out;
+    },
+    title: 'Registrar vacina',
+    summary(v) {
+      return [['Vacina', v.name], ['Dose', v.dose || 'não informada'], ['Data', todayLabel()]];
+    },
+    commit(ctx, v) {
+      const rec = { id: generateId('vac'), name: v.name, dose: v.dose || '', date: v.date || todayLocalISO(), place: '', batch: '', notes: '' };
+      const ok = ctx.updateState((s) => s.vaccines.push(rec));
+      if (ok) toast('Vacina registrada', { label: 'Desfazer', run: () => ctx.updateState((s) => { s.vaccines = s.vaccines.filter((x) => x.id !== rec.id); }) });
+      return ok;
+    },
+  },
+
+  peso: {
+    label: 'Peso e medidas',
+    icon: 'scale',
+    accent: 'moss',
+    slots: [],
+    defs: {},
+    detect(text) {
+      const st = ctx.state;
+      if (!(st.phase === 'bebe' && st.birth)) return null;
+      const t = norm(text);
+      if (!/\d/.test(t)) return null;
+      if (!/(peso|pesou|pesando|quilos?|kg|gramas|altura|comprimento|centimetros?|cm|cabeca|cefalic|perimetro)/.test(t)) return null;
+      const cleaned = stripTime(text);
+      let weightG = null;
+      let heightCm = null;
+      let headCm = null;
+      const kg = cleaned.match(/(\d{1,2}[.,]\d{1,3})\s*(?:kg|quilos?)/);
+      const g = cleaned.match(/(\d{3,5})\s*(?:g|gramas?)\b/);
+      if (kg) weightG = Math.round(Number(kg[1].replace(',', '.')) * 1000);
+      else if (g) weightG = Number(g[1]);
+      const cms = (cleaned.match(/(\d{1,3}(?:[.,]\d)?)\s*(?:cm|centimetros?)/g) || [])
+        .map((x) => Number(x.replace(/[^\d.,]/g, '').replace(',', '.')))
+        .filter((n) => Number.isFinite(n) && n > 0 && n < 200);
+      const wantsHead = /cabeca|cefalic|\bpc\b|perimetro/.test(t);
+      if (wantsHead) {
+        headCm = cms[0] ?? null;
+        if (cms.length > 1) heightCm = cms[1];
+      } else if (cms.length) {
+        heightCm = cms[0];
+      }
+      if (weightG === null && heightCm === null && headCm === null) return null;
+      return { weightG, heightCm, headCm };
+    },
+    title: 'Registrar peso e medidas',
+    summary(v) {
+      const rows = [];
+      if (v.weightG) rows.push(['Peso', `${(v.weightG / 1000).toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} kg`]);
+      if (v.heightCm) rows.push(['Comprimento', `${String(v.heightCm).replace('.', ',')} cm`]);
+      if (v.headCm) rows.push(['Perímetro cefálico', `${String(v.headCm).replace('.', ',')} cm`]);
+      rows.push(['Data', todayLabel()]);
+      return rows;
+    },
+    commit(ctx, v) {
+      const rec = { id: generateId('gro'), date: todayLocalISO(), weightG: v.weightG ?? null, heightCm: v.heightCm ?? null, headCm: v.headCm ?? null, notes: '' };
+      const ok = ctx.updateState((s) => s.growth.push(rec));
+      if (ok) toast('Medidas registradas', { label: 'Desfazer', run: () => ctx.updateState((s) => { s.growth = s.growth.filter((x) => x.id !== rec.id); }) });
+      return ok;
+    },
+  },
+
+  compromisso: {
+    label: 'Compromisso',
+    icon: 'calendar',
+    accent: 'sky',
+    slots: ['title', 'date'],
+    defs: {
+      title: { type: 'text', ask: 'Qual é o compromisso?', placeholder: 'ex.: consulta de pré-natal' },
+      date: { type: 'date', ask: 'Para que dia? (ex.: 5/1, dia 5, amanhã)' },
+    },
+    detect(text) {
+      const t = norm(text);
+      if (!/consulta|exame|ultrassom|retorno|agenda|compromisso|reuniao|cha de bebe|avaliacao/.test(t)) return null;
+      const out = { kind: /exame|ultrassom|glicemia|sangue|urina|morfol/i.test(t) ? 'exame' : 'consulta' };
+      const date = parseDateBR(text);
+      if (date) out.date = date;
+      const time = parseTime(text);
+      if (time) out.time = time;
+      const title = String(text)
+        .replace(/^(agendar|agenda|marcar|marque|marca|colocar na agenda|registrar)\b[:\s-]*/i, '')
+        .replace(/\b\d{1,2}\s*[/.]\s*\d{1,2}(?:\s*[/.]\s*\d{2,4})?\b/g, ' ')
+        .replace(/\bdia\s+\d{1,2}\b/gi, ' ')
+        .replace(/\b\d{1,2}\s+de\s+[a-z\u00e7]+\b/gi, ' ')
+        .replace(/\b(amanh[\u00e3a]|hoje|depois de amanh[\u00e3a]|segunda|ter[\u00e7c]a|quarta|quinta|sexta|s[\u00e1a]bado|domingo)(-feira)?\b/gi, ' ')
+        .replace(/\b(?:[\u00e0a]s|[\u00e0a]|pelas?|para)\s*\d{1,2}\s*(?::\s*\d{2}|h\s*\d{0,2})?\b/gi, ' ')
+        .replace(/\b\d{1,2}\s*h\s*\d{0,2}\b/gi, ' ')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+      if (title.length >= 2) out.title = title;
+      return out;
+    },
+    title: 'Agendar compromisso',
+    summary(v) {
+      const pre = /consulta|exame|ultrassom|pre-natal|prenatal|glicemia|sangue|urina|morfol|retorno/i.test(v.title || '');
+      const tipo = pre ? (v.kind === 'exame' ? 'Exame (pré-natal)' : 'Consulta (pré-natal)') : 'Compromisso na agenda';
+      return [['Compromisso', v.title], ['Tipo', tipo], ['Quando', `${formatDateShortBR(v.date)}${v.time ? ` às ${v.time}` : ''}`]];
+    },
+    commit(ctx, v) {
+      const st = ctx.state;
+      const babyPhase = st.phase === 'bebe' && st.birth;
+      const prenatal = !babyPhase && /consulta|exame|ultrassom|pre-natal|prenatal|glicemia|sangue|urina|morfol|retorno/i.test(v.title || '');
+      if (prenatal) {
+        const rec = { id: generateId('pa'), date: v.date, time: v.time || '', title: v.title, kind: v.kind === 'exame' ? 'exame' : 'consulta', status: 'Agendado', notes: '' };
+        const ok = ctx.updateState((s) => s.prenatalAppointments.push(rec));
+        if (ok) toast('Compromisso agendado no pré-natal', { label: 'Desfazer', run: () => ctx.updateState((s) => { s.prenatalAppointments = s.prenatalAppointments.filter((x) => x.id !== rec.id); }) });
+        return ok;
+      }
+      const rec = { id: generateId('ev'), date: v.date, time: v.time || '', title: v.title, type: 'Agenda', notes: '' };
+      const ok = ctx.updateState((s) => s.agendaEvents.push(rec));
+      if (ok) toast('Compromisso agendado', { label: 'Desfazer', run: () => ctx.updateState((s) => { s.agendaEvents = s.agendaEvents.filter((x) => x.id !== rec.id); }) });
+      return ok;
+    },
+  },
+
+  memoria: {
+    label: 'Memória',
+    icon: 'sparkle',
+    accent: 'rose',
+    slots: ['title'],
+    defs: {
+      title: { type: 'text', ask: 'Que momento foi?', placeholder: 'ex.: primeiro sorriso' },
+    },
+    detect(text) {
+      const t = norm(text);
+      if (!/memoria|momento|guardar (esse|este)|primeiro sorriso/.test(t)) return null;
+      const cleaned = String(text)
+        .replace(/^\s*(memoria|momento|guardar|guarde|anotar o momento)\b[:\s-]*/i, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+      const out = { date: todayLocalISO() };
+      if (cleaned.length >= 2) out.title = cleaned;
+      return out;
+    },
+    title: 'Guardar memória',
+    summary(v) {
+      return [['Momento', v.title], ['Data', todayLabel()], ['Foto', 'dá para adicionar depois, em Memórias']];
+    },
+    commit(ctx, v) {
+      const rec = { id: generateId('mem'), date: v.date || todayLocalISO(), title: v.title, text: '', photo: '', photoAlt: '' };
+      const ok = ctx.updateState((s) => s.memories.push(rec));
+      if (ok) toast('Memória guardada', { label: 'Desfazer', run: () => ctx.updateState((s) => { s.memories = s.memories.filter((x) => x.id !== rec.id); }) });
+      return ok;
+    },
+  },
+
+  mala: {
+    label: 'Mala da maternidade',
+    icon: 'list',
+    accent: 'clay',
+    slots: ['text'],
+    defs: {
+      text: { type: 'text', ask: 'O que colocar na mala?', placeholder: 'ex.: documentos' },
+    },
+    detect(text) {
+      const t = norm(text);
+      if (!/mala/.test(t)) return null;
+      if (/conferi|conferida|pronta|tudo pronto/.test(t)) return { doneAll: true };
+      const cleaned = String(text)
+        .replace(/^\s*(na mala|mala|colocar na mala|poe na mala|coloca na mala)\b[:\s-]*/i, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+      const out = {};
+      if (cleaned.length >= 2) out.text = cleaned;
+      return out;
+    },
+    title: 'Mala da maternidade',
+    summary(v) {
+      return v.doneAll ? [['Mala', 'marcar todos os itens como conferidos']] : [['Item', v.text], ['Lista', 'Mala da maternidade']];
+    },
+    commit(ctx, v) {
+      if (v.doneAll) {
+        const before = (ctx.state.birthPlan.bag || []).map((b) => b.done);
+        const ok = ctx.updateState((s) => { s.birthPlan.bag.forEach((b) => { b.done = true; }); });
+        if (ok) toast('Mala conferida', { label: 'Desfazer', run: () => ctx.updateState((s) => { s.birthPlan.bag.forEach((b, i) => { b.done = before[i] || false; }); }) });
+        return ok;
+      }
+      const rec = { id: generateId('bag'), text: v.text, done: false };
+      const ok = ctx.updateState((s) => s.birthPlan.bag.push(rec));
+      if (ok) toast('Item adicionado à mala', { label: 'Desfazer', run: () => ctx.updateState((s) => { s.birthPlan.bag = s.birthPlan.bag.filter((b) => b.id !== rec.id); }) });
+      return ok;
+    },
+  },
+
+  plano: {
+    label: 'Plano de parto',
+    icon: 'note',
+    accent: 'moss',
+    slots: ['field', 'value'],
+    defs: {
+      field: { type: 'choice', ask: 'Qual parte do plano de parto?', choices: ['Maternidade', 'Endereço', 'Caminho', 'Quem avisar primeiro', 'Telefone da equipe', 'Telefone da maternidade'] },
+      value: { type: 'text', ask: 'Qual é o conteúdo?', placeholder: 'ex.: Hospital Perinatal' },
+    },
+    detect(text) {
+      const t = norm(text);
+      if (!/plano de parto|maternidade|quem avisar|telefone da equipe|telefone da maternidade/.test(t)) return null;
+      const map = [
+        ['telefone da maternidade', 'Telefone da maternidade'],
+        ['telefone da equipe', 'Telefone da equipe'],
+        ['quem avisar', 'Quem avisar primeiro'],
+        ['endereco', 'Endereço'],
+        ['caminho', 'Caminho'],
+        ['maternidade', 'Maternidade'],
+      ];
+      const hit = map.find(([k]) => t.includes(k));
+      const out = {};
+      if (hit) out.field = hit[1];
+      const value = String(text)
+        .replace(/^.*?(plano de parto|maternidade|endereco|caminho|quem avisar primeiro|telefone da equipe|telefone da maternidade)\s*(e|:|=|->)?\s*/i, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+      if (value.length >= 2) out.value = value;
+      return out;
+    },
+    title: 'Preencher o plano de parto',
+    summary(v) {
+      return [['Campo', v.field], ['Conteúdo', v.value]];
+    },
+    commit(ctx, v) {
+      const keys = { Maternidade: 'maternity', 'Endereço': 'address', Caminho: 'route', 'Quem avisar primeiro': 'firstCall', 'Telefone da equipe': 'teamPhone', 'Telefone da maternidade': 'maternityPhone' };
+      const key = keys[v.field];
+      if (!key) return { ok: false, message: 'Não reconheci esse campo do plano.' };
+      const before = ctx.state.birthPlan[key] || '';
+      const ok = ctx.updateState((s) => { s.birthPlan[key] = v.value; });
+      if (ok) toast('Plano de parto atualizado', { label: 'Desfazer', run: () => ctx.updateState((s) => { s.birthPlan[key] = before; }) });
+      return ok;
+    },
+  },
+
+  fraldas: {
+    label: 'Estoque de fraldas',
+    icon: 'diaper',
+    accent: 'gold',
+    slots: ['qty', 'size'],
+    defs: {
+      qty: { type: 'number', ask: 'Quantas fraldas entraram no estoque?', min: 1, max: 2000 },
+      size: { type: 'choice', ask: 'Qual tamanho?', choices: ['RN', 'P', 'M', 'G'] },
+    },
+    detect(text) {
+      const t = norm(text);
+      if (!/fralda/.test(t)) return null;
+      if (!/estoque|tenho|comprei|chegou|quantas|pacote|acabou/.test(t)) return null;
+      const qty = firstInt(stripTime(text), 1, 2000);
+      const size = (t.match(/\b(rn|p|m|g)\b/) || [])[1];
+      const out = {};
+      if (qty !== null) out.qty = qty;
+      if (size) out.size = size.toUpperCase();
+      return out;
+    },
+    title: 'Ajustar o estoque de fraldas',
+    summary(v) {
+      return [['Tamanho', v.size], ['Fraldas no estoque', String(v.qty)], ['Contagem', 'reinicia agora']];
+    },
+    commit(ctx, v) {
+      const before = JSON.parse(JSON.stringify(ctx.state.diaperStock));
+      const now = `${todayLocalISO()}T${nowTimeHM()}`;
+      const ok = ctx.updateState((s) => {
+        s.diaperStock.currentSize = v.size;
+        s.diaperStock.sizes[v.size] = { initial: v.qty, baseline: now };
+      });
+      if (ok) toast('Estoque de fraldas ajustado', { label: 'Desfazer', run: () => ctx.updateState((s) => { s.diaperStock = before; }) });
+      return ok;
+    },
+  },
+});
+
+/* Datas em português: "5/1", "dia 5", "amanhã", "sexta". */
+const QE_MONTHS = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const QE_WEEKDAYS = { domingo: 0, segunda: 1, terca: 2, quarta: 3, quinta: 4, sexta: 5, sabado: 6 };
+
+function isoOf(date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+function formatDateShortBR(iso) {
+  const d = new Date(`${iso}T12:00:00`);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+
+function parseDateBR(text) {
+  const t = norm(text);
+  const today = new Date();
+  const base = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  if (/\bdepois de amanha\b/.test(t)) { base.setDate(base.getDate() + 2); return isoOf(base); }
+  if (/\bamanha\b/.test(t)) { base.setDate(base.getDate() + 1); return isoOf(base); }
+  if (/\bhoje\b/.test(t)) return isoOf(base);
+  const wd = t.match(/\b(domingo|segunda|terca|quarta|quinta|sexta|sabado)\b/);
+  if (wd) {
+    const target = QE_WEEKDAYS[wd[1]];
+    const diff = (target - base.getDay() + 7) % 7 || 7;
+    base.setDate(base.getDate() + diff);
+    return isoOf(base);
+  }
+  const dmy = t.match(/\b(\d{1,2})\s*[/.]\s*(\d{1,2})(?:\s*[/.]\s*(\d{2,4}))?\b/);
+  if (dmy) {
+    const day = Number(dmy[1]);
+    const month = Number(dmy[2]) - 1;
+    let year = dmy[3] ? Number(dmy[3]) : base.getFullYear();
+    if (year < 100) year += 2000;
+    if (day >= 1 && day <= 31 && month >= 0 && month <= 11) {
+      const candidate = new Date(year, month, day);
+      if (!dmy[3] && candidate < base) candidate.setFullYear(candidate.getFullYear() + 1);
+      return isoOf(candidate);
+    }
+  }
+  const dayMonth = t.match(/\bdia\s+(\d{1,2})(?:\s+de\s+([a-z]+))?/);
+  if (dayMonth) {
+    const day = Number(dayMonth[1]);
+    let month = base.getMonth();
+    if (dayMonth[2]) {
+      const idx = QE_MONTHS.findIndex((m) => norm(m) === dayMonth[2]);
+      if (idx >= 0) month = idx;
+    }
+    const candidate = new Date(base.getFullYear(), month, day);
+    if (dayMonth[2]) {
+      if (candidate < base) candidate.setFullYear(candidate.getFullYear() + 1);
+    } else {
+      for (let i = 0; i < 12 && candidate < base; i++) candidate.setMonth(candidate.getMonth() + 1);
+    }
+    if (day >= 1 && day <= 31) return isoOf(candidate);
+  }
+  return null;
+}
+
+/* Catálogo do que o lançamento rápido entende — usado quando ele não entende a frase. */
+const QE_CATALOG = [
+  ['Mamada', 'mamou 15:40 · mamadeira 90 ml'],
+  ['Troca', 'troquei a fralda · xixi e cocô'],
+  ['Sono', 'dormiu 1:10 às 3:40 · acordou'],
+  ['Banho', 'dei banho agora'],
+  ['Água', 'bebi 500 ml · dois copos de água'],
+  ['Glicose', 'glicose 102 em jejum'],
+  ['Movimento do bebê', 'senti o bebê mexer'],
+  ['Peso e medidas', 'peso 3,2 kg e 51 cm (fase bebê)'],
+  ['Vacina', 'vacina BCG hoje · 2ª dose de pentavalente'],
+  ['Compromisso', 'consulta dia 5 às 14h · exame terça'],
+  ['Enxoval', 'comprei 2 pacotes de fralda P por 60'],
+  ['Mala da maternidade', 'mala: documentos · mala conferida'],
+  ['Plano de parto', 'plano de parto maternidade: Perinatal'],
+  ['Estoque de fraldas', 'estoque 60 fraldas RN'],
+  ['Memória', 'memória: primeiro sorriso'],
+  ['Tarefa', 'tarefa comprar fralda'],
+  ['Anotação', 'anotar: conversei com a doula'],
+];
+
+function qeHelp() {
+  ui.fallback = null;
+  bot(`Eu entendo estas ${QE_CATALOG.length} coisas. Escreva do seu jeito, ou siga um exemplo:<br>
+    <ul class="qe-help-list">${QE_CATALOG.map(([k, ex]) => `<li><b>${k}</b><span>${ex}</span></li>`).join('')}</ul>
+    <span class="help-text">Também abro a oferta de um item do enxoval se você colar o link de uma loja. Se eu não entender, ofereço salvar como anotação — nada é salvo sem você confirmar.</span>`);
+  renderPanel();
+}
+
+const INTENT_ORDER = ['enxoval', 'tarefa', 'vacina', 'compromisso', 'glicose', 'agua', 'movimento', 'mamada', 'fraldas', 'troca', 'banho', 'sono', 'peso', 'mala', 'plano', 'memoria', 'anotacao'];
 
 /* ------------------------------ motor ------------------------------ */
 
@@ -10000,6 +10554,11 @@ function answerSlot(p, key, text) {
     const time = parseTime(t);
     if (!time) return { ok: false, message: 'Não entendi a hora. Pode ser 14:30 ou 14h.' };
     return { ok: true, value: time };
+  }
+  if (def.type === 'date') {
+    const date = parseDateBR(t);
+    if (!date) return { ok: false, message: 'Não entendi a data. Pode ser 5/1, dia 5, amanhã ou sexta.' };
+    return { ok: true, value: date };
   }
   if (def.type === 'text') {
     if (!t) return { ok: false, message: 'Escreva o texto, por favor.' };
@@ -10155,7 +10714,7 @@ function handleInput(text) {
   if (hit) return startIntent(hit.key, hit.values, raw);
 
   ui.fallback = raw;
-  bot('Ainda não sei registrar isso sozinho. Quer salvar como anotação de hoje, ou escolher uma função?');
+  bot(`Não entendi “${esc(raw)}” como um registro. Ainda não sei fazer isso sozinho.<br><span class="help-text">Eu entendo mamada, troca, sono, banho, água, glicose, movimento do bebê, peso e medidas, vacina, consulta ou exame, memória, enxoval, mala, plano de parto, estoque de fraldas, tarefa e anotação. Toque em <b>O que eu entendo</b> para ver exemplos, ou salve como anotação.</span>`);
   renderPanel();
 }
 
@@ -10260,12 +10819,12 @@ function chipsHtml() {
   }
   if (ui.fallback) {
     return `<button type="button" class="qe-chip" data-fallback="note">${icon('note')} Salvar como anotação</button>
-      <button type="button" class="qe-chip" data-fallback="pick">Escolher função</button>`;
+      <button type="button" class="qe-chip" data-fallback="help">${icon('sparkle')} O que eu entendo</button>`;
   }
   if (p && p.stage === 'confirm') return '';
-  return suggestChips(ctx.state)
+  return `${suggestChips(ctx.state)
     .map((c) => `<button type="button" class="qe-chip chip-context" data-suggest="${esc(c.text)}" data-caret="${c.caret ?? ''}" data-send="${c.send ? '1' : ''}">${icon(c.icon || 'sparkle')} ${esc(c.label)}</button>`)
-    .join('');
+    .join('')}<button type="button" class="qe-chip" data-fallback="help">${icon('sparkle')} O que eu entendo</button>`;
 }
 
 function answerItem(id, label) {
@@ -10335,6 +10894,7 @@ function bindPanel() {
       ui.fallback = null;
       return startIntent('anotacao', { text }, text);
     }
+    if (chip.dataset.fallback === 'help') return qeHelp();
     if (chip.dataset.fallback === 'pick') {
       ui.fallback = null;
       bot('Escreva o registro. Exemplos: “glicose 102”, “bebi 500 ml”, “senti o bebê mexer”, “mamou 15:40”, “troquei a fralda”, “tarefa comprar fralda” e “comprei 2 pacotes de fralda P por 60”.');
@@ -10463,6 +11023,7 @@ const { renderTodayBebeView } = __m['js/views/todayBebe.js'];
 const { renderArquivoView } = __m['js/views/arquivo.js'];
 const { isBaby, phaseOf } = __m['js/phase.js'];
 const theme = __m['js/theme.js'];
+const { phaseChipHtml, bindPhaseChip } = __m['js/phaseUi.js'];
 
 
 
@@ -10592,6 +11153,10 @@ function render() {
   }
   syncNav();
   const ctx = { state: appState, navigate, updateState, replaceState, section: undefined };
+  const chipSlot = document.getElementById('phase-slot');
+  const chipBar = document.getElementById('phase-bar');
+  if (chipSlot) { chipSlot.innerHTML = phaseChipHtml(appState); bindPhaseChip(chipSlot, ctx); }
+  if (chipBar) { chipBar.innerHTML = phaseChipHtml(appState); bindPhaseChip(chipBar, ctx); }
   switch (currentRoute) {
     case 'today':
       if (baby) renderTodayBebeView(rootEl, ctx);
