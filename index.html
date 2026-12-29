@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9jXO51UyVVgkmZrgIclpAw3AyDH5xEpniRIm8p7SyMA=' 'sha256-rRGC3mQTWjsWZeqrwYTd+rPmBzm694qwfOaesY8PTaY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9jXO51UyVVgkmZrgIclpAw3AyDH5xEpniRIm8p7SyMA=' 'sha256-MzofF/j2uVOCCRJh0e79/wOgyRmWApx+LxsudPeQyOU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="theme-color" content="#FAF6EC" />
   <script>try{var s=JSON.parse(localStorage.getItem('diario-do-condado-v1')||'null');var t=s&&s.theme;var h=document.documentElement;if(t==='claro'||t==='escuro'){h.setAttribute('data-theme',t);h.setAttribute('data-theme-resolved',t);}else{var d=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);h.setAttribute('data-theme-resolved',d?'escuro':'claro');}}catch(e){}</script>
   <title>Diário do Condado</title>
@@ -1900,6 +1900,8 @@ html[data-theme-resolved="escuro"] .modal-backdrop { background: rgba(8, 10, 6, 
   .qe-help-list li { grid-template-columns: 1fr; gap: 0; }
 }
 
+.jy-detail-phrase { margin: .1rem 0 0; font-size: .92rem; font-style: italic; color: var(--ink-soft); }
+.jy-row-phrase { margin: .06rem 0 0; font-size: .82rem; font-style: italic; color: var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -3901,33 +3903,33 @@ __m['js/journey.js'] = (function () {
 /* A Jornada — marcos do caminho até o parto.
    Cada marco acende pelo tempo (semana gestacional) ou pelo preparo real
    (enxoval, plano de parto, mala). O app só lê o que já está registrado. */
-const { calculateGestationalAge, todayLocalISO, formatDateBR, addDaysISO, getItemQuantities, enxovalProgress, plural } = __m['js/calculations.js'];
+const { calculateGestationalAge, todayLocalISO, formatDateBR, addDaysISO, diffCalendarDays, getItemQuantities, enxovalProgress, plural } = __m['js/calculations.js'];
 
 const MILESTONES = [
-  { id: 'descoberta', kind: 'tempo', week: 6, icon: 'sparkle', short: 'Descoberta', title: 'A descoberta',
-    text: 'O primeiro sinal de que a família ia crescer.' },
-  { id: 'ultrassom', kind: 'tempo', week: 8, icon: 'heart', short: 'Ultrassom', title: 'Primeiro ultrassom',
-    text: 'A primeira imagem, e o coração batendo na tela.' },
-  { id: 'chute', kind: 'tempo', week: 18, icon: 'baby', short: '1º chute', title: 'O primeiro chute',
-    text: 'O movimento que muda o dia inteiro.' },
-  { id: 'metade', kind: 'tempo', week: 20, icon: 'map', short: 'Metade', title: 'Metade do caminho',
-    text: '20 de 40 semanas. Daqui para frente a barriga cresce rápido.' },
-  { id: 'terceiro', kind: 'tempo', week: 28, icon: 'calendar', short: '3º trimestre', title: 'Terceiro trimestre',
-    text: 'A contagem regressiva começa a aparecer na rotina de vocês.' },
-  { id: 'enxoval-essencial', kind: 'preparo', icon: 'basket', short: 'Enxoval', title: 'Enxoval essencial',
-    text: 'Tudo o que não pode faltar nos primeiros dias, sem o que pode esperar.' },
-  { id: 'plano', kind: 'preparo', icon: 'note', short: 'Plano de parto', title: 'Plano de parto',
-    text: 'Maternidade, caminho, telefones e quem avisar primeiro.' },
-  { id: 'enxoval-completo', kind: 'preparo', icon: 'grid', short: 'Enxoval completo', title: 'Enxoval completo',
-    text: 'A lista inteira resolvida, inclusive o que podia esperar.' },
-  { id: 'mala', kind: 'preparo', icon: 'list', short: 'Mala', title: 'Mala conferida',
-    text: 'O que não pode ficar de fora, conferido item por item.' },
-  { id: 'reta', kind: 'tempo', week: 36, icon: 'clock', short: 'Reta final', title: 'Reta final',
-    text: 'Consultas mais próximas e o caminho até a maternidade na ponta da língua.' },
-  { id: 'termo', kind: 'tempo', week: 37, icon: 'star', short: 'A termo', title: 'Bebê a termo',
-    text: 'A partir daqui o bebê pode chegar a qualquer momento.' },
-  { id: 'chegada', kind: 'tempo', week: 40, icon: 'home', short: 'Chegada', title: 'A chegada',
-    text: 'O dia em que o Condado ganha mais um morador.' },
+  { id: 'descoberta', kind: 'tempo', week: 6, icon: 'sparkle', short: 'Descoberta', title: 'A descoberta', phrase: 'Tudo começou',
+    text: 'O teste positivo e a confirmação da gravidez. O momento em que vocês descobrem que uma nova vida está a caminho e começam a se imaginar como pais.' },
+  { id: 'ultrassom', kind: 'tempo', week: 8, icon: 'heart', short: '1º encontro', title: 'O primeiro encontro', phrase: 'Ouvindo seu coração',
+    text: 'A primeira ultrassonografia, a visualização do embrião e, quando possível, a identificação da atividade cardíaca. A gravidez ganha uma imagem e se torna mais concreta.' },
+  { id: 'trimestre1', kind: 'tempo', week: 13, icon: 'map', short: '1º tri', title: 'Os primeiros passos', phrase: 'Uma vida em desenvolvimento',
+    text: 'O encerramento do primeiro trimestre. Uma etapa importante do desenvolvimento fetal e uma nova fase da gestação se inicia.' },
+  { id: 'barriga', kind: 'tempo', week: 16, icon: 'sun', short: 'Barriga', title: 'Uma vida florescendo', phrase: 'A barriga começa a aparecer',
+    text: 'As mudanças físicas ficam mais evidentes, a barriga começa a crescer e a presença do bebê passa a fazer parte cada vez mais da rotina.' },
+  { id: 'sexo', kind: 'tempo', week: 20, icon: 'star', short: 'Sexo', optional: true, title: 'Quem está chegando?', phrase: 'A descoberta do sexo',
+    text: 'A possibilidade de descobrir o sexo fetal, caso vocês desejem. Um momento que ajuda a construir novas expectativas e imaginar quem está chegando.' },
+  { id: 'morfo', kind: 'tempo', week: 22, icon: 'grid', short: 'Morfológica', title: 'Cada detalhe importa', phrase: 'Conhecendo seu desenvolvimento',
+    text: 'A ultrassonografia morfológica do segundo trimestre. Uma avaliação importante para observar detalhadamente a anatomia e o desenvolvimento do bebê.' },
+  { id: 'chute', kind: 'tempo', week: 19, icon: 'baby', short: 'Mexidas', title: 'O primeiro sinal de você', phrase: 'Sentindo suas mexidas',
+    text: 'A mãe começa a perceber os primeiros movimentos do bebê. Uma experiência marcante, que torna a conexão ainda mais concreta.' },
+  { id: 'conexao', kind: 'tempo', week: 24, icon: 'heart', short: 'Sentir junto', title: 'Já podemos sentir você', phrase: 'A conexão se fortalece',
+    text: 'Os movimentos ficam mais perceptíveis e o pai também pode começar a senti-los colocando a mão na barriga. O bebê passa a interagir com o mundo de vocês de uma maneira especial.' },
+  { id: 'terceiro', kind: 'tempo', week: 28, icon: 'calendar', short: '3º tri', title: 'Estamos quase lá', phrase: 'O terceiro trimestre',
+    text: 'A reta final começa. O bebê continua amadurecendo, ganhando peso e se preparando para o nascimento. A expectativa aumenta.' },
+  { id: 'ninho', kind: 'preparo', icon: 'basket', short: 'Ninho', title: 'Preparando seu lugar', phrase: 'O ninho está pronto',
+    text: 'Montagem do berço, organização do enxoval, preparação da mala da maternidade e adaptação da casa. Tudo começa a ganhar um lugar para receber o novo integrante da família.' },
+  { id: 'reta', kind: 'tempo', week: 36, icon: 'clock', short: 'Contagem', title: 'Contando os dias', phrase: 'A espera está chegando ao fim',
+    text: 'Os últimos preparativos, as consultas finais e a expectativa pelo nascimento. Vocês já estão próximos de conhecer pessoalmente quem esteve presente em tantos momentos.' },
+  { id: 'chegada', kind: 'tempo', week: 40, icon: 'home', short: 'Chegada', title: 'Finalmente, você chegou', phrase: 'O nascimento',
+    text: 'O primeiro encontro fora da barriga. O primeiro colo, o primeiro olhar, o primeiro choro. O encerramento da gestação e o início de uma nova história: a vida de vocês como família.' },
 ];
 
 const PLAN_FIELDS = [
@@ -4009,27 +4011,18 @@ function buildJourney(state, todayISO = todayLocalISO()) {
       }
       if (!birthDate && m.id === 'chute' && firstMovement) sub = `Primeiro registro em ${formatDateBR(firstMovement.date)}`;
       if (!birthDate && m.id === 'ultrassom' && firstExam) sub = `Registrado: ${firstExam.title || 'exame'} em ${formatDateBR(firstExam.date)}`;
-    } else if (m.id === 'enxoval-essencial') {
-      if (ess.items === 0) missing = 'A lista do enxoval está vazia.';
-      else if (ess.missing === 0) { done = true; sub = `${plural(ess.items, 'item essencial completo', 'itens essenciais completos')}`; }
-      else missing = `Faltam ${plural(ess.missing, 'peça', 'peças')} em ${plural(ess.itemsMissing, 'item essencial', 'itens essenciais')}.`;
-      progress = { pct: ess.pct, label: `${ess.pct}% do essencial` };
-    } else if (m.id === 'enxoval-completo') {
-      if (all.planned === 0) missing = 'A lista do enxoval está vazia.';
-      else if (all.missing === 0) { done = true; sub = `${plural(all.planned, 'peça na lista', 'peças na lista')}`; }
-      else missing = `Faltam ${plural(all.missing, 'peça', 'peças')} em ${plural(all.items - all.done, 'item', 'itens')}.`;
-      progress = { pct: all.pct, label: `${all.pct}% do enxoval` };
-    } else if (m.id === 'plano') {
-      if (plan.done) { done = true; sub = `${plan.filled} de ${plan.total} campos preenchidos`; }
-      else if (plan.filled === 0) missing = 'O plano está em branco: comece pela maternidade.';
-      else missing = `Falta preencher: ${plan.missing.join(', ')}.`;
-      progress = { pct: Math.round((plan.filled / plan.total) * 100), label: `${plan.filled} de ${plan.total} campos` };
-    } else if (m.id === 'mala') {
-      if (bag.total === 0) missing = 'A lista da mala está vazia: comece pelo essencial.';
-      else if (bag.complete) { done = true; sub = `${bag.done} de ${bag.total} itens conferidos`; }
-      else if (bag.done === bag.total) missing = `A lista tem só ${plural(bag.total, 'item', 'itens')}. Acrescente o resto do essencial e confira.`;
-      else missing = `Faltam ${bag.total - bag.done} de ${bag.total} itens para conferir.`;
-      progress = bag.total ? { pct: Math.round((bag.done / bag.total) * 100), label: `${bag.done} de ${bag.total} conferidos` } : null;
+    } else if (m.id === 'ninho') {
+      const bagPct = bag.total ? Math.round((bag.done / bag.total) * 100) : 0;
+      const planPct = Math.round((plan.filled / plan.total) * 100);
+      const faltas = [];
+      if (ess.items === 0) faltas.push('enxoval vazio');
+      else if (ess.missing > 0) faltas.push(`${plural(ess.missing, 'peça', 'peças')} do essencial`);
+      if (bag.total === 0) faltas.push('mala vazia');
+      else if (!bag.complete) faltas.push(`mala ${bag.done}/${bag.total}`);
+      if (!plan.done) faltas.push(`plano ${plan.filled}/${plan.total}`);
+      if (!faltas.length) { done = true; sub = 'enxoval essencial, mala e plano prontos'; }
+      else missing = `Para o ninho ficar pronto: ${faltas.join(' · ')}.`;
+      progress = { pct: Math.round((ess.pct + bagPct + planPct) / 3), label: `enxoval ${ess.pct}% · mala ${bagPct}% · plano ${planPct}%` };
     }
     return { ...m, index, done, missing, sub, progress, status: done ? 'done' : 'future' };
   });
@@ -4105,7 +4098,86 @@ function stripSvg(journey, night = false) {
   </svg>`;
 }
 
-return { MILESTONES, buildJourney, litFraction, stripSvg, trailPath };
+/* A Jornada do primeiro ano: um marco por mês de vida.
+   Acende pelo tempo desde o nascimento. Cada bebê tem o seu ritmo. */
+const BABY_MONTHS = [
+  { month: 1, id: 'mes1', icon: 'home', short: '1º mês', title: 'Chegando em casa', phrase: 'O primeiro colo em casa',
+    text: 'Os primeiros dias em casa, o cheiro novo, o colo que vira rotina. Vocês aprendem a se conhecer enquanto o mundo lá fora espera.' },
+  { month: 2, id: 'mes2', icon: 'sun', short: '2º mês', title: 'O primeiro sorriso', phrase: 'Quando o sorriso responde',
+    text: 'O sorriso que responde ao de vocês. A partir daqui a conversa começa, mesmo sem palavras.' },
+  { month: 3, id: 'mes3', icon: 'star', short: '3º mês', title: 'Cabeça firme', phrase: 'O mundo ganha foco',
+    text: 'O pescoço ganha força e o olhar acompanha vocês pelo quarto. O bebê começa a participar do que acontece à volta.' },
+  { month: 4, id: 'mes4', icon: 'sparkle', short: '4º mês', title: 'Mãos que descobrem', phrase: 'Tudo vai para a boca',
+    text: 'As mãos encontram a boca, o brinquedo, o cabelo de vocês. Tudo é novidade e vai direto para a boca.' },
+  { month: 5, id: 'mes5', icon: 'map', short: '5º mês', title: 'Quase sentando', phrase: 'O chão vira aventura',
+    text: 'O tronco firma, o rolar aparece e o chão passa a ser um lugar de descoberta.' },
+  { month: 6, id: 'mes6', icon: 'basket', short: '6º mês', title: 'A primeira colherada', phrase: 'A comida entra na história',
+    text: 'A comida entra na rotina, junto com a bagunça. O leite continua sendo o principal.' },
+  { month: 7, id: 'mes7', icon: 'clock', short: '7º mês', title: 'Sentado no mundo', phrase: 'A casa vista de outro ângulo',
+    text: 'Sentado, o bebê vê a casa de outro jeito e quer alcançar tudo o que está à frente.' },
+  { month: 8, id: 'mes8', icon: 'baby', short: '8º mês', title: 'Engatinhando', phrase: 'O primeiro deslocamento',
+    text: 'O primeiro deslocamento por conta própria. A casa pede olhos novos e tomadas protegidas.' },
+  { month: 9, id: 'mes9', icon: 'heart', short: '9º mês', title: 'De pé', phrase: 'Testando o mundo em pé',
+    text: 'Apoiado no sofá, o bebê se levanta e testa o mundo de outra altura. Cair também faz parte.' },
+  { month: 10, id: 'mes10', icon: 'note', short: '10º mês', title: 'Palmas e tchau', phrase: 'A conversa sem palavras',
+    text: 'As mãos ganham repertório: palmas, tchau, "dá aqui". A comunicação começa antes da primeira palavra.' },
+  { month: 11, id: 'mes11', icon: 'moon', short: '11º mês', title: 'Primeiras palavras', phrase: 'Quando o nome sai',
+    text: 'Um "mamã" ou "papá" muda o dia. Mesmo quando não é bem isso, vocês vão reconhecer.' },
+  { month: 12, id: 'mes12', icon: 'star', short: '12º mês', title: 'Um ano de você', phrase: 'O primeiro aniversário',
+    text: 'Um ano desde o primeiro colo. O bebê que chegou não é mais o mesmo, e vocês também não.' },
+];
+
+function monthStartISO(birthISO, months) {
+  const b = new Date(`${birthISO}T12:00:00`);
+  const d = new Date(b.getTime());
+  d.setMonth(b.getMonth() + months);
+  const y = d.getFullYear();
+  const mo = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${mo}-${day}`;
+}
+
+function buildBabyJourney(state, todayISO = todayLocalISO()) {
+  const birth = state && state.birth && /^\d{4}-\d{2}-\d{2}$/.test(state.birth.date || '') ? state.birth.date : null;
+  const age = birth ? __m['js/phase.js'].babyAge(birth, todayISO) : null;
+  const list = BABY_MONTHS.map((m, index) => {
+    const startISO = birth ? monthStartISO(birth, m.month - 1) : null;
+    const endISO = birth ? monthStartISO(birth, m.month) : null;
+    const done = Boolean(endISO && todayISO >= endISO);
+    const current = Boolean(startISO && endISO && todayISO >= startISO && todayISO < endISO);
+    let missing = ''; let sub = '';
+    if (!birth) {
+      missing = 'Informe a data do nascimento para os meses acenderem.';
+    } else if (done) {
+      sub = `Chegou em ${formatDateBR(endISO)}`;
+    } else if (current) {
+      missing = `Em andamento desde ${formatDateBR(startISO)}.`;
+    } else {
+      const daysTo = diffCalendarDays(todayISO, startISO);
+      const w = Math.floor(daysTo / 7);
+      const d = daysTo % 7;
+      const parts = [];
+      if (w > 0) parts.push(plural(w, 'semana', 'semanas'));
+      if (d > 0) parts.push(plural(d, 'dia', 'dias'));
+      missing = `Chega em ${formatDateBR(startISO)}${parts.length ? ` — faltam ${parts.join(' e ')}` : ''}.`;
+    }
+    return { ...m, kind: 'mes', index, done, missing, sub, progress: null, status: done ? 'done' : current ? 'next' : 'future' };
+  });
+  const done = list.filter((m) => m.done).length;
+  const next = list.find((m) => m.status === 'next') || null;
+  return {
+    list,
+    done,
+    total: list.length,
+    pct: Math.round((done / list.length) * 100),
+    next,
+    hasBirth: Boolean(birth),
+    hasGestation: false,
+    age,
+  };
+}
+
+return { MILESTONES, BABY_MONTHS, buildJourney, buildBabyJourney, litFraction, stripSvg, trailPath };
 })();
 
 __m['js/phase.js'] = (function () {
@@ -4367,7 +4439,7 @@ const { escapeHtml: esc, toast } = __m['js/components.js'];
 const { icon } = __m['js/icons.js'];
 const { ring, barChart } = __m['js/charts.js'];
 const { quickLog, startSleep, stopSleep, sleepElapsedMinutes } = __m['js/actions.js'];
-const { buildJourney, stripSvg } = __m['js/journey.js'];
+const { buildJourney, buildBabyJourney, stripSvg } = __m['js/journey.js'];
 const { babyAge, babyWeekInfo, birthLabel, formatBabyAge } = __m['js/phase.js'];
 const theme = __m['js/theme.js'];
 
@@ -4392,7 +4464,7 @@ function renderTodayBebeView(root, ctx) {
   const bathDays = lastBathDaysAgo(state.routineLogs, today);
   const stock = diaperStockSummary(state, today);
   const vac = vaccineSummary(state.vaccines, today);
-  const journey = buildJourney(state, today);
+  const journey = buildBabyJourney(state, today);
   const enx = enxovalProgress(state);
   const budget = state.budgetCapCents !== null ? formatBRL(state.budgetCapCents) : null;
 
@@ -4441,11 +4513,11 @@ function renderTodayBebeView(root, ctx) {
 
     <section class="card journey-entry">
       <div class="je-copy">
-        <p class="eyebrow">A Jornada</p>
-        <h3>${journey.done} de ${journey.total} marcos acesos</h3>
+        <p class="eyebrow">A Jornada do primeiro ano</p>
+        <h3>${journey.done} de ${journey.total} meses</h3>
         <p class="help-text">${journey.next
-          ? `Próximo a acender: <strong>${esc(journey.next.title)}</strong>${journey.next.missing ? ` · ${esc(journey.next.missing)}` : ''}`
-          : 'O caminho até a chegada está inteiro. Vale rever de vez em quando.'}</p>
+          ? `Agora: <strong>${esc(journey.next.title)}</strong> · mês ${journey.next.month}${journey.next.missing ? ` · ${esc(journey.next.missing)}` : ''}`
+          : 'O primeiro ano inteiro, mês a mês. Vale rever de vez em quando.'}</p>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-journey">${icon('map')} Abrir o mapa</button>
       </div>
       <div class="je-strip">${stripSvg(journey, theme.isDark(state.theme))}</div>
@@ -4569,6 +4641,7 @@ const { lineChart } = __m['js/charts.js'];
 const { weekInfo, formatLength, formatWeight, fruitArticle } = __m['js/weeks.js'];
 const { birthLabel, birthValid } = __m['js/phase.js'];
 const { reopenGestation } = __m['js/phaseActions.js'];
+const { buildJourney } = __m['js/journey.js'];
 
 const PLAN_FIELDS = [
   ['maternity', 'Maternidade'],
@@ -4598,6 +4671,7 @@ function renderArquivoView(root, ctx) {
   const plan = state.birthPlan || {};
   const planFilled = PLAN_FIELDS.filter(([key]) => String(plan[key] || '').trim());
   const bag = Array.isArray(plan.bag) ? plan.bag : [];
+  const journey = buildJourney(state, today);
   const symptoms = symptomCounts(state, 60, birthDate);
   const symptomRows = Object.entries(symptoms).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const careWeek = careRange(state, birthDate, 7);
@@ -4728,6 +4802,11 @@ function renderArquivoView(root, ctx) {
         </section>
 
         <section class="card">
+          <div class="section-head"><div><h3>A Jornada da gestação</h3><p class="help-text">${journey.done} de ${journey.total} marcos acesos · ${journey.pct}% do caminho.</p></div></div>
+          <ul class="jy-trail">${journey.list.map((m) => `<li class="is-${m.status}"><span class="jy-dot" aria-hidden="true"></span><div><p class="jy-row-title">${esc(m.title)}<span class="jy-week">${m.kind === 'tempo' ? `semana ${m.week}` : 'preparo'}</span></p>${m.phrase ? `<p class="jy-row-phrase">${esc(m.phrase)}</p>` : ''}<p class="jy-row-sub">${esc(m.done ? (m.sub || 'Aceso') : m.missing)}</p></div></li>`).join('')}</ul>
+        </section>
+
+        <section class="card">
           <div class="section-head"><div><h3>Voltar atrás</h3></div></div>
           <p class="help-text">Se precisar registrar algo da gestação, dá para voltar à fase gestante. A data do nascimento continua guardada e a fase bebê volta em um toque.</p>
           <button type="button" class="btn btn-secondary" id="btn-back-gest-2">${icon('arrowLeft')} Voltar para a fase gestante</button>
@@ -4744,11 +4823,12 @@ return { renderArquivoView };
 })();
 
 __m['js/views/today.js'] = (function () {
-const { calculateGestationalAge, todayLocalISO, formatDateBR, formatDuration, formatBRL, routineDaySummary, routineRangeSeries, careDay, waterTotalMl, careRange, glucoseSeries, glucoseStats, enxovalProgress, vaccineSummary, sleepMinutesOf, formatRelativeDay, litersLabel, plural } = __m['js/calculations.js'];
+const { calculateGestationalAge, todayLocalISO, formatDateBR, formatDuration, formatBRL, routineDaySummary, routineRangeSeries, careDay, waterTotalMl, careRange, glucoseSeries, glucoseStats, movementStats, enxovalProgress, vaccineSummary, sleepMinutesOf, formatRelativeDay, litersLabel, nowTimeHM, GLUCOSE_CONTEXTS, plural } = __m['js/calculations.js'];
 const { escapeHtml: esc, openModal, toast } = __m['js/components.js'];
+const { generateId } = __m['js/state.js'];
 const { icon } = __m['js/icons.js'];
 const { ring, barChart } = __m['js/charts.js'];
-const { addWater, quickLog, startSleep, stopSleep, sleepElapsedMinutes } = __m['js/actions.js'];
+const { addWater, addGlucose, quickLog, startSleep, stopSleep, sleepElapsedMinutes } = __m['js/actions.js'];
 const { weekInfo, pixelArt, formatLength, formatWeight, fruitArticle } = __m['js/weeks.js'];
 const { buildJourney, stripSvg } = __m['js/journey.js'];
 const { openBirthModal } = __m['js/phaseActions.js'];
@@ -4797,7 +4877,12 @@ function renderTodayView(root, ctx) {
   const vac = vaccineSummary(state.vaccines, today);
   const activeSleepMin = sleepElapsedMinutes(state.activeSleep);
   const mamadasWeek = series.reduce((a, d) => a + d.mamadas, 0);
-
+  const mov = movementStats(state.movements, today, 7);
+  const planState = state.birthPlan || {};
+  const planFields = [['maternity', 'maternidade'], ['address', 'endereço'], ['route', 'caminho'], ['teamPhone', 'telefone da equipe'], ['maternityPhone', 'telefone da maternidade'], ['firstCall', 'quem avisar primeiro']];
+  const planFilledCount = planFields.filter(([k]) => String(planState[k] || '').trim()).length;
+  const planPct = Math.round((planFilledCount / planFields.length) * 100);
+  const bagDone = Array.isArray(planState.bag) ? planState.bag.filter((b) => b && b.done).length : 0;
   const nextAppt = upcoming[0];
 
   root.innerHTML = `
@@ -4866,10 +4951,10 @@ function renderTodayView(root, ctx) {
     })()}
 
     <div class="quick-grid" aria-label="Registro rápido">
-      <button type="button" class="quick tone-mamada" data-quick="mamada"><span class="quick-icon">${icon('bottle')}</span><strong>Mamada</strong><small>registrar agora</small><span class="quick-plus">+</span></button>
-      <button type="button" class="quick tone-troca" data-quick="troca"><span class="quick-icon">${icon('diaper')}</span><strong>Troca</strong><small>registrar agora</small><span class="quick-plus">+</span></button>
-      <button type="button" class="quick tone-sono" data-quick="sono"><span class="quick-icon">${icon('moon')}</span><strong>${state.activeSleep ? 'Encerrar sono' : 'Sono'}</strong><small>${state.activeSleep ? `há ${formatDuration(activeSleepMin)}` : 'iniciar cronômetro'}</small><span class="quick-plus">${state.activeSleep ? '■' : '+'}</span></button>
       <button type="button" class="quick tone-anotacao" data-quick="agua"><span class="quick-icon">${icon('droplet')}</span><strong>Água</strong><small>+250 mL</small><span class="quick-plus">+</span></button>
+      <button type="button" class="quick tone-troca" data-quick="glicose"><span class="quick-icon">${icon('chart')}</span><strong>Glicose</strong><small>anotar medição</small><span class="quick-plus">+</span></button>
+      <button type="button" class="quick tone-mamada" data-quick="movimento"><span class="quick-icon">${icon('baby')}</span><strong>Movimento</strong><small>${mov.todayCount ? `${mov.todayCount} hoje` : 'registrar agora'}</small><span class="quick-plus">+</span></button>
+      <button type="button" class="quick tone-sono" data-open-qe><span class="quick-icon">${icon('note')}</span><strong>Anotação</strong><small>escrever livre</small><span class="quick-plus">+</span></button>
     </div>
 
     <div class="stat-strip">
@@ -4884,9 +4969,9 @@ function renderTodayView(root, ctx) {
         <span class="stat-note">${enx.owned}/${enx.planned} peças · ${enx.pct}%</span>
       </div>
       <div class="stat">
-        <span class="stat-label">Última mamada</span>
-        <span class="stat-val">${routine.mamadas.sinceLast !== null ? formatDuration(routine.mamadas.sinceLast) : '—'}</span>
-        <span class="stat-note">${routine.mamadas.count} hoje${routine.mamadas.avgGap ? ` · intervalo ${formatDuration(routine.mamadas.avgGap)}` : ''}</span>
+        <span class="stat-label">Última glicose</span>
+        <span class="stat-val">${glucose.count ? `${glucose.last.value}<small class="muted" style="font-size:.7rem;font-weight:600"> mg/dL</small>` : '—'}</span>
+        <span class="stat-note">${glucose.count ? `${plural(glucose.count, 'registro', 'registros')} · média ${glucose.avg}` : 'use o atalho Glicose'}</span>
       </div>
       <div class="stat">
         <span class="stat-label">Água dela</span>
@@ -4899,17 +4984,17 @@ function renderTodayView(root, ctx) {
       <div class="stack">
         <section class="card">
           <div class="section-head"><div><h3>O que os registros dizem</h3><p class="help-text">Resumo automático dos últimos 7 dias.</p></div>
-            <button type="button" class="btn btn-ghost btn-sm" data-go="bebe">Ver rotina</button></div>
-          ${insightRow('bottle', `${mamadasWeek} mamadas em 7 dias`, routine.mamadas.count ? `Hoje: ${routine.mamadas.count}${routine.mamadas.totalMl ? ` · ${routine.mamadas.totalMl} mL na mamadeira` : ''}${routine.mamadas.sinceLast !== null ? ` · última há ${formatDuration(routine.mamadas.sinceLast)}` : ''}` : 'Nenhum registro hoje ainda. Use o atalho acima.')}
-          ${insightRow('diaper', `${routine.trocas.count} trocas hoje`, routine.trocas.count ? `${routine.trocas.xixi} com xixi · ${routine.trocas.coco} com cocô` : 'Sem trocas registradas hoje.')}
-          ${insightRow('moon', routine.sono.count ? `${formatDuration(routine.sono.total)} de sono hoje` : 'Sono sem registro hoje', routine.sono.count ? `${routine.sono.count} período(s) · maior ${formatDuration(routine.sono.longest)}` : 'Inicie o cronômetro no atalho Sono.')}
-          ${insightRow('droplet', `${litersLabel(waterMl)} de água hoje`, `média de ${litersLabel(waterAvg)} nos últimos 7 dias${sleepAvgMin !== null ? ` · sono médio ${formatDuration(sleepAvgMin)}` : ''}`)}
-          ${glucose.count ? insightRow('chart', `Glicose: ${glucose.last.value} mg/dL no último registro`, `${plural(glucose.count, 'registro', 'registros')} · média ${glucose.avg} · faixa ${glucose.min}–${glucose.max} mg/dL`) : insightRow('chart', 'Glicose sem registros', 'Adicione medições em Cuidados para ver o gráfico ao longo do tempo.')}
+            <button type="button" class="btn btn-ghost btn-sm" data-go="cuidados">Ver cuidados</button></div>
+          ${glucose.count ? insightRow('chart', `Glicose: ${glucose.last.value} mg/dL no último registro`, `${plural(glucose.count, 'registro', 'registros')} · média ${glucose.avg} · faixa ${glucose.min}–${glucose.max} mg/dL`) : insightRow('chart', 'Glicose sem registros', 'Use o atalho Glicose para anotar uma medição.')}
+          ${insightRow('droplet', `${litersLabel(waterMl)} de água hoje`, `referência ${litersLabel(waterRef)} · média de ${litersLabel(waterAvg)} nos últimos 7 dias`)}
+          ${insightRow('baby', `${mov.todayCount} ${mov.todayCount === 1 ? 'movimento do bebê hoje' : 'movimentos do bebê hoje'}`, mov.last ? `Último em ${formatDateBR(mov.last.date)}${mov.last.time ? ` às ${mov.last.time}` : ''}` : 'Nenhum movimento registrado ainda. Use o atalho Movimento.')}
+          ${sleepAvgMin !== null ? insightRow('moon', `Sono dela: média de ${formatDuration(sleepAvgMin)}`, 'O que você anota em Cuidados aparece aqui.') : insightRow('moon', 'Sono dela sem registro', 'Dá para anotar em Cuidados, no diário da mãe.')}
         </section>
 
         <section class="card">
-          <div class="section-head"><div><h3>Mamadas por dia</h3><p class="help-text">Últimos 7 dias.</p></div></div>
-          ${barChart(series.map((d) => ({ label: d.label, value: d.mamadas, title: `${formatDateBR(d.day)}: ${d.mamadas} mamada(s)` })), { ariaLabel: 'Mamadas nos últimos 7 dias' })}
+          <div class="section-head"><div><h3>Movimentos do bebê por dia</h3><p class="help-text">Últimos 7 dias.</p></div><button type="button" class="btn btn-ghost btn-sm" data-go="cuidados">Cuidados</button></div>
+          ${barChart(mov.series.map((d) => ({ label: d.label, value: d.value, title: `${formatDateBR(d.day)}: ${d.value} movimento(s)` })), { ariaLabel: 'Movimentos do bebê nos últimos 7 dias' })}
+          <p class="help-text" style="margin-top:.5rem">${mov.weekTotal ? `${plural(mov.weekTotal, 'registro', 'registros')} em 7 dias · média ${mov.avgPerDay ? mov.avgPerDay.toFixed(1) : '—'} por dia com registro.` : 'Sem movimentos registrados nos últimos 7 dias.'}</p>
         </section>
       </div>
 
@@ -4929,8 +5014,9 @@ function renderTodayView(root, ctx) {
         </section>
 
         <section class="card">
-          <div class="section-head"><div><h3>Vacinas</h3></div><button type="button" class="btn btn-ghost btn-sm" data-go="bebe" data-section="vacinas">Abrir</button></div>
-          <p class="help-text">${vac.total === 0 ? 'Nenhuma vacina registrada.' : vac.next ? `Próxima prevista: ${esc(vac.next.name)} em ${formatDateBR(vac.next.date)}.` : `${vac.applied.length} dose(s) registradas.`}</p>
+          <div class="section-head"><div><h3>Plano de parto</h3></div><button type="button" class="btn btn-ghost btn-sm" data-go="cuidados">Abrir</button></div>
+          <div class="progress-row"><div class="progress"><div class="progress-fill" style="width:${planPct}%"></div></div><span class="progress-num">${planPct}%</span></div>
+          <p class="help-text" style="margin-top:.5rem">${planFilledCount} de ${planFields.length} campos preenchidos · ${plural(bagDone, 'item conferido na mala', 'itens conferidos na mala')}</p>
         </section>
       </div>
     </div>
@@ -4946,12 +5032,63 @@ function renderTodayView(root, ctx) {
   root.querySelectorAll('[data-quick]').forEach((b) => {
     b.onclick = () => {
       const what = b.dataset.quick;
-      if (what === 'mamada') quickLog(ctx, 'mamada', { method: 'Peito' });
-      else if (what === 'troca') quickLog(ctx, 'troca', { diaper: 'Xixi' });
+      if (what === 'agua') addWater(ctx, 250);
+      else if (what === 'glicose') openGlucoseQuick(ctx);
+      else if (what === 'movimento') addMovementQuick(ctx);
       else if (what === 'sono') (state.activeSleep ? stopSleep(ctx) : startSleep(ctx));
-      else if (what === 'agua') addWater(ctx, 250);
+      else if (what === 'mamada') quickLog(ctx, 'mamada', { method: 'Peito' });
+      else if (what === 'troca') quickLog(ctx, 'troca', { diaper: 'Xixi' });
     };
   });
+}
+
+function openGlucoseQuick(ctx) {
+  openModal(
+    'Glicose',
+    `<form id="glu-quick" class="form-grid" novalidate>
+      <div class="form-field">
+        <label for="gq-value">Valor (mg/dL)</label>
+        <input id="gq-value" type="number" inputmode="numeric" min="20" max="900" step="1" placeholder="ex.: 102" />
+      </div>
+      <div class="form-field">
+        <label for="gq-context">Momento</label>
+        <select id="gq-context">${GLUCOSE_CONTEXTS.map((c) => `<option>${esc(c)}</option>`).join('')}</select>
+      </div>
+      <p class="help-text form-field full">O diário guarda o número. Interpretar é com a equipe de pré-natal.</p>
+      <div id="gq-error" class="field-error form-field full" role="alert"></div>
+      <div class="form-field full btn-row">
+        <button type="submit" class="btn btn-primary">Registrar</button>
+        <button type="button" class="btn btn-secondary" id="gq-cancel">Cancelar</button>
+      </div>
+    </form>`,
+    (body, close) => {
+      body.querySelector('#gq-cancel').onclick = close;
+      body.querySelector('#glu-quick').onsubmit = (e) => {
+        e.preventDefault();
+        const input = body.querySelector('#gq-value');
+        const value = Number(input.value);
+        if (!Number.isFinite(value) || value < 20 || value > 900) {
+          body.querySelector('#gq-error').textContent = 'Informe um valor entre 20 e 900 mg/dL.';
+          input.focus();
+          return;
+        }
+        const ok = addGlucose(ctx, { date: todayLocalISO(), time: nowTimeHM(), value: Math.round(value), context: body.querySelector('#gq-context').value });
+        if (ok) close();
+      };
+    }
+  );
+}
+
+function addMovementQuick(ctx) {
+  const rec = { id: generateId('mov'), date: todayLocalISO(), time: nowTimeHM() };
+  const ok = ctx.updateState((s) => s.movements.push(rec));
+  if (ok) {
+    toast(`Movimento do bebê registrado às ${rec.time}`, {
+      label: 'Desfazer',
+      run: () => ctx.updateState((s) => { s.movements = s.movements.filter((m) => m.id !== rec.id); }),
+    });
+  }
+  return ok;
 }
 
 function openGestationModal(ctx) {
@@ -9122,10 +9259,10 @@ return { renderMemoriasView };
 __m['js/views/jornada.js'] = (function () {
 /* A Jornada — mapa em pixel art do caminho até o parto.
    Lê só os dados que já estão no diário: semana gestacional, enxoval, plano e mala. */
-const { buildJourney, litFraction, trailPath } = __m['js/journey.js'];
-const { todayLocalISO, calculateGestationalAge, formatDateBR } = __m['js/calculations.js'];
+const { buildJourney, buildBabyJourney, litFraction, trailPath } = __m['js/journey.js'];
+const { todayLocalISO, calculateGestationalAge, formatDateBR, plural } = __m['js/calculations.js'];
 const theme = __m['js/theme.js'];
-const { isBaby } = __m['js/phase.js'];
+const { isBaby, babyAge, formatBabyAge } = __m['js/phase.js'];
 const { undoBirth } = __m['js/phaseActions.js'];
 const { escapeHtml: esc } = __m['js/components.js'];
 const { icon, paths: ICON_PATHS } = __m['js/icons.js'];
@@ -9232,10 +9369,10 @@ function medallion(m, x, y, side, selected, night) {
   </g>`;
 }
 
-function landmark(m, x, y, selected, night) {
+function landmark(m, x, y, selected, night, isLast = false) {
   const done = m.status === 'done';
   const next = m.status === 'next';
-  const isCastle = m.id === 'chegada';
+  const isCastle = Boolean(isLast);
   const rows = ART[isCastle ? 'castle' : 'house'];
   const px = 4;
   const w = rows[0].length * px;
@@ -9277,9 +9414,10 @@ function mapSvg(journey, night = false) {
     .map(([x, y]) => decor(ART.star, 3, x, y, 'jy-twinkle')).join('');
 
   const nodes = journey.list.map((m, i) => {
-    const [x, y, side] = POS[i];
+    const [x, y, side] = POS[i] || POS[POS.length - 1];
     const selected = m.id === selectedId;
-    if (m.id === 'descoberta' || m.id === 'chegada') return landmark(m, x, y, selected, night);
+    const isLast = i === journey.list.length - 1;
+    if (i === 0 || isLast) return landmark(m, x, y, selected, night, isLast);
     return medallion(m, x, y, side, selected, night);
   }).join('');
 
@@ -9314,43 +9452,49 @@ function mapSvg(journey, night = false) {
 /* ---------- painel do marco ---------- */
 const ACTIONS = {
   ultrassom: { label: 'Abrir o pré-natal', route: 'agenda', section: 'prenatal', icon: 'calendar' },
+  morfo: { label: 'Abrir o pré-natal', route: 'agenda', section: 'prenatal', icon: 'calendar' },
   chute: { label: 'Registrar movimento', route: 'cuidados', section: 'parto', icon: 'baby' },
-  metade: { label: 'Ver a semana de vocês', route: 'today', icon: 'sun' },
+  trimestre1: { label: 'Ver a semana de vocês', route: 'today', icon: 'sun' },
+  barriga: { label: 'Ver a semana de vocês', route: 'today', icon: 'sun' },
+  conexao: { label: 'Ver a semana de vocês', route: 'today', icon: 'sun' },
   terceiro: { label: 'Ver a semana de vocês', route: 'today', icon: 'sun' },
-  'enxoval-essencial': { label: 'Abrir o enxoval', route: 'enxoval', icon: 'basket' },
-  plano: { label: 'Abrir o plano de parto', route: 'cuidados', section: 'parto', icon: 'note' },
-  'enxoval-completo': { label: 'Abrir o enxoval', route: 'enxoval', icon: 'basket' },
-  mala: { label: 'Conferir a mala', route: 'cuidados', section: 'parto', icon: 'list' },
+  ninho: { label: 'Abrir o enxoval', route: 'enxoval', icon: 'basket' },
   reta: { label: 'Ver a agenda', route: 'agenda', icon: 'calendar' },
-  termo: { label: 'Ver o plano de parto', route: 'cuidados', section: 'parto', icon: 'note' },
 };
 
-function detailHtml(m, journey) {
+function detailHtml(m, journey, baby = false) {
   if (!m) return `<div class="jy-detail-empty">
       <p class="eyebrow">Como o mapa funciona</p>
-      <h3>Toque em um marco</h3>
-      <p class="help-text">Os marcos de tempo acendem sozinhos pela semana gestacional. Os de preparo acendem pelo que já está no enxoval, no plano de parto e na mala — nada aqui é marcado à mão. Toque de novo no mesmo marco para soltar a seleção.</p>
+      <h3>${baby ? 'Toque em um mês' : 'Toque em um marco'}</h3>
+      <p class="help-text">${baby
+        ? 'Cada mês acende sozinho pelo tempo de vida do bebê, contado desde o nascimento. Os meses são um guia, não uma prova: cada bebê tem o seu ritmo. Toque de novo no mesmo mês para soltar a seleção.'
+        : 'Os marcos de tempo acendem sozinhos pela semana gestacional. Os de preparo acendem pelo que já está no enxoval, no plano de parto e na mala — nada aqui é marcado à mão. Toque de novo no mesmo marco para soltar a seleção.'}</p>
     </div>`;
-  const kindLabel = m.kind === 'tempo' ? `semana ${m.week}` : 'preparo';
+  const kindLabel = m.kind === 'tempo' ? `semana ${m.week}` : m.kind === 'mes' ? `mês ${m.month}` : 'preparo';
   const badge = m.done ? 'badge-ok' : m.status === 'next' ? 'badge-gold' : '';
   const stateLabel = m.done ? 'Aceso' : m.status === 'next' ? 'Próximo' : 'A caminho';
-  const action = ACTIONS[m.id];
+  const action = ACTIONS[m.id] || (m.kind === 'mes' ? { label: 'Guardar uma memória', route: 'memorias', icon: 'sparkle' } : null);
   const needsGestation = !journey.hasGestation && m.kind === 'tempo';
   return `
     <div class="jy-detail-head">
       <div>
-        <p class="eyebrow">Marco ${m.index + 1} de ${journey.total} · ${kindLabel}</p>
+        <p class="eyebrow">${baby ? 'Mês' : 'Marco'} ${m.index + 1} de ${journey.total} · ${kindLabel}</p>
         <h3>${esc(m.title)}</h3>
+        ${m.phrase ? `<p class="jy-detail-phrase">${esc(m.phrase)}</p>` : ''}
       </div>
-      <span class="badge ${badge}">${stateLabel}</span>
+      <span class="badge ${badge}">${m.optional ? 'opcional' : stateLabel}</span>
     </div>
     <p class="jy-detail-text">${esc(m.text)}</p>
     ${m.done
       ? `<div class="jy-box is-done">${icon('check')}<span><strong>Aceso.</strong> ${esc(m.sub || 'Marco cumprido.')}</span></div>`
       : `<div class="jy-box">${icon(m.icon)}<span>${esc(m.missing)}</span></div>`}
     <p class="help-text jy-origin">${m.kind === 'preparo'
-      ? `Este marco vem de: ${({ 'enxoval-essencial': 'enxoval essencial', 'enxoval-completo': 'enxoval completo', plano: 'plano de parto', mala: 'mala da maternidade' })[m.id]}. Ele não é marcado à mão: para desmarcar, edite a origem.`
-      : 'Este marco acende sozinho pela semana gestacional; não precisa marcar.'}</p>
+      ? 'Este marco vem do enxoval essencial, da mala e do plano de parto. Ele não é marcado à mão: para desmarcar, edite a origem.'
+      : m.kind === 'mes'
+        ? 'Este mês acende sozinho pelo tempo de vida do bebê; não precisa marcar.'
+        : m.optional
+          ? 'Este marco acende pela semana, mas é opcional: só vale se vocês quiserem descobrir o sexo.'
+          : 'Este marco acende sozinho pela semana gestacional; não precisa marcar.'}</p>
     ${m.id === 'chegada' && journey.hasBirth
       ? `<button type="button" class="btn btn-ghost btn-sm" data-jy-undo-birth>${icon('arrowLeft')} Ainda não nasceu — desfazer o registro</button>`
       : ''}
@@ -9373,11 +9517,12 @@ function detailHtml(m, journey) {
 
 function trailHtml(journey) {
   return journey.list.map((m) => {
-    const when = m.kind === 'tempo' ? `semana ${m.week}` : 'preparo';
+    const when = m.kind === 'tempo' ? `semana ${m.week}` : m.kind === 'mes' ? `mês ${m.month}` : 'preparo';
     return `<li class="is-${m.status}">
       <span class="jy-dot" aria-hidden="true"></span>
       <div>
-        <p class="jy-row-title">${esc(m.title)}<span class="jy-week">${when}</span></p>
+        <p class="jy-row-title">${esc(m.title)}<span class="jy-week">${m.optional ? `${when} · opcional` : when}</span></p>
+        ${m.phrase ? `<p class="jy-row-phrase">${esc(m.phrase)}</p>` : ''}
         <p class="jy-row-sub">${esc(m.done ? (m.sub || 'Aceso') : m.missing)}</p>
       </div>
     </li>`;
@@ -9389,7 +9534,8 @@ let selectedId = null;
 
 function renderJornadaView(root, ctx) {
   const { state, navigate } = ctx;
-  const journey = buildJourney(state, todayLocalISO());
+  const babyPhase = isBaby(state);
+  const journey = babyPhase ? buildBabyJourney(state, todayLocalISO()) : buildJourney(state, todayLocalISO());
   if (!selectedId || !journey.list.some((m) => m.id === selectedId)) {
     selectedId = journey.next ? journey.next.id : journey.list[journey.list.length - 1].id;
   }
@@ -9398,16 +9544,20 @@ function renderJornadaView(root, ctx) {
   const prepTotal = journey.list.filter((m) => m.kind === 'preparo').length;
   const prepDone = journey.list.filter((m) => m.kind === 'preparo' && m.done).length;
   const daysLeft = journey.ga ? Math.max(0, 280 - journey.ga.totalDays) : null;
-  const baby = isBaby(state);
+  const baby = babyPhase;
+  const babyAgeObj = baby ? babyAge(state.birth && state.birth.date, todayLocalISO()) : null;
+  const gestJourney = baby ? buildJourney(state, todayLocalISO()) : null;
+  const ninho = journey.list.find((m) => m.id === 'ninho');
+  const prepPct = ninho && ninho.progress ? ninho.progress.pct : 0;
   const night = theme.isDark(state.theme);
   const birthGa = state.birth && state.gestationRef ? calculateGestationalAge(state.gestationRef, state.birth.date) : null;
 
   root.innerHTML = `
     <div class="page-header">
       <div>
-        <p class="eyebrow">A Jornada</p>
-        <h2 class="page-title">O caminho até ${babyLabel}</h2>
-        <p class="page-subtitle">${baby ? 'O caminho que vocês percorreram até a chegada, do jeito que ficou registrado.' : 'Os marcos do tempo acendem sozinhos; os de preparo acendem quando ficam prontos de verdade.'}</p>
+        <p class="eyebrow">${baby ? 'A Jornada do primeiro ano' : 'A Jornada'}</p>
+        <h2 class="page-title">${baby ? `O primeiro ano de ${babyLabel}` : `O caminho até ${babyLabel}`}</h2>
+        <p class="page-subtitle">${baby ? 'Os 12 primeiros meses, um por um. Cada bebê tem o seu ritmo: os meses são um guia, não uma prova.' : 'Os marcos do tempo acendem sozinhos; os de preparo acendem quando ficam prontos de verdade.'}</p>
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-secondary" id="jy-back">${icon('arrowLeft')} Hoje</button>
@@ -9417,26 +9567,28 @@ function renderJornadaView(root, ctx) {
 
     <div class="stat-strip jy-stats">
       <div class="stat">
-        <span class="stat-label">${baby ? 'Ao nascer' : 'Semana'}</span>
-        <span class="stat-val">${baby ? (birthGa ? `${birthGa.weeks}` : '—') : journey.ga ? `${journey.ga.weeks}` : '—'}${(baby ? birthGa : journey.ga) ? '<small class="jy-stat-small"> sem</small>' : ''}</span>
+        <span class="stat-label">${baby ? 'Idade' : 'Semana'}</span>
+        <span class="stat-val">${baby ? (babyAgeObj ? esc(formatBabyAge(babyAgeObj)) : '—') : journey.ga ? `${journey.ga.weeks}` : '—'}${!baby && journey.ga ? '<small class="jy-stat-small"> sem</small>' : ''}</span>
         <span class="stat-note">${baby
-          ? (birthGa && state.birth ? `${birthGa.days} d · chegou em ${formatDateBR(state.birth.date)}` : 'sem referência de gestação')
+          ? (state.birth ? `nasceu em ${formatDateBR(state.birth.date)}` : 'informe o nascimento')
           : journey.ga ? `${journey.ga.days} d · ${daysLeft} dias para 40 semanas` : 'informe a gestação'}</span>
       </div>
       <div class="stat ${journey.done === journey.total ? 'ok' : ''}">
-        <span class="stat-label">Marcos</span>
+        <span class="stat-label">${baby ? 'Meses' : 'Marcos'}</span>
         <span class="stat-val">${journey.done}<small class="jy-stat-small"> de ${journey.total}</small></span>
-        <span class="stat-note">${journey.pct}% do caminho</span>
+        <span class="stat-note">${baby ? `${journey.pct}% do primeiro ano` : `${journey.pct}% do caminho`}</span>
       </div>
       <div class="stat">
-        <span class="stat-label">Preparo</span>
-        <span class="stat-val">${prepDone}<small class="jy-stat-small"> de ${prepTotal}</small></span>
-        <span class="stat-note">enxoval, plano e mala</span>
+        <span class="stat-label">${baby ? 'Gestação' : 'Preparo'}</span>
+        <span class="stat-val">${baby ? `${gestJourney.done}<small class="jy-stat-small"> de ${gestJourney.total}</small>` : `${prepPct}<small class="jy-stat-small">%</small>`}</span>
+        <span class="stat-note">${baby ? 'marcos guardados no Arquivo' : 'enxoval, mala e plano'}</span>
       </div>
       <div class="stat">
-        <span class="stat-label">Próximo</span>
-        <span class="stat-val is-text">${!journey.hasGestation ? 'A definir' : journey.next ? esc(journey.next.title) : 'Caminho completo'}</span>
-        <span class="stat-note">${!journey.hasGestation ? 'o mapa acende com a data' : journey.next ? (journey.next.kind === 'tempo' ? `semana ${journey.next.week}` : 'preparo') : 'todos os marcos acesos'}</span>
+        <span class="stat-label">${baby ? 'Próximo mês' : 'Próximo'}</span>
+        <span class="stat-val is-text">${!baby && !journey.hasGestation ? 'A definir' : journey.next ? esc(journey.next.title) : (baby ? 'Primeiro ano completo' : 'Caminho completo')}</span>
+        <span class="stat-note">${baby
+          ? (journey.next ? `mês ${journey.next.month} de 12` : 'todos os meses vividos')
+          : !journey.hasGestation ? 'o mapa acende com a data' : journey.next ? (journey.next.kind === 'tempo' ? `semana ${journey.next.week}` : 'preparo') : 'todos os marcos acesos'}</span>
       </div>
     </div>
 
@@ -9451,22 +9603,26 @@ function renderJornadaView(root, ctx) {
           </div>
         </div>
         ${mapSvg(journey, night)}
-        <p class="jy-hint">${journey.hasGestation
-          ? 'Toque em um marco do mapa para ver o que falta para ele acender.'
-          : 'Sem a data da gestação, os marcos de tempo ficam apagados. Os de preparo continuam valendo.'}</p>
+        <p class="jy-hint">${baby
+          ? 'Toque em um mês para ver o que já passou e o que vem. Cada bebê tem o seu ritmo.'
+          : journey.hasGestation
+            ? 'Toque em um marco do mapa para ver o que falta para ele acender.'
+            : 'Sem a data da gestação, os marcos de tempo ficam apagados. Os de preparo continuam valendo.'}</p>
       </section>
 
       <div class="stack">
-        <section class="card jy-detail" id="jy-detail" aria-live="polite">${detailHtml(selected, journey)}</section>
+        <section class="card jy-detail" id="jy-detail" aria-live="polite">${detailHtml(selected, journey, baby)}</section>
         <section class="card">
           <div class="section-head">
             <div>
-              <h3>A trilha inteira</h3>
-              <p class="help-text">Os ${journey.total} marcos, na ordem do caminho.</p>
+              <h3>${baby ? 'Os 12 meses' : 'A trilha inteira'}</h3>
+              <p class="help-text">${baby ? 'Um mês por linha, do primeiro colo ao primeiro aniversário.' : `Os ${journey.total} marcos, na ordem do caminho.`}</p>
             </div>
           </div>
           <ul class="jy-trail">${trailHtml(journey)}</ul>
-          <p class="help-text jy-note">O mapa só mostra o que vocês registraram. O que cada etapa significa para a gestação de vocês é conversa com a equipe de pré-natal.</p>
+          <p class="help-text jy-note">${baby
+            ? 'Cada bebê tem o seu ritmo: os meses são um guia, não uma prova. O que vale é o que vocês registram.'
+            : 'O mapa só mostra o que vocês registraram. O que cada etapa significa para a gestação de vocês é conversa com a equipe de pré-natal.'}</p>
         </section>
       </div>
     </div>
@@ -9480,12 +9636,12 @@ function renderJornadaView(root, ctx) {
     if (!m) return;
     if (selectedId === id) {
       selectedId = null;
-      panel.innerHTML = detailHtml(null, journey);
+      panel.innerHTML = detailHtml(null, journey, baby);
       svg.querySelectorAll('[data-jy]').forEach((g) => g.classList.remove('is-selected'));
       return;
     }
     selectedId = id;
-    panel.innerHTML = detailHtml(m, journey);
+    panel.innerHTML = detailHtml(m, journey, baby);
     svg.querySelectorAll('[data-jy]').forEach((g) => g.classList.toggle('is-selected', g.dataset.jy === id));
     const box = panel.getBoundingClientRect();
     if (box.top > window.innerHeight - 80 || box.bottom < 0) {
