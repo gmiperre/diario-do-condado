@@ -1,11 +1,12 @@
 <!doctype html>
-<!-- Diário do Condado · versão 8 · arquivo único (HTML + CSS + JS). Sem dependências externas. -->
+<!-- Diário do Condado · versão 9 · arquivo único (HTML + CSS + JS). Sem dependências externas. -->
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-wiioXkT0VAUNsRjKGZj8qZlWCuyt3N+l28A0cT7yt+Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9jXO51UyVVgkmZrgIclpAw3AyDH5xEpniRIm8p7SyMA=' 'sha256-lO88bYCtiEWuXil7WZw/KQXr/CRklcpH2OIBb66oRUc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="theme-color" content="#FAF6EC" />
+  <script>try{var s=JSON.parse(localStorage.getItem('diario-do-condado-v1')||'null');var t=s&&s.theme;var h=document.documentElement;if(t==='claro'||t==='escuro'){h.setAttribute('data-theme',t);h.setAttribute('data-theme-resolved',t);}else{var d=!!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);h.setAttribute('data-theme-resolved',d?'escuro':'claro');}}catch(e){}</script>
   <title>Diário do Condado</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgCiAgPHJlY3QgeD0iMTEiIHk9IjEwIiB3aWR0aD0iMiIgaGVpZ2h0PSI1IiBmaWxsPSIjMzQ0NzMyIiAvPgogIDxyZWN0IHg9IjYiIHk9IjciIHdpZHRoPSI1IiBoZWlnaHQ9IjMiIGZpbGw9IiM2RUE4NUMiIC8+CiAgPHJlY3QgeD0iNyIgeT0iNiIgd2lkdGg9IjMiIGhlaWdodD0iMSIgZmlsbD0iIzlCRDE4MyIgLz4KICA8cmVjdCB4PSIxMyIgeT0iNiIgd2lkdGg9IjUiIGhlaWdodD0iMyIgZmlsbD0iIzZFQTg1QyIgLz4KICA8cmVjdCB4PSIxNCIgeT0iNSIgd2lkdGg9IjMiIGhlaWdodD0iMSIgZmlsbD0iIzlCRDE4MyIgLz4KICA8cmVjdCB4PSI3IiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjIiIGZpbGw9IiM5MTQ5MzkiIC8+CiAgPHJlY3QgeD0iOCIgeT0iMTYiIHdpZHRoPSI4IiBoZWlnaHQ9IjQiIGZpbGw9IiNCNDYyNEUiIC8+CiAgPHJlY3QgeD0iOCIgeT0iMjAiIHdpZHRoPSI4IiBoZWlnaHQ9IjEiIGZpbGw9IiMyOTJCMjQiIC8+Cjwvc3ZnPg==" type="image/svg+xml">
   <style>
@@ -1592,6 +1593,267 @@ details.fold > summary { padding: .95rem 1.05rem; }
   .jy-stats .stat-val.is-text { font-size: .88rem; }
   .jy-map-head .eyebrow { font-size: .62rem; }
 }
+/* =========================================================
+   v9 — fase bebê, arquivo da gestação e modo noturno
+   ========================================================= */
+
+/* ---------- peças novas (funcionam nos dois temas) ---------- */
+.baby-art { display: grid; place-items: center; width: 100%; height: 100%; color: var(--moss); }
+.baby-art svg { width: 64px; height: 64px; }
+.sprite-badge {
+  display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%;
+  background: rgba(255, 255, 255, .14); color: #F6F1E1;
+}
+.sprite-badge svg { width: 44px; height: 44px; }
+
+.phase-banner {
+  display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;
+  border: 1px solid var(--line); border-radius: var(--r);
+  background: var(--surface-2); padding: .7rem .9rem; margin-bottom: 1rem;
+}
+.phase-banner .phase-copy { min-width: 0; }
+.phase-banner strong { display: block; font-size: .92rem; }
+.phase-banner .help-text { margin: 0; }
+
+.seg {
+  display: inline-flex; gap: .18rem; padding: .22rem; border-radius: var(--r-pill);
+  background: var(--paper-2); border: 1px solid var(--line);
+}
+.seg-btn {
+  border: none; background: transparent; color: var(--ink-soft); font: inherit;
+  font-size: .82rem; font-weight: 600; padding: .34rem .78rem; border-radius: var(--r-pill);
+  cursor: pointer; display: inline-flex; align-items: center; gap: .35rem;
+  transition: background .15s ease, color .15s ease;
+}
+.seg-btn:hover { color: var(--ink); }
+.seg-btn[aria-pressed="true"] { background: var(--surface); color: var(--moss); box-shadow: var(--shadow-xs); }
+.seg-btn svg { width: 15px; height: 15px; }
+.seg-note { margin: .5rem 0 0; }
+
+.phase-row { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin: .1rem 0 .6rem; }
+.phase-row .badge { font-size: .72rem; }
+
+/* ---------- modo noturno ---------- */
+html[data-theme="escuro"], html[data-theme-resolved="escuro"] {
+--paper: #14170F;
+  --paper-2: #1A1E16;
+  --surface: #1F241B;
+  --surface-2: #242A20;
+  --ink: #EFE8D8;
+  --ink-soft: #C2BCA9;
+  --ink-faint: #8D897A;
+  --line: #343B2D;
+  --line-strong: #4A5340;
+  --moss: #5D8A62;
+  --moss-2: #6E9E73;
+  --moss-tint: #223026;
+  --clay: #C87A5C;
+  --clay-tint: #33241E;
+  --gold: #D9AC63;
+  --gold-tint: #33291A;
+  --sky: #86A9CB;
+  --sky-tint: #1E2833;
+  --rose: #CC829C;
+  --rose-tint: #33222B;
+  --ok: #8CBB92;
+  --ok-tint: #202D23;
+  --warn: #E0B45C;
+  --warn-tint: #322A1A;
+  --danger: #E39B8C;
+  --danger-tint: #34221E;
+  --focus: #9AD3A0;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px -6px rgba(0, 0, 0, 0.5);
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 14px 32px -18px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 30px 70px -30px rgba(0, 0, 0, 0.8), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+  --paper: #14170F;
+    --paper-2: #1A1E16;
+    --surface: #1F241B;
+    --surface-2: #242A20;
+    --ink: #EFE8D8;
+    --ink-soft: #C2BCA9;
+    --ink-faint: #8D897A;
+    --line: #343B2D;
+    --line-strong: #4A5340;
+    --moss: #5D8A62;
+    --moss-2: #6E9E73;
+    --moss-tint: #223026;
+    --clay: #C87A5C;
+    --clay-tint: #33241E;
+    --gold: #D9AC63;
+    --gold-tint: #33291A;
+    --sky: #86A9CB;
+    --sky-tint: #1E2833;
+    --rose: #CC829C;
+    --rose-tint: #33222B;
+    --ok: #8CBB92;
+    --ok-tint: #202D23;
+    --warn: #E0B45C;
+    --warn-tint: #322A1A;
+    --danger: #E39B8C;
+    --danger-tint: #34221E;
+    --focus: #9AD3A0;
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px -6px rgba(0, 0, 0, 0.5);
+    --shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 14px 32px -18px rgba(0, 0, 0, 0.7);
+    --shadow-lg: 0 30px 70px -30px rgba(0, 0, 0, 0.8), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+
+
+html[data-theme="escuro"] body,
+html[data-theme-resolved="escuro"] body {
+  background-image:
+    radial-gradient(1200px 600px at 8% -12%, rgba(198, 150, 62, .07), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(94, 140, 98, .06), transparent 55%);
+}
+
+html[data-theme="escuro"] .sidebar,
+html[data-theme-resolved="escuro"] .sidebar {
+  background: linear-gradient(180deg, #1C2119 0%, #171B14 100%);
+  border-right-color: var(--line);
+}
+
+html[data-theme="escuro"] .card,
+html[data-theme-resolved="escuro"] .card {
+  background-image: linear-gradient(180deg, #242A20 0%, var(--surface) 38%, #1D221A 100%);
+}
+html[data-theme="escuro"] .quick,
+html[data-theme-resolved="escuro"] .quick {
+  background-image:
+    radial-gradient(100px 66px at 104% -8%, color-mix(in srgb, var(--tint, var(--moss-tint)) 62%, #2A3126) 0%, transparent 72%),
+    linear-gradient(165deg, #262D22 0%, var(--surface) 60%, #1E241C 100%);
+}
+html[data-theme="escuro"] .quick:hover,
+html[data-theme-resolved="escuro"] .quick:hover { background: #2A3126; }
+html[data-theme="escuro"] .stat,
+html[data-theme-resolved="escuro"] .stat { background: linear-gradient(170deg, #262D22 0%, var(--surface) 55%, #1F251C 100%); }
+html[data-theme="escuro"] .stat.warn,
+html[data-theme-resolved="escuro"] .stat.warn { background: linear-gradient(170deg, #2C2517, var(--warn-tint)); }
+html[data-theme="escuro"] .stat.ok,
+html[data-theme-resolved="escuro"] .stat.ok { background: linear-gradient(170deg, #202C22, var(--ok-tint)); }
+html[data-theme="escuro"] .section-block,
+html[data-theme-resolved="escuro"] .section-block { background: linear-gradient(180deg, #242A20, var(--surface) 40%, #1E241C); }
+html[data-theme="escuro"] .qe-bar,
+html[data-theme-resolved="escuro"] .qe-bar { background: linear-gradient(180deg, #262D22, var(--surface) 70%, #1E241C); }
+html[data-theme="escuro"] .qe-head,
+html[data-theme-resolved="escuro"] .qe-head { background: linear-gradient(180deg, #232A20, var(--surface)); }
+html[data-theme="escuro"] .qe-confirm .qe-confirm-head,
+html[data-theme-resolved="escuro"] .qe-confirm .qe-confirm-head { background: linear-gradient(180deg, var(--gold-tint), #2B2417); }
+html[data-theme="escuro"] .qe-chip:hover,
+html[data-theme-resolved="escuro"] .qe-chip:hover { background: #2A3126; }
+html[data-theme="escuro"] .qe-form input[type="text"]:focus,
+html[data-theme-resolved="escuro"] .qe-form input[type="text"]:focus { background: #262D22; }
+html[data-theme="escuro"] details.fold[open] > summary,
+html[data-theme-resolved="escuro"] details.fold[open] > summary { background: linear-gradient(180deg, var(--surface-2), #20261D); }
+html[data-theme="escuro"] .empty-state .empty-icon,
+html[data-theme-resolved="escuro"] .empty-state .empty-icon { background: radial-gradient(circle at 35% 30%, #2C3427, var(--moss-tint)); }
+html[data-theme="escuro"] .paper,
+html[data-theme-resolved="escuro"] .paper { background: linear-gradient(180deg, #232A20, #1E241C); }
+html[data-theme="escuro"] .stock-card,
+html[data-theme-resolved="escuro"] .stock-card { background: linear-gradient(120deg, #262D22, var(--gold-tint)); }
+html[data-theme="escuro"] .journey-entry,
+html[data-theme-resolved="escuro"] .journey-entry { background-image: linear-gradient(120deg, #262D22 0%, var(--surface) 45%, #23291E 100%); }
+html[data-theme="escuro"] .je-strip,
+html[data-theme-resolved="escuro"] .je-strip { background: linear-gradient(180deg, #232A20, #1E241C); }
+html[data-theme="escuro"] .cand.is-cheapest,
+html[data-theme-resolved="escuro"] .cand.is-cheapest { background: linear-gradient(180deg, #262D22, var(--ok-tint)); border-color: #3A5340; }
+html[data-theme="escuro"] .week-art,
+html[data-theme-resolved="escuro"] .week-art { background: radial-gradient(circle at 50% 45%, #2A3126 0%, #232A20 60%, transparent 72%); }
+html[data-theme="escuro"] .contraction-card.is-open,
+html[data-theme="escuro"] .contraction-card.is-open { background: #2A211D; }
+html[data-theme="escuro"] .cal-day:hover,
+html[data-theme-resolved="escuro"] .cal-day:hover { background: #2A3126; }
+html[data-theme="escuro"] .progress,
+html[data-theme-resolved="escuro"] .progress { background: #2A3126; }
+html[data-theme="escuro"] .alert-banner,
+html[data-theme-resolved="escuro"] .alert-banner { border-color: #4A3C1E; color: #E7C884; }
+html[data-theme="escuro"] .alert-banner.error,
+html[data-theme-resolved="escuro"] .alert-banner.error { border-color: #52302A; color: var(--danger); }
+html[data-theme="escuro"] .badge-ok,
+html[data-theme-resolved="escuro"] .badge-ok { border-color: #3A5340; }
+html[data-theme="escuro"] .badge-warn,
+html[data-theme-resolved="escuro"] .badge-warn { border-color: #4A3C1E; }
+html[data-theme="escuro"] .badge-clay,
+html[data-theme-resolved="escuro"] .badge-clay { border-color: #52362C; }
+html[data-theme="escuro"] .badge-sky,
+html[data-theme-resolved="escuro"] .badge-sky { border-color: #2E3D4C; }
+html[data-theme="escuro"] .badge-rose,
+html[data-theme-resolved="escuro"] .badge-rose { border-color: #4A2F3A; }
+html[data-theme="escuro"] .badge-gold,
+html[data-theme-resolved="escuro"] .badge-gold { border-color: #4A3C1E; }
+html[data-theme="escuro"] .btn-danger,
+html[data-theme-resolved="escuro"] .btn-danger { border-color: #52302A; }
+html[data-theme="escuro"] .movement-time,
+html[data-theme-resolved="escuro"] .movement-time { border-color: #4A2F3A; color: #E4AFC2; }
+html[data-theme="escuro"] .jy-box,
+html[data-theme-resolved="escuro"] .jy-box { border-color: #4A3C1E; color: #E0C083; }
+html[data-theme="escuro"] .jy-box.is-done,
+html[data-theme-resolved="escuro"] .jy-box.is-done { border-color: #3A5340; color: #AFD3B4; }
+html[data-theme="escuro"] .jy-key .k-next,
+html[data-theme-resolved="escuro"] .jy-key .k-next { background: #262D22; }
+html[data-theme="escuro"] .jy-key .k-future,
+html[data-theme-resolved="escuro"] .jy-key .k-future { background: #232A20; }
+html[data-theme="escuro"] .jy-dot,
+html[data-theme-resolved="escuro"] .jy-dot { background: #232A20; }
+html[data-theme="escuro"] .jy-trail li.is-next .jy-dot,
+html[data-theme-resolved="escuro"] .jy-trail li.is-next .jy-dot { background: #262D22; }
+html[data-theme="escuro"] .jy-node.is-next .jy-label,
+html[data-theme-resolved="escuro"] .jy-node.is-next .jy-label { fill: #E3C084; }
+html[data-theme="escuro"] .jy-trail li.is-next .jy-row-sub,
+html[data-theme-resolved="escuro"] .jy-trail li.is-next .jy-row-sub { color: #E3C084; }
+html[data-theme="escuro"] .toast,
+html[data-theme-resolved="escuro"] .toast { background: rgba(28, 32, 24, .97); border: 1px solid var(--line); }
+html[data-theme="escuro"] .btn-primary,
+html[data-theme-resolved="escuro"] .btn-primary {
+  background: linear-gradient(180deg, #4E7A52, #3D6244);
+  border-color: #2E4A33;
+}
+html[data-theme="escuro"] .btn-primary:hover,
+html[data-theme-resolved="escuro"] .btn-primary:hover { background: linear-gradient(180deg, #5B8A60, #46704C); }
+html[data-theme="escuro"] .nav-btn.active,
+html[data-theme-resolved="escuro"] .nav-btn.active { background: #345039; color: #F3EDDC; }
+html[data-theme="escuro"] .chart-empty,
+html[data-theme-resolved="escuro"] .chart-empty { color: var(--ink-faint); }
+html[data-theme="escuro"] .modal-header,
+html[data-theme-resolved="escuro"] .modal-header { background: var(--surface); }
+html[data-theme="escuro"] .brand-mark,
+html[data-theme-resolved="escuro"] .brand-mark { background: #232A20; }
+
+html[data-theme="escuro"] .card,
+html[data-theme-resolved="escuro"] .card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), var(--shadow-sm); }
+html[data-theme="escuro"] .card:hover,
+html[data-theme-resolved="escuro"] .card:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), var(--shadow); }
+html[data-theme="escuro"] .nav-btn:hover,
+html[data-theme-resolved="escuro"] .nav-btn:hover { background: rgba(255, 255, 255, .07); }
+html[data-theme="escuro"] .section-add:hover,
+html[data-theme-resolved="escuro"] .section-add:hover { background: rgba(255, 255, 255, .07); }
+html[data-theme="escuro"] .chip.active,
+html[data-theme="escuro"] .cal-day[aria-pressed="true"],
+html[data-theme="escuro"] .check-box:checked,
+html[data-theme-resolved="escuro"] .chip.active,
+html[data-theme-resolved="escuro"] .cal-day[aria-pressed="true"],
+html[data-theme-resolved="escuro"] .check-box:checked { background: #3C5C42; border-color: #3C5C42; }
+html[data-theme="escuro"] .quick:hover .quick-plus,
+html[data-theme-resolved="escuro"] .quick:hover .quick-plus { background: #3C5C42; border-color: #3C5C42; }
+
+html[data-theme="escuro"] .bottom-nav,
+html[data-theme-resolved="escuro"] .bottom-nav {
+  background: rgba(18, 21, 14, .97);
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, .55);
+}
+html[data-theme="escuro"] .bottom-nav button,
+html[data-theme-resolved="escuro"] .bottom-nav button { color: var(--ink-faint); }
+html[data-theme="escuro"] .bottom-nav button.active,
+html[data-theme-resolved="escuro"] .bottom-nav button.active { color: #A9CEAA; background: #223026; }
+html[data-theme="escuro"] .modal-backdrop,
+html[data-theme-resolved="escuro"] .modal-backdrop { background: rgba(8, 10, 6, .72); }
+
 </style>
 </head>
 <body>
@@ -2232,7 +2494,7 @@ const DEFAULT_LIST_SECTIONS = [
 function defaultListSections() {
   return DEFAULT_LIST_SECTIONS.map((s) => ({ ...s }));
 }
-const SCHEMA_VERSION = 8;
+const SCHEMA_VERSION = 9;
 
 const ENXOVAL_CATEGORIES = [
   'Roupas e acessórios',
@@ -2386,6 +2648,9 @@ function createEmptyState() {
   return {
     schemaVersion: SCHEMA_VERSION,
     babyName: '',
+    phase: 'gestacao',
+    birth: null,
+    theme: 'auto',
     gestationRef: null,
     prenatalAppointments: [],
     prenatalQuestions: [],
@@ -2459,7 +2724,7 @@ function validateAndMigrateBackup(data, opts = {}) {
   if (Number.isInteger(data.schemaVersion) && data.schemaVersion > SCHEMA_VERSION) {
     return { ok: false, error: 'Este backup é de uma versão mais nova do Diário do Condado.' };
   }
-  const known = ['listSections', 'schemaVersion', 'babyName', 'gestationRef', 'prenatalAppointments', 'prenatalQuestions', 'agendaEvents', 'lists', 'enxovalItems', 'enxovalCategories', 'enxovalFilters', 'budgetCapCents', 'routineLogs', 'careDays', 'glucoseReadings', 'vaccines', 'careSettings', 'contractions', 'memories', 'diaperStock', 'growth', 'birthPlan', 'movements'];
+  const known = ['listSections', 'schemaVersion', 'babyName', 'phase', 'birth', 'theme', 'gestationRef', 'prenatalAppointments', 'prenatalQuestions', 'agendaEvents', 'lists', 'enxovalItems', 'enxovalCategories', 'enxovalFilters', 'budgetCapCents', 'routineLogs', 'careDays', 'glucoseReadings', 'vaccines', 'careSettings', 'contractions', 'memories', 'diaperStock', 'growth', 'birthPlan', 'movements'];
   if (!known.some((k) => Object.hasOwn(data, k))) return { ok: false, error: 'Este JSON não parece ser um backup do Diário do Condado.' };
   for (const field of ['prenatalAppointments', 'prenatalQuestions', 'agendaEvents', 'lists', 'enxovalItems', 'routineLogs', 'glucoseReadings', 'vaccines', 'contractions', 'memories', 'growth', 'movements']) {
     if (field in data && (!Array.isArray(data[field]) || data[field].some((r) => !r || typeof r !== 'object' || Array.isArray(r)))) {
@@ -2470,6 +2735,13 @@ function validateAndMigrateBackup(data, opts = {}) {
   const base = createEmptyState();
   const state = { ...base, schemaVersion: SCHEMA_VERSION };
   state.babyName = str(data.babyName).trim();
+  if (data.birth && typeof data.birth === 'object' && !Array.isArray(data.birth)) {
+    const date = str(data.birth.date);
+    const t = time(data.birth.time);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) state.birth = { date, time: t };
+  }
+  state.phase = data.phase === 'bebe' && state.birth ? 'bebe' : 'gestacao';
+  state.theme = ['auto', 'claro', 'escuro'].includes(data.theme) ? data.theme : 'auto';
   state.prenatalAppointments = Array.isArray(data.prenatalAppointments) ? data.prenatalAppointments.filter((r) => r && typeof r === 'object') : [];
   state.prenatalQuestions = Array.isArray(data.prenatalQuestions) ? data.prenatalQuestions.filter((r) => r && typeof r === 'object') : [];
   state.agendaEvents = Array.isArray(data.agendaEvents) ? data.agendaEvents.filter((r) => r && typeof r === 'object') : [];
@@ -3552,6 +3824,16 @@ function weekInfo(weeks) {
   };
 }
 
+const FEMININE_FRUITS = new Set([
+  'semente de papoula', 'semente de gergelim', 'framboesa', 'uva', 'maçã', 'pera', 'manga', 'banana',
+  'cenoura', 'espiga de milho', 'cebola', 'couve-flor', 'berinjela', 'abóbora', 'abóbora cabotiá',
+  'alface romana', 'acelga', 'melancia pequena', 'melancia',
+]);
+
+function fruitArticle(fruit) {
+  return FEMININE_FRUITS.has(String(fruit)) ? 'uma' : 'um';
+}
+
 function formatLength([a, b]) {
   const fmt = (v) => (a < 1 ? String(v).replace('.', ',') : String(Math.round(v)));
   return fmt(a) === fmt(b) ? `${fmt(a)} cm` : `${fmt(a)}–${fmt(b)} cm`;
@@ -3565,7 +3847,7 @@ function formatWeight([a, b]) {
   return g(a) === g(b) ? `${g(a)} kg` : `${g(a)}–${g(b)} kg`;
 }
 
-return { formatLength, formatWeight, pixelArt, weekInfo };
+return { formatLength, formatWeight, fruitArticle, pixelArt, weekInfo };
 })();
 __m['js/journey.js'] = (function () {
 /* A Jornada — marcos do caminho até o parto.
@@ -3652,10 +3934,19 @@ function buildJourney(state, todayISO = todayLocalISO()) {
     .sort((a, b) => String(a.date).localeCompare(String(b.date)));
   const firstExam = exams[0] || null;
 
+  const birthDate = state.birth && /^\d{4}-\d{2}-\d{2}$/.test(state.birth.date || '') ? state.birth.date : null;
   const list = MILESTONES.map((m, index) => {
     let done = false; let missing = ''; let sub = ''; let progress = null;
     if (m.kind === 'tempo') {
-      if (!ga) {
+      if (birthDate) {
+        done = true;
+        const refBirth = state.gestationRef || {};
+        const offsetBirth = m.week * 7 - ((refBirth.weeks || 0) * 7 + (refBirth.days || 0));
+        if (m.id === 'chegada') sub = `Chegou em ${formatDateBR(birthDate)}`;
+        else if (m.id === 'ultrassom' && firstExam) sub = `Registrado: ${firstExam.title || 'exame'} em ${formatDateBR(firstExam.date)}`;
+        else if (m.id === 'chute' && firstMovement) sub = `Primeiro registro em ${formatDateBR(firstMovement.date)}`;
+        else sub = refBirth.date ? `Chegou em ${formatDateBR(addDaysISO(refBirth.date, offsetBirth))}` : `Acendeu na semana ${m.week}`;
+      } else if (!ga) {
         missing = 'Falta a data da gestação para este marco acender.';
       } else if (ga.weeks >= m.week) {
         done = true;
@@ -3668,8 +3959,8 @@ function buildJourney(state, todayISO = todayLocalISO()) {
         const d = rem % 7;
         missing = `Faltam ${w} ${w === 1 ? 'semana' : 'semanas'}${d ? ` e ${d} ${d === 1 ? 'dia' : 'dias'}` : ''} — acende na semana ${m.week}.`;
       }
-      if (m.id === 'chute' && firstMovement) sub = `Primeiro registro em ${formatDateBR(firstMovement.date)}`;
-      if (m.id === 'ultrassom' && firstExam) sub = `Registrado: ${firstExam.title || 'exame'} em ${formatDateBR(firstExam.date)}`;
+      if (!birthDate && m.id === 'chute' && firstMovement) sub = `Primeiro registro em ${formatDateBR(firstMovement.date)}`;
+      if (!birthDate && m.id === 'ultrassom' && firstExam) sub = `Registrado: ${firstExam.title || 'exame'} em ${formatDateBR(firstExam.date)}`;
     } else if (m.id === 'enxoval-essencial') {
       if (ess.items === 0) missing = 'A lista do enxoval está vazia.';
       else if (ess.missing === 0) { done = true; sub = `${plural(ess.items, 'item essencial completo', 'itens essenciais completos')}`; }
@@ -3741,7 +4032,7 @@ function litFraction(journey) {
 }
 
 /* Tira horizontal compacta usada no Hoje: a mesma trilha, sem rótulos. */
-function stripSvg(journey) {
+function stripSvg(journey, night = false) {
   const W = 320; const H = 62;
   const n = journey.list.length;
   const pad = 18;
@@ -3753,19 +4044,646 @@ function stripSvg(journey) {
     const [x, y] = points[i];
     const st = m.status;
     const r = st === 'next' ? 5.6 : st === 'done' ? 4.6 : 3.8;
-    const fill = st === 'done' ? '#2E4A33' : st === 'next' ? '#FFFDF7' : '#F1E7D3';
-    const stroke = st === 'done' ? '#2E4A33' : st === 'next' ? '#B98B3F' : '#C8B99C';
+    const fill = st === 'done' ? (night ? '#4E7A52' : '#2E4A33') : st === 'next' ? (night ? '#F3E7CE' : '#FFFDF7') : (night ? '#232A20' : '#F1E7D3');
+    const stroke = st === 'done' ? (night ? '#6E9E73' : '#2E4A33') : st === 'next' ? '#B98B3F' : (night ? '#3E4A38' : '#C8B99C');
     const sw = st === 'next' ? 2.6 : 1.3;
     return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
   }).join('');
   return `<svg viewBox="0 0 ${W} ${H}" class="jy-strip-svg" aria-hidden="true" focusable="false">
-    <path d="${d}" fill="none" stroke="#E9DEC6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="${d}" pathLength="100" fill="none" stroke="#3D6244" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="${(frac * 100).toFixed(2)} 100"/>
+    <path d="${d}" fill="none" stroke="${night ? '#2B3529' : '#E9DEC6'}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d}" pathLength="100" fill="none" stroke="${night ? '#7FA874' : '#3D6244'}" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="${(frac * 100).toFixed(2)} 100"/>
     ${dots}
   </svg>`;
 }
 
 return { MILESTONES, buildJourney, litFraction, stripSvg, trailPath };
+})();
+
+__m['js/phase.js'] = (function () {
+/* Fases do diário: gestação e bebê. Um app só, os mesmos dados.
+   A fase bebê não apaga nada: a gestação vira arquivo. */
+const { todayLocalISO, diffCalendarDays, formatDateBR, plural } = __m['js/calculations.js'];
+
+const GESTACAO = 'gestacao';
+const BEBE = 'bebe';
+
+/* Referências amplas do primeiro ano, por semana de vida.
+   São leituras gerais, não avaliação: cada bebê tem o seu ritmo. */
+const BABY_SEGMENTS = [
+  { from: 1, to: 1, title: 'Os primeiros dias', dev: 'Reconhece a voz e o cheiro de vocês e passa a maior parte do dia dormindo.', tip: 'Aceite ajuda com a casa: o trabalho de vocês agora é colo, mamada e sono.' },
+  { from: 2, to: 3, title: 'Abrindo os olhos', dev: 'Fica mais tempo acordado, abre os olhos com frequência e se acalma no colo.', tip: 'Anote as mamadas e os sonos: em duas semanas o padrão de vocês já aparece.' },
+  { from: 4, to: 6, title: 'Primeiros olhares', dev: 'Acompanha rostos próximos com os olhos e sustenta a cabeça por instantes de barriga para baixo.', tip: 'Barriga para baixo com vocês por perto, poucos minutos por vez, já ajuda.' },
+  { from: 7, to: 9, title: 'O sorriso', dev: 'Começa a sorrir em resposta e a responder com sons quando vocês falam.', tip: 'Converse de perto: ele já espera a sua vez na "conversa".' },
+  { from: 10, to: 13, title: 'Mãos e sons', dev: 'Leva as mãos à boca, segue objetos e faz sons cada vez mais variados.', tip: 'Objetos simples e seguros chamam mais atenção que brinquedos cheios de luz.' },
+  { from: 14, to: 17, title: 'Cabeça firme', dev: 'Sustenta a cabeça com firmeza e acompanha o que acontece em volta.', tip: 'Bom momento para o tummy time virar brincadeira diária.' },
+  { from: 18, to: 22, title: 'Rolando', dev: 'Rola de um lado para o outro, alcança objetos e ri alto.', tip: 'Atenção redobrada com o trocador e com superfícies altas.' },
+  { from: 23, to: 26, title: 'Sentando', dev: 'Senta com apoio, explora texturas e reconhece rostos conhecidos.', tip: 'Comece a guardar o que ele mais gosta: a rotina de sono agradece.' },
+  { from: 27, to: 30, title: 'Trocando de mão', dev: 'Passa objetos de uma mão para a outra e balbucia sílabas.', tip: 'Leia em voz alta: o ritmo da sua voz é o primeiro livro.' },
+  { from: 31, to: 35, title: 'Sem apoio', dev: 'Senta sem apoio por alguns instantes e começa a se arrastar.', tip: 'A casa precisa de uma volta: tomadas, quinas e o que está ao alcance.' },
+  { from: 36, to: 39, title: 'Em movimento', dev: 'Engatinha e puxa para ficar de pé apoiado.', tip: 'Deixe o chão livre e descalço: é assim que ele aprende o equilíbrio.' },
+  { from: 40, to: 44, title: 'De pé', dev: 'Fica de pé com apoio e faz a pinça com os dedos para pegar pedaços pequenos.', tip: 'Refeições viram descoberta: paciência com a bagunça.' },
+  { from: 45, to: 48, title: 'Primeiros passos', dev: 'Dá os primeiros passos apoiado e entende palavras simples como "não".', tip: 'Nada de pressa: cada bebê escolhe a sua data.' },
+  { from: 49, to: 52, title: 'Um ano', dev: 'Anda com apoio, fala as primeiras palavras e mostra o que quer com o dedo.', tip: 'Reserve um tempo para olhar para trás: um ano inteiro de Condado.' },
+];
+
+function phaseOf(state) {
+  if (!state) return GESTACAO;
+  if (state.phase === BEBE && state.birth && /^\d{4}-\d{2}-\d{2}$/.test(state.birth.date || '')) return BEBE;
+  return GESTACAO;
+}
+
+function isBaby(state) {
+  return phaseOf(state) === BEBE;
+}
+
+function birthValid(birth) {
+  return Boolean(birth && typeof birth === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(birth.date || ''));
+}
+
+function birthLabel(birth) {
+  if (!birthValid(birth)) return '';
+  return birth.time ? `${formatDateBR(birth.date)} às ${birth.time}` : formatDateBR(birth.date);
+}
+
+function babyAge(birthDate, todayISO = todayLocalISO()) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate || '')) return null;
+  const total = diffCalendarDays(birthDate, todayISO);
+  if (!Number.isFinite(total) || total < 0) return null;
+  const weeks = Math.floor(total / 7);
+  const days = total % 7;
+  const b = new Date(`${birthDate}T12:00:00`);
+  const t = new Date(`${todayISO}T12:00:00`);
+  let months = (t.getFullYear() - b.getFullYear()) * 12 + (t.getMonth() - b.getMonth());
+  if (t.getDate() < b.getDate()) months -= 1;
+  months = Math.max(0, months);
+  const anchor = new Date(b.getTime());
+  anchor.setMonth(b.getMonth() + months);
+  const monthsDays = Math.max(0, Math.round((t - anchor) / 86400000));
+  return { totalDays: total, weeks, days, months, monthsDays, week: weeks + 1 };
+}
+
+/* Idade curta para o herói: "nasceu hoje", "9 dias", "1 semana e 4 dias", "2 meses". */
+function formatBabyAge(age) {
+  if (!age) return '—';
+  if (age.totalDays === 0) return 'nasceu hoje';
+  if (age.totalDays < 14) return plural(age.totalDays, 'dia', 'dias');
+  if (age.months < 2) {
+    return `${plural(age.weeks, 'semana', 'semanas')}${age.days ? ` e ${plural(age.days, 'dia', 'dias')}` : ''}`;
+  }
+  return `${plural(age.months, 'mês', 'meses')}${age.monthsDays ? ` e ${plural(age.monthsDays, 'dia', 'dias')}` : ''}`;
+}
+
+function babyWeekInfo(age) {
+  if (!age) return null;
+  const week = Math.min(52, Math.max(1, age.week));
+  const seg = BABY_SEGMENTS.find((s) => week >= s.from && week <= s.to) || BABY_SEGMENTS[BABY_SEGMENTS.length - 1];
+  return { week, seg, next: BABY_SEGMENTS.find((s) => s.from > week) || null };
+}
+
+return { BEBE, GESTACAO, BABY_SEGMENTS, babyAge, babyWeekInfo, birthLabel, birthValid, formatBabyAge, isBaby, phaseOf };
+})();
+
+__m['js/theme.js'] = (function () {
+/* Modo noturno: automático (segue o sistema), claro ou escuro.
+   O atributo data-theme no <html> é o que o CSS escuta. */
+const THEMES = ['auto', 'claro', 'escuro'];
+const LABELS = { auto: 'Automático', claro: 'Claro', escuro: 'Escuro' };
+const HINTS = {
+  auto: 'Segue o sistema do aparelho.',
+  claro: 'Papel creme, como o caderno de campo.',
+  escuro: 'Verde profundo e terracota, para a madrugada.',
+};
+
+const media = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+function normalize(value) {
+  return THEMES.includes(value) ? value : 'auto';
+}
+
+function resolve(value) {
+  const theme = normalize(value);
+  if (theme === 'auto') return media && media.matches ? 'escuro' : 'claro';
+  return theme;
+}
+
+function isDark(value) {
+  return resolve(value) === 'escuro';
+}
+
+function apply(value) {
+  const theme = normalize(value);
+  const resolved = resolve(theme);
+  const html = document.documentElement;
+  if (theme === 'auto') html.removeAttribute('data-theme');
+  else html.setAttribute('data-theme', theme);
+  html.setAttribute('data-theme-resolved', resolved);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', resolved === 'escuro' ? '#14170F' : '#FAF6EC');
+  return resolved;
+}
+
+function onChange(handler) {
+  if (!media) return;
+  const listener = () => handler();
+  if (media.addEventListener) media.addEventListener('change', listener);
+  else if (media.addListener) media.addListener(listener);
+}
+
+return { THEMES, LABELS, HINTS, apply, isDark, normalize, onChange, resolve };
+})();
+
+__m['js/phaseActions.js'] = (function () {
+/* A virada de fase: registrar o nascimento, desfazer e transitar entre gestação e bebê. */
+const { escapeHtml: esc, openModal, confirmAction, toast } = __m['js/components.js'];
+const { todayLocalISO, nowTimeHM, formatDateBR } = __m['js/calculations.js'];
+const { icon } = __m['js/icons.js'];
+const { birthValid } = __m['js/phase.js'];
+
+function openBirthModal(ctx, opts = {}) {
+  const { state } = ctx;
+  const editing = Boolean(opts.editing) && birthValid(state.birth);
+  const birth = birthValid(state.birth) ? state.birth : { date: todayLocalISO(), time: nowTimeHM() };
+  const today = todayLocalISO();
+  openModal(
+    editing ? 'Data do nascimento' : 'O bebê nasceu',
+    `<form id="birth-form" class="form-grid" novalidate>
+      <p class="help-text full">${editing
+        ? 'Corrija a data e a hora do nascimento. A idade do bebê é recalculada a partir daqui.'
+        : 'Com a data do nascimento o diário entra na fase bebê: o Hoje passa a cuidar da mamada, do sono e das fraldas, e a gestação inteira fica guardada no Arquivo da gestação. Nada é apagado.'}</p>
+      <div class="form-field full">
+        <label for="birth-name">Nome do bebê (opcional)</label>
+        <input id="birth-name" type="text" value="${esc(state.babyName || '')}" placeholder="Deixe vazio para mostrar Bebê" />
+      </div>
+      <div class="form-field">
+        <label for="birth-date">Data do nascimento</label>
+        <input id="birth-date" type="date" max="${today}" value="${esc(birth.date)}" required />
+      </div>
+      <div class="form-field">
+        <label for="birth-time">Hora (opcional)</label>
+        <input id="birth-time" type="time" value="${esc(birth.time || '')}" />
+      </div>
+      <div id="birth-error" class="field-error form-field full" role="alert"></div>
+      <div class="form-field full btn-row">
+        <button type="submit" class="btn btn-primary">${icon('baby')} ${editing ? 'Salvar' : 'Registrar nascimento'}</button>
+        <button type="button" class="btn btn-secondary" id="birth-cancel">Cancelar</button>
+      </div>
+    </form>`,
+    (body, close) => {
+      body.querySelector('#birth-cancel').onclick = close;
+      body.querySelector('#birth-form').onsubmit = (e) => {
+        e.preventDefault();
+        const err = body.querySelector('#birth-error');
+        const name = body.querySelector('#birth-name').value.trim();
+        const date = body.querySelector('#birth-date').value.trim();
+        const time = body.querySelector('#birth-time').value.trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > todayLocalISO()) {
+          err.textContent = 'Informe uma data válida, de hoje para trás.';
+          return;
+        }
+        if (time && !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+          err.textContent = 'Use um horário no formato 24h, como 03:20.';
+          return;
+        }
+        const previous = { phase: state.phase, birth: state.birth };
+        const ok = ctx.updateState((s) => {
+          s.birth = { date, time };
+          if (name) s.babyName = name;
+          s.phase = 'bebe';
+        });
+        if (!ok) return;
+        close();
+        if (!editing) {
+          toast('Fase bebê iniciada. A gestação está no Arquivo.', {
+            label: 'Desfazer',
+            run: () => ctx.updateState((s) => {
+              s.phase = previous.phase === 'bebe' ? 'bebe' : 'gestacao';
+              s.birth = previous.birth;
+            }),
+          });
+        } else {
+          toast('Data do nascimento atualizada');
+        }
+      };
+    }
+  );
+}
+
+function reopenGestation(ctx) {
+  if (!confirmAction('Voltar para a fase gestante? A semana, os cuidados e o mapa voltam a aparecer. A data do nascimento continua guardada, e você pode retornar à fase bebê quando quiser.')) return;
+  const ok = ctx.updateState((s) => { s.phase = 'gestacao'; });
+  if (ok) {
+    toast('Fase gestante de volta.', {
+      label: 'Voltar para a fase bebê',
+      run: () => ctx.updateState((s) => { s.phase = 'bebe'; }),
+    });
+  }
+}
+
+function resumeBaby(ctx) {
+  if (!birthValid(ctx.state.birth)) {
+    openBirthModal(ctx);
+    return;
+  }
+  const ok = ctx.updateState((s) => { s.phase = 'bebe'; });
+  if (ok) toast('Fase bebê de volta');
+}
+
+function birthSummary(state) {
+  if (!birthValid(state.birth)) return '';
+  return state.birth.time
+    ? `${formatDateBR(state.birth.date)} às ${state.birth.time}`
+    : formatDateBR(state.birth.date);
+}
+
+return { birthSummary, openBirthModal, reopenGestation, resumeBaby };
+})();
+
+__m['js/views/todayBebe.js'] = (function () {
+/* Hoje na fase bebê: mamada, sono, fralda e vacina no palco.
+   A gestação não aparece aqui, ela vive no Arquivo. */
+const { todayLocalISO, formatDateBR, formatDuration, formatBRL, routineDaySummary, routineRangeSeries, vaccineSummary, sleepMinutesOf, formatRelativeDay, lastBathDaysAgo, diaperStockSummary, enxovalProgress, plural } = __m['js/calculations.js'];
+const { escapeHtml: esc, toast } = __m['js/components.js'];
+const { icon } = __m['js/icons.js'];
+const { ring, barChart } = __m['js/charts.js'];
+const { quickLog, startSleep, stopSleep, sleepElapsedMinutes } = __m['js/actions.js'];
+const { buildJourney, stripSvg } = __m['js/journey.js'];
+const { babyAge, babyWeekInfo, birthLabel, formatBabyAge } = __m['js/phase.js'];
+const theme = __m['js/theme.js'];
+
+function insightRow(iconName, main, sub) {
+  return `<div class="insight"><span class="insight-icon">${icon(iconName)}</span><div class="insight-body"><strong>${main}</strong>${sub ? `<small>${sub}</small>` : ''}</div></div>`;
+}
+
+function renderTodayBebeView(root, ctx) {
+  const { state, navigate } = ctx;
+  const today = todayLocalISO();
+  const babyLabel = state.babyName ? esc(state.babyName) : 'Bebê';
+  const age = babyAge(state.birth.date, today);
+  const weekInfo = babyWeekInfo(age);
+  const yearPct = age ? Math.min(100, Math.round((age.totalDays / 365) * 100)) : 0;
+
+  const routine = routineDaySummary(state.routineLogs, today);
+  const series = routineRangeSeries(state.routineLogs, today, 7);
+  const mamadasWeek = series.reduce((a, d) => a + d.mamadas, 0);
+  const trocasWeek = series.reduce((a, d) => a + d.trocas, 0);
+  const sonoWeek = series.reduce((a, d) => a + d.sonoMin, 0);
+  const activeSleepMin = sleepElapsedMinutes(state.activeSleep);
+  const bathDays = lastBathDaysAgo(state.routineLogs, today);
+  const stock = diaperStockSummary(state, today);
+  const vac = vaccineSummary(state.vaccines, today);
+  const journey = buildJourney(state, today);
+  const enx = enxovalProgress(state);
+  const budget = state.budgetCapCents !== null ? formatBRL(state.budgetCapCents) : null;
+
+  const growth = [...state.growth].sort((a, b) => a.date.localeCompare(b.date));
+  const lastGrowth = growth.length ? growth[growth.length - 1] : null;
+  const prevGrowth = growth.length > 1 ? growth[growth.length - 2] : null;
+  const memories = [...state.memories].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+
+  const upcoming = state.agendaEvents
+    .filter((e) => e.date && e.date >= today)
+    .sort((a, b) => `${a.date}${a.time || '99:99'}`.localeCompare(`${b.date}${b.time || '99:99'}`))
+    .slice(0, 4);
+
+  root.innerHTML = `
+    <div class="page-header">
+      <div>
+        <p class="eyebrow">${new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+        <h2 class="page-title">Hoje</h2>
+        <p class="page-subtitle">O essencial do dia com ${babyLabel}, em um toque.</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="btn-arquivo">${icon('note')} Arquivo da gestação</button>
+        <button type="button" class="btn btn-secondary" id="btn-bebe">${icon('baby')} Bebê</button>
+      </div>
+    </div>
+
+    <button type="button" class="qe-bar" data-open-qe>
+      <span class="qe-bar-icon">${icon('sparkle')}</span>
+      <span class="qe-bar-text"><b>Lançamento rápido:</b> escreva “mamou 3:20”, “troca xixi”, “sono 1h”…</span>
+      ${icon('arrowRight')}
+    </button>
+
+    <section class="hero">
+      <div class="hero-main">
+        <span class="hero-kicker">${weekInfo ? `Fase bebê · semana ${weekInfo.week}` : 'Fase bebê'}</span>
+        <span class="hero-name">${babyLabel}</span>
+        <span class="hero-ga">${age ? esc(formatBabyAge(age)) : '—'}</span>
+        <span class="hero-meta">${age
+          ? `Nasceu em ${esc(birthLabel(state.birth))} · ${plural(age.totalDays, 'dia de vida', 'dias de vida')}`
+          : 'Informe a data do nascimento para acompanhar a idade.'}</span>
+      </div>
+      <div class="hero-side">
+        ${age ? ring(yearPct, `${yearPct}%`) : `<span class="sprite-badge">${icon('baby')}</span>`}
+      </div>
+    </section>
+
+    <section class="card journey-entry">
+      <div class="je-copy">
+        <p class="eyebrow">A Jornada</p>
+        <h3>${journey.done} de ${journey.total} marcos acesos</h3>
+        <p class="help-text">${journey.next
+          ? `Próximo a acender: <strong>${esc(journey.next.title)}</strong>${journey.next.missing ? ` · ${esc(journey.next.missing)}` : ''}`
+          : 'O caminho até a chegada está inteiro. Vale rever de vez em quando.'}</p>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-journey">${icon('map')} Abrir o mapa</button>
+      </div>
+      <div class="je-strip">${stripSvg(journey, theme.isDark(state.theme))}</div>
+    </section>
+
+    ${weekInfo ? `<section class="card week-card baby-week">
+      <div class="week-art" style="--px:6"><span class="baby-art">${icon('baby')}</span></div>
+      <div class="week-body">
+        <p class="eyebrow">Semana ${weekInfo.week} de vida</p>
+        <h3 style="margin:0">${esc(weekInfo.seg.title)}</h3>
+        <p style="margin:.35rem 0 .3rem">${esc(weekInfo.seg.dev)}</p>
+        <div class="week-tip">${icon('heart')}<span><strong>Para vocês:</strong> ${esc(weekInfo.seg.tip)}</span></div>
+        <p class="help-text muted" style="margin-top:.4rem">Referências amplas do primeiro ano. Cada bebê tem o seu ritmo, e a avaliação é sempre da equipe que acompanha ${babyLabel}.</p>
+      </div>
+    </section>` : ''}
+
+    <div class="quick-grid" aria-label="Registro rápido">
+      <button type="button" class="quick tone-mamada" data-quick="mamada"><span class="quick-icon">${icon('bottle')}</span><strong>Mamada</strong><small>registrar agora</small><span class="quick-plus">+</span></button>
+      <button type="button" class="quick tone-troca" data-quick="troca"><span class="quick-icon">${icon('diaper')}</span><strong>Troca</strong><small>registrar agora</small><span class="quick-plus">+</span></button>
+      <button type="button" class="quick tone-sono" data-quick="sono"><span class="quick-icon">${icon('moon')}</span><strong>${state.activeSleep ? 'Encerrar sono' : 'Sono'}</strong><small>${state.activeSleep ? `há ${formatDuration(activeSleepMin)}` : 'iniciar cronômetro'}</small><span class="quick-plus">${state.activeSleep ? '■' : '+'}</span></button>
+      <button type="button" class="quick tone-banho" data-quick="banho"><span class="quick-icon">${icon('bath')}</span><strong>Banho</strong><small>${bathDays === 0 ? 'já tomou hoje' : bathDays === null ? 'registrar agora' : `há ${plural(bathDays, 'dia', 'dias')}`}</small><span class="quick-plus">+</span></button>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat">
+        <span class="stat-label">Última mamada</span>
+        <span class="stat-val">${routine.mamadas.sinceLast !== null ? formatDuration(routine.mamadas.sinceLast) : '—'}</span>
+        <span class="stat-note">${routine.mamadas.count} hoje${routine.mamadas.avgGap ? ` · intervalo ${formatDuration(routine.mamadas.avgGap)}` : ''}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Trocas hoje</span>
+        <span class="stat-val">${routine.trocas.count}</span>
+        <span class="stat-note">${routine.trocas.xixi} xixi · ${routine.trocas.coco} cocô</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Sono hoje</span>
+        <span class="stat-val">${routine.sono.count ? formatDuration(routine.sono.total) : '—'}</span>
+        <span class="stat-note">${routine.sono.count ? `${routine.sono.count} período(s) · maior ${formatDuration(routine.sono.longest)}` : 'nada registrado'}</span>
+      </div>
+      <div class="stat ${stock.daysLeft !== null && stock.daysLeft <= 5 ? 'warn' : ''}">
+        <span class="stat-label">Fraldas ${esc(stock.size)}</span>
+        <span class="stat-val">${stock.remaining}</span>
+        <span class="stat-note">${stock.daysLeft !== null ? `cerca de ${plural(Math.floor(stock.daysLeft), 'dia', 'dias')}` : 'ajuste o estoque em Bebê'}</span>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="stack">
+        <section class="card">
+          <div class="section-head"><div><h3>O que os registros dizem</h3><p class="help-text">Resumo automático dos últimos 7 dias.</p></div>
+            <button type="button" class="btn btn-ghost btn-sm" data-go="bebe">Ver rotina</button></div>
+          ${insightRow('bottle', `${mamadasWeek} mamadas em 7 dias`, routine.mamadas.count ? `Hoje: ${routine.mamadas.count}${routine.mamadas.totalMl ? ` · ${routine.mamadas.totalMl} mL na mamadeira` : ''}${routine.mamadas.sinceLast !== null ? ` · última há ${formatDuration(routine.mamadas.sinceLast)}` : ''}` : 'Nenhuma mamada registrada hoje ainda. Use o atalho acima.')}
+          ${insightRow('diaper', `${trocasWeek} trocas em 7 dias`, routine.trocas.count ? `Hoje: ${routine.trocas.xixi} xixi · ${routine.trocas.coco} cocô` : 'Sem trocas registradas hoje.')}
+          ${insightRow('moon', routine.sono.count ? `${formatDuration(routine.sono.total)} de sono hoje` : 'Sono sem registro hoje', routine.sono.count ? `${routine.sono.count} período(s) · maior ${formatDuration(routine.sono.longest)}` : 'Inicie o cronômetro no atalho Sono.')}
+          ${insightRow('bath', bathDays === null ? 'Banho sem registro' : bathDays === 0 ? 'Banho hoje' : `Último banho há ${plural(bathDays, 'dia', 'dias')}`, routine.banhos.count ? `Hoje: ${plural(routine.banhos.count, 'banho', 'banhos')}${routine.banhos.lastTime ? ` · último às ${esc(routine.banhos.lastTime)}` : ''}` : 'Nenhum banho registrado hoje.')}
+        </section>
+
+        <section class="card">
+          <div class="section-head"><div><h3>Mamadas por dia</h3><p class="help-text">Últimos 7 dias.</p></div></div>
+          ${barChart(series.map((d) => ({ label: d.label, value: d.mamadas, title: `${formatDateBR(d.day)}: ${d.mamadas} mamada(s)` })), { ariaLabel: 'Mamadas nos últimos 7 dias' })}
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card">
+          <div class="section-head"><div><h3>Próximos</h3></div><button type="button" class="btn btn-ghost btn-sm" data-go="agenda">Agenda</button></div>
+          ${upcoming.length
+            ? `<div class="timeline stacked">${upcoming.map((a) => `<div class="tl-item"><span class="tl-time">${formatDateBR(a.date)}${a.time ? ` · ${esc(a.time)}` : ''}</span><div class="tl-body">${esc(a.title)} <span class="badge">${esc(a.type || 'Agenda')}</span></div></div>`).join('')}</div>`
+            : '<p class="help-text">Nenhum compromisso futuro na agenda.</p>'}
+          <p class="help-text" style="margin-top:.6rem">${vac.next
+            ? `Próxima vacina prevista: <strong>${esc(vac.next.name)}</strong> em ${formatDateBR(vac.next.date)}.`
+            : vac.applied.length ? `${vac.applied.length} dose(s) registradas.` : 'Nenhuma vacina registrada ainda.'} <button type="button" class="btn btn-ghost btn-sm" data-go="bebe" data-section="vacinas">Vacinas</button></p>
+        </section>
+
+        <section class="card">
+          <div class="section-head"><div><h3>Crescimento</h3></div><button type="button" class="btn btn-ghost btn-sm" data-go="bebe" data-section="crescimento">Abrir</button></div>
+          ${lastGrowth
+            ? `<p class="help-text">Última medição em ${formatDateBR(lastGrowth.date)}${lastGrowth.weightG ? ` · <strong>${(lastGrowth.weightG / 1000).toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} kg</strong>` : ''}${lastGrowth.heightCm ? ` · ${String(lastGrowth.heightCm).replace('.', ',')} cm` : ''}${lastGrowth.headCm ? ` · PC ${String(lastGrowth.headCm).replace('.', ',')} cm` : ''}</p>
+               ${prevGrowth && prevGrowth.weightG && lastGrowth.weightG ? `<p class="help-text">Desde ${formatDateBR(prevGrowth.date)}: ${lastGrowth.weightG - prevGrowth.weightG >= 0 ? '+' : ''}${((lastGrowth.weightG - prevGrowth.weightG) / 1000).toLocaleString('pt-BR', { minimumFractionDigits: 3, maximumFractionDigits: 3 })} kg</p>` : ''}`
+            : '<p class="help-text">Nenhuma medição registrada. A primeira consulta com a balança já vira registro.</p>'}
+        </section>
+
+        <section class="card">
+          <div class="section-head"><div><h3>Memórias</h3></div><button type="button" class="btn btn-ghost btn-sm" data-go="memorias">Abrir</button></div>
+          ${memories.length
+            ? `<div class="timeline stacked">${memories.map((m) => `<div class="tl-item"><span class="tl-time">${formatDateBR(m.date)}</span><div class="tl-body">${esc(m.title)} <span class="help-text">${esc(formatRelativeDay(m.date, today))}</span></div></div>`).join('')}</div>`
+            : '<p class="help-text">O primeiro sorriso, a primeira noite mais longa: guarde aqui.</p>'}
+        </section>
+
+        <section class="card">
+          <div class="section-head"><div><h3>Arquivo da gestação</h3></div><button type="button" class="btn btn-ghost btn-sm" data-go="cuidados">Abrir</button></div>
+          <p class="help-text">Glicose, contrações, exames e o diário da mãe continuam guardados, do jeito que ficaram.</p>
+        </section>
+      </div>
+    </div>
+  `;
+
+  root.querySelector('#btn-arquivo').onclick = () => navigate('cuidados');
+  root.querySelector('#btn-bebe').onclick = () => navigate('bebe');
+  root.querySelector('#btn-journey').onclick = () => navigate('jornada');
+  root.querySelectorAll('[data-go]').forEach((b) => {
+    b.onclick = () => navigate(b.dataset.go, b.dataset.section);
+  });
+  root.querySelectorAll('[data-quick]').forEach((b) => {
+    b.onclick = () => {
+      const what = b.dataset.quick;
+      if (what === 'mamada') quickLog(ctx, 'mamada', { method: 'Peito' });
+      else if (what === 'troca') quickLog(ctx, 'troca', { diaper: 'Xixi' });
+      else if (what === 'sono') (state.activeSleep ? stopSleep(ctx) : startSleep(ctx));
+      else if (what === 'banho') quickLog(ctx, 'banho', {});
+    };
+  });
+}
+
+return { renderTodayBebeView };
+})();
+
+__m['js/views/arquivo.js'] = (function () {
+/* Arquivo da gestação: tudo o que ficou registrado antes do nascimento.
+   Leitura calma, sem edição — a fase bebê não apaga nada. */
+const { todayLocalISO, calculateGestationalAge, formatDateBR, formatDateShort, formatDuration, litersLabel, glucoseSeries, glucoseStats, careRange, symptomCounts, contractionStats, formatClock, movementStats, plural, addDaysISO } = __m['js/calculations.js'];
+const { escapeHtml: esc, confirmAction, toast } = __m['js/components.js'];
+const { icon } = __m['js/icons.js'];
+const { lineChart } = __m['js/charts.js'];
+const { weekInfo, formatLength, formatWeight, fruitArticle } = __m['js/weeks.js'];
+const { birthLabel, birthValid } = __m['js/phase.js'];
+const { reopenGestation } = __m['js/phaseActions.js'];
+
+const PLAN_FIELDS = [
+  ['maternity', 'Maternidade'],
+  ['address', 'Endereço'],
+  ['route', 'Caminho'],
+  ['teamPhone', 'Telefone da equipe'],
+  ['maternityPhone', 'Telefone da maternidade'],
+  ['firstCall', 'Quem avisar primeiro'],
+];
+
+function row(label, value, sub = '') {
+  return `<tr><td>${esc(label)}${sub ? `<br><span class="help-text">${esc(sub)}</span>` : ''}</td><td class="num"><strong>${esc(value)}</strong></td></tr>`;
+}
+
+function renderArquivoView(root, ctx) {
+  const { state, navigate } = ctx;
+  const today = todayLocalISO();
+  const birthDate = birthValid(state.birth) ? state.birth.date : today;
+  const gaAtBirth = calculateGestationalAge(state.gestationRef, birthDate);
+  const careDays = Object.keys(state.careDays || {}).sort();
+  const firstCare = careDays[0] || null;
+  const lastCare = careDays[careDays.length - 1] || null;
+  const glucose = glucoseStats(glucoseSeries(state.glucoseReadings, 0));
+  const contractions = contractionStats(state.contractions, new Date(`${birthDate}T23:59:00`));
+  const movements = movementStats(state.movements, birthDate, 30);
+  const movementTotal = (state.movements || []).length;
+  const plan = state.birthPlan || {};
+  const planFilled = PLAN_FIELDS.filter(([key]) => String(plan[key] || '').trim());
+  const bag = Array.isArray(plan.bag) ? plan.bag : [];
+  const symptoms = symptomCounts(state, 60, birthDate);
+  const symptomRows = Object.entries(symptoms).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const careWeek = careRange(state, birthDate, 7);
+  const waterDays = careWeek.filter((d) => d.water > 0);
+  const waterAvg = waterDays.length ? Math.round(waterDays.reduce((a, d) => a + d.water, 0) / waterDays.length) : 0;
+  const sleepDays = careWeek.filter((d) => d.sleep !== null);
+  const sleepAvg = sleepDays.length ? Math.round(sleepDays.reduce((a, d) => a + d.sleep, 0) / sleepDays.length) : null;
+  const exams = (state.prenatalAppointments || []).filter((a) => a.kind === 'exame');
+  const prenatalDone = (state.prenatalAppointments || []).filter((a) => a.date && a.date <= birthDate);
+  const gestMemories = (state.memories || []).filter((m) => !state.birth || m.date < state.birth.date).length;
+  const finalWeek = gaAtBirth ? weekInfo(gaAtBirth.weeks) : null;
+  const glSeries = glucoseSeries(state.glucoseReadings, 30);
+
+  root.innerHTML = `
+    <div class="page-header">
+      <div>
+        <p class="eyebrow">Arquivo</p>
+        <h2 class="page-title">Arquivo da gestação</h2>
+        <p class="page-subtitle">${birthValid(state.birth)
+          ? `Tudo o que vocês registraram antes de ${esc(birthLabel(state.birth))}. Fica guardado do jeito que ficou: só para consultar.`
+          : 'Tudo o que foi registrado antes do nascimento, guardado para consultar.'}</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="btn-back-gest">${icon('arrowLeft')} Voltar para a fase gestante</button>
+      </div>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat">
+        <span class="stat-label">Semanas ao nascer</span>
+        <span class="stat-val">${gaAtBirth ? `${gaAtBirth.weeks}s${gaAtBirth.days}d` : '—'}</span>
+        <span class="stat-note">${gaAtBirth ? 'pela referência do pré-natal' : 'sem referência registrada'}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Diário da mãe</span>
+        <span class="stat-val">${plural(careDays.length, 'dia', 'dias')}</span>
+        <span class="stat-note">${firstCare ? `${formatDateBR(firstCare)} a ${formatDateBR(lastCare)}` : 'nenhum dia registrado'}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Glicose</span>
+        <span class="stat-val">${glucose.count}</span>
+        <span class="stat-note">${glucose.count ? `média ${glucose.avg} · faixa ${glucose.min}–${glucose.max} mg/dL` : 'sem medições'}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Movimentos</span>
+        <span class="stat-val">${movementTotal}</span>
+        <span class="stat-note">${movementTotal ? `último em ${formatDateBR((state.movements || []).slice().sort((a, b) => `${a.date}${a.time || ''}`.localeCompare(`${b.date}${b.time || ''}`)).pop().date)}` : 'sem registros'}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Contrações</span>
+        <span class="stat-val">${contractions.count}</span>
+        <span class="stat-note">${contractions.count ? `duração média ${formatClock(contractions.avgDuration || 0)}` : 'sem registros'}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Memórias</span>
+        <span class="stat-val">${gestMemories}</span>
+        <span class="stat-note">momentos da gestação guardados</span>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="stack">
+        ${finalWeek ? `<section class="card week-card">
+          <div class="week-art" style="--px:${finalWeek.pixel}">${icon('baby')}</div>
+          <div class="week-body">
+            <p class="eyebrow">A última semana registrada · ${finalWeek.week}</p>
+            <h3 style="margin:0">Do tamanho de ${fruitArticle(finalWeek.fruit)} ${esc(finalWeek.fruit)}</h3>
+            <p class="help-text">${formatLength(finalWeek.lengthCm)} · ${formatWeight(finalWeek.weightG)} <span class="muted">(média; cada bebê cresce no seu ritmo)</span></p>
+            <p style="margin:.35rem 0 .3rem">${esc(finalWeek.dev)}</p>
+          </div>
+        </section>` : ''}
+
+        <section class="card">
+          <div class="section-head"><div><h3>Pré-natal e exames</h3><p class="help-text">${plural(prenatalDone.length, 'compromisso registrado', 'compromissos registrados')} até o nascimento · ${plural(exams.length, 'exame', 'exames')}.</p></div></div>
+          ${(state.prenatalAppointments || []).length
+            ? `<div class="table-wrap"><table><tbody>
+                ${[...(state.prenatalAppointments || [])]
+                  .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')))
+                  .map((a) => row(`${a.title || 'Consulta'}${a.kind === 'exame' ? ' · exame' : ''}`, formatDateBR(a.date || ''), a.status || ''))
+                  .join('')}
+              </tbody></table></div>`
+            : '<p class="help-text">Nenhum compromisso do pré-natal ficou registrado.</p>'}
+        </section>
+
+        ${glucose.count ? `<section class="card">
+          <div class="section-head"><div><h3>Glicose</h3><p class="help-text">${plural(glucose.count, 'medição', 'medições')} · média ${glucose.avg} mg/dL · faixa ${glucose.min}–${glucose.max} mg/dL</p></div></div>
+          ${lineChart(glSeries.map((r) => ({ label: formatDateShort(r.date), value: r.value, title: `${formatDateBR(r.date)} ${r.time || ''} · ${r.value} mg/dL (${r.context})` })), { ariaLabel: 'Medições de glicose da gestação' })}
+        </section>` : ''}
+
+        <section class="card">
+          <div class="section-head"><div><h3>Diário da mãe</h3><p class="help-text">Água, sono e sintomas dos últimos dias registrados antes do nascimento.</p></div></div>
+          <div class="table-wrap"><table><tbody>
+            ${row('Água por dia (média)', waterDays.length ? litersLabel(waterAvg) : '—', `${waterDays.length} dia(s) com registro na última semana`)}
+            ${row('Sono por dia (média)', sleepAvg !== null ? formatDuration(sleepAvg) : '—', `${sleepDays.length} dia(s) com registro`)}
+            ${symptomRows.length ? symptomRows.map(([label, n]) => row(label, plural(n, 'registro', 'registros'), 'nos últimos 60 dias da gestação')).join('') : row('Sintomas', '—', 'nenhum sintoma registrado no período')}
+          </tbody></table></div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card">
+          <div class="section-head"><div><h3>Plano de parto</h3></div></div>
+          ${planFilled.length
+            ? `<div class="table-wrap"><table><tbody>${PLAN_FIELDS.filter(([k]) => String(plan[k] || '').trim()).map(([k, label]) => row(label, String(plan[k]).trim())).join('')}</tbody></table></div>`
+            : '<p class="help-text">O plano ficou em branco.</p>'}
+          <p class="help-text" style="margin-top:.5rem">Mala conferida: ${bag.filter((b) => b.done).length} de ${bag.length} itens.</p>
+        </section>
+
+        <section class="card">
+          <div class="section-head"><div><h3>Movimentos do bebê</h3></div></div>
+          ${movementTotal
+            ? `<p class="help-text">${plural(movementTotal, 'registro', 'registros')} · média de ${movements.avgPerDay ? movements.avgPerDay.toFixed(1) : '—'} por dia com registro.</p>
+               <div class="table-wrap"><table><tbody>
+                 ${movements.series.filter((d) => d.value > 0).slice(-6).map((d) => row(formatDateBR(d.day), plural(d.value, 'movimento', 'movimentos'))).join('')}
+               </tbody></table></div>`
+            : '<p class="help-text">Nenhum movimento registrado.</p>'}
+        </section>
+
+        <section class="card">
+          <div class="section-head"><div><h3>Contrações</h3></div></div>
+          ${contractions.count
+            ? `<div class="table-wrap"><table><tbody>
+                ${row('Registros', String(contractions.count))}
+                ${row('Duração média', formatClock(contractions.avgDuration || 0), 'das últimas seis')}
+                ${row('Intervalo médio', formatClock(contractions.avgInterval || 0), 'dos últimos cinco')}
+              </tbody></table></div>`
+            : '<p class="help-text">Nenhuma contração registrada.</p>'}
+        </section>
+
+        <section class="card">
+          <div class="section-head"><div><h3>Voltar atrás</h3></div></div>
+          <p class="help-text">Se precisar registrar algo da gestação, dá para voltar à fase gestante. A data do nascimento continua guardada e a fase bebê volta em um toque.</p>
+          <button type="button" class="btn btn-secondary" id="btn-back-gest-2">${icon('arrowLeft')} Voltar para a fase gestante</button>
+        </section>
+      </div>
+    </div>
+  `;
+
+  root.querySelector('#btn-back-gest').onclick = () => reopenGestation(ctx);
+  root.querySelector('#btn-back-gest-2').onclick = () => reopenGestation(ctx);
+}
+
+return { renderArquivoView };
 })();
 
 __m['js/views/today.js'] = (function () {
@@ -3774,8 +4692,10 @@ const { escapeHtml: esc, openModal, toast } = __m['js/components.js'];
 const { icon } = __m['js/icons.js'];
 const { ring, barChart } = __m['js/charts.js'];
 const { addWater, quickLog, startSleep, stopSleep, sleepElapsedMinutes } = __m['js/actions.js'];
-const { weekInfo, pixelArt, formatLength, formatWeight } = __m['js/weeks.js'];
+const { weekInfo, pixelArt, formatLength, formatWeight, fruitArticle } = __m['js/weeks.js'];
 const { buildJourney, stripSvg } = __m['js/journey.js'];
+const { openBirthModal } = __m['js/phaseActions.js'];
+const theme = __m['js/theme.js'];
 
 
 
@@ -3833,6 +4753,7 @@ function renderTodayView(root, ctx) {
       <div class="btn-row">
         <button type="button" class="btn btn-secondary" id="btn-consulta">${icon('note')} Preparar consulta</button>
         <button type="button" class="btn btn-secondary" id="btn-gestation">${icon('baby')} Gestação</button>
+        <button type="button" class="btn btn-secondary" id="btn-birth">${icon('baby')} O bebê nasceu</button>
       </div>
     </div>
 
@@ -3867,7 +4788,7 @@ function renderTodayView(root, ctx) {
             : 'Todos os marcos acesos. O caminho está completo.'}</p>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-journey">${icon('map')} Abrir o mapa</button>
         </div>
-        <div class="je-strip">${stripSvg(journey)}</div>
+        <div class="je-strip">${stripSvg(journey, theme.isDark(state.theme))}</div>
       </section>`;
     })()}
 
@@ -3878,7 +4799,7 @@ function renderTodayView(root, ctx) {
         <div class="week-art" style="--px:${info.pixel}">${pixelArt(info.sprite, info.pixel)}</div>
         <div class="week-body">
           <p class="eyebrow">A semana de vocês · ${info.week}</p>
-          <h3 style="margin:0">Do tamanho de ${/^[aeiouáéíóú]/i.test(info.fruit) ? 'uma' : 'um'} ${esc(info.fruit)}</h3>
+          <h3 style="margin:0">Do tamanho de ${fruitArticle(info.fruit)} ${esc(info.fruit)}</h3>
           <p class="help-text">${formatLength(info.lengthCm)} · ${formatWeight(info.weightG)} <span class="muted">(média; cada bebê cresce no seu ritmo)</span></p>
           <p class="help-text muted" style="margin-top:.1rem">Comprimento cabeça-nádega até a 19ª semana; da 20ª em diante, cabeça-calcanhar.</p>
           <p style="margin:.35rem 0 .3rem">${esc(info.dev)}</p>
@@ -3959,6 +4880,7 @@ function renderTodayView(root, ctx) {
   `;
 
   root.querySelector('#btn-gestation').onclick = () => openGestationModal(ctx);
+  root.querySelector('#btn-birth').onclick = () => openBirthModal(ctx);
   root.querySelector('#btn-journey').onclick = () => ctx.navigate('jornada');
   root.querySelector('#btn-consulta').onclick = () => ctx.navigate('consulta');
   root.querySelectorAll('[data-go]').forEach((b) => {
@@ -7158,7 +8080,10 @@ __m['js/views/settings.js'] = (function () {
 const { validateAndMigrateBackup, SCHEMA_VERSION, seedEnxovalItems, createEmptyState } = __m['js/state.js'];
 const { escapeHtml: esc, confirmAction, toast } = __m['js/components.js'];
 const { icon } = __m['js/icons.js'];
-const { plural } = __m['js/calculations.js'];
+const { plural, calculateGestationalAge, formatDateBR, todayLocalISO } = __m['js/calculations.js'];
+const { isBaby, birthLabel, birthValid } = __m['js/phase.js'];
+const { openBirthModal, reopenGestation } = __m['js/phaseActions.js'];
+const theme = __m['js/theme.js'];
 
 
 
@@ -7166,6 +8091,8 @@ const { plural } = __m['js/calculations.js'];
 
 function renderSettingsView(root, ctx) {
   const { state, replaceState } = ctx;
+  const baby = isBaby(state);
+  const ga = calculateGestationalAge(state.gestationRef, todayLocalISO());
   const counts = [
     ['Pré-natal', state.prenatalAppointments.length],
     ['Agenda', state.agendaEvents.length],
@@ -7194,10 +8121,36 @@ function renderSettingsView(root, ctx) {
 
     <div class="card-grid two">
       <section class="card">
+        <h3>Fase do diário</h3>
+        <p class="help-text">Um app, duas fases. Quando o bebê nasce, o Hoje passa a cuidar da mamada, do sono e das fraldas, e a gestação inteira fica guardada no Arquivo. Nada é apagado.</p>
+        <div class="phase-row">
+          <span class="badge ${baby ? 'badge-ok' : ''}">${baby ? 'Fase bebê' : 'Fase gestante'}</span>
+          <span class="help-text">${baby
+            ? `desde ${esc(birthLabel(state.birth))}`
+            : ga ? `${ga.weeks} sem ${ga.days} d` : 'gestação ainda não informada'}</span>
+        </div>
+        <div class="btn-row">
+          ${baby
+            ? `<button type="button" class="btn btn-secondary" id="btn-edit-birth">${icon('baby')} Corrigir nascimento</button>
+               <button type="button" class="btn btn-secondary" id="btn-back-gest">${icon('arrowLeft')} Voltar para a fase gestante</button>`
+            : `<button type="button" class="btn btn-primary" id="btn-birth">${icon('baby')} O bebê nasceu</button>`}
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Modo noturno</h3>
+        <p class="help-text">Para a madrugada de mamada: verde profundo e terracota no lugar do creme, sem clarão na cara.</p>
+        <div class="seg" role="group" aria-label="Tema do diário">
+          ${theme.THEMES.map((t) => `<button type="button" class="seg-btn" data-theme-set="${t}" aria-pressed="${theme.normalize(state.theme) === t}">${t === 'auto' ? icon('moonStars') : t === 'claro' ? icon('sun') : icon('moon')} ${theme.LABELS[t]}</button>`).join('')}
+        </div>
+        <p class="help-text seg-note">${theme.HINTS[theme.normalize(state.theme)]}</p>
+      </section>
+
+      <section class="card">
         <h3>Baixar backup</h3>
         <p class="help-text">Um arquivo JSON com todo o diário. Ele pode conter dados privados sobre a gestação, a rotina e as compras: guarde em local privado.</p>
         <button type="button" class="btn btn-primary" id="btn-export">${icon('download')} Baixar backup JSON</button>
-        <p class="help-text" style="margin-top:.5rem">Versão do formato: ${SCHEMA_VERSION}. Backups das versões 3 a 7 continuam aceitos.</p>
+        <p class="help-text" style="margin-top:.5rem">Versão do formato: ${SCHEMA_VERSION}. Backups das versões 3 a 8 continuam aceitos.</p>
       </section>
 
       <section class="card">
@@ -7224,6 +8177,23 @@ function renderSettingsView(root, ctx) {
       </section>
     </div>
   `;
+
+  const birthBtn = root.querySelector('#btn-birth');
+  if (birthBtn) birthBtn.onclick = () => openBirthModal(ctx);
+  const editBirthBtn = root.querySelector('#btn-edit-birth');
+  if (editBirthBtn) editBirthBtn.onclick = () => openBirthModal(ctx, { editing: true });
+  const backGestBtn = root.querySelector('#btn-back-gest');
+  if (backGestBtn) backGestBtn.onclick = () => reopenGestation(ctx);
+  root.querySelectorAll('[data-theme-set]').forEach((b) => {
+    b.onclick = () => {
+      const value = b.dataset.themeSet;
+      const ok = ctx.updateState((s) => { s.theme = value; });
+      if (ok) {
+        theme.apply(value);
+        toast(`Tema: ${theme.LABELS[value]}`);
+      }
+    };
+  });
 
   root.querySelector('#btn-export').onclick = () => {
     const blob = new Blob([JSON.stringify({ ...state, schemaVersion: SCHEMA_VERSION }, null, 2)], { type: 'application/json' });
@@ -7270,6 +8240,7 @@ function renderSettingsView(root, ctx) {
           <strong>Backup válido</strong>
           <ul class="help-text" style="margin:.4rem 0 .6rem 1rem;padding:0">
             <li>Bebê: ${esc(st.babyName || 'Bebê')}</li>
+            <li>Fase: ${st.phase === 'bebe' ? 'bebê' : 'gestante'}${st.birth ? ` · nascimento em ${formatDateBR(st.birth.date)}` : ''}</li>
             <li>Pré-natal: ${st.prenatalAppointments.length} · agenda: ${st.agendaEvents.length}</li>
             <li>Enxoval: ${st.enxovalItems.length} itens</li>
             <li>Diário da mãe: ${plural(Object.keys(st.careDays).length, 'dia', 'dias')} · glicose: ${st.glucoseReadings.length}</li>
@@ -7791,6 +8762,7 @@ const { todayLocalISO, formatDateBR, formatRelativeDay } = __m['js/calculations.
 const { escapeHtml: esc, openModal, confirmAction, toast } = __m['js/components.js'];
 const { icon } = __m['js/icons.js'];
 const { generateId } = __m['js/state.js'];
+const { birthValid } = __m['js/phase.js'];
 
 
 
@@ -7870,7 +8842,7 @@ function renderMemoriasView(root, ctx) {
       return `${header}<article class="memory ${m.photo ? 'has-photo' : ''}">
         ${m.photo ? `<button type="button" class="memory-photo" data-photo="${esc(m.id)}" aria-label="Ver foto de ${esc(m.title)}"><img src="${esc(m.photo)}" alt="${esc(m.photoAlt || m.title)}" loading="lazy"></button>` : ''}
         <div class="memory-body">
-          <div class="hstack" style="gap:.4rem"><span class="badge">${formatDateBR(m.date)}</span><span class="help-text">${esc(formatRelativeDay(m.date, today))}</span></div>
+          <div class="hstack" style="gap:.4rem"><span class="badge">${formatDateBR(m.date)}</span>${birthValid(state.birth) ? `<span class="badge ${m.date >= state.birth.date ? 'badge-ok' : ''}">${m.date >= state.birth.date ? 'fase bebê' : 'gestação'}</span>` : ''}<span class="help-text">${esc(formatRelativeDay(m.date, today))}</span></div>
           <h3 class="memory-title">${esc(m.title)}</h3>
           ${m.text ? `<p class="memory-text">${esc(m.text)}</p>` : ''}
           <div class="btn-row">
@@ -7993,7 +8965,9 @@ __m['js/views/jornada.js'] = (function () {
 /* A Jornada — mapa em pixel art do caminho até o parto.
    Lê só os dados que já estão no diário: semana gestacional, enxoval, plano e mala. */
 const { buildJourney, litFraction, trailPath } = __m['js/journey.js'];
-const { todayLocalISO } = __m['js/calculations.js'];
+const { todayLocalISO, calculateGestationalAge, formatDateBR } = __m['js/calculations.js'];
+const theme = __m['js/theme.js'];
+const { isBaby } = __m['js/phase.js'];
 const { escapeHtml: esc } = __m['js/components.js'];
 const { icon, paths: ICON_PATHS } = __m['js/icons.js'];
 const { openGestationModal } = __m['js/views/today.js'];
@@ -8080,17 +9054,17 @@ function decor(rows, px, cx, cy, cls = '') {
 }
 
 /* ---------- marcos no mapa ---------- */
-function medallion(m, x, y, side, selected) {
+function medallion(m, x, y, side, selected, night) {
   const done = m.status === 'done';
   const next = m.status === 'next';
-  const fill = done ? '#2E4A33' : next ? '#FFFDF7' : '#F6EFE0';
-  const stroke = done ? '#24402A' : next ? '#B98B3F' : '#C6B79C';
-  const ink = done ? '#F7F3E5' : next ? '#8C6A2E' : '#ABA28E';
+  const fill = done ? (night ? '#4E7A52' : '#2E4A33') : next ? (night ? '#F3E7CE' : '#FFFDF7') : (night ? '#232A20' : '#F6EFE0');
+  const stroke = done ? (night ? '#6E9E73' : '#24402A') : next ? '#B98B3F' : (night ? '#3E4A38' : '#C6B79C');
+  const ink = done ? (night ? '#101A11' : '#F7F3E5') : next ? '#8C6A2E' : (night ? '#8A9382' : '#ABA28E');
   const label = `${m.title} — ${done ? 'aceso' : next ? 'próximo marco' : 'ainda não aceso'}`;
   const anchor = side < 0 ? 'end' : 'start';
   const lx = x + side * 27;
   return `<g class="jy-node is-${m.status}${selected ? ' is-selected' : ''}" data-jy="${m.id}" tabindex="0" role="button" aria-label="${esc(label)}">
-    ${done || next ? `<circle class="jy-halo" cx="${x}" cy="${y}" r="24" fill="${done ? '#E7EFE3' : '#F7EDD8'}" opacity="${done ? '.7' : '.85'}"/>` : ''}
+    ${done || next ? `<circle class="jy-halo" cx="${x}" cy="${y}" r="24" fill="${done ? (night ? '#33502F' : '#E7EFE3') : (night ? '#4A3B1E' : '#F7EDD8')}" opacity="${done ? '.7' : '.85'}"/>` : ''}
     ${selected ? `<circle cx="${x}" cy="${y}" r="21.5" fill="none" stroke="#A65A43" stroke-width="1.3" stroke-dasharray="2.5 3.5" opacity=".8"/>` : ''}
     <circle class="jy-hit" cx="${x}" cy="${y}" r="21" fill="transparent"/>
     <circle class="jy-disc" cx="${x}" cy="${y}" r="16.5" fill="${fill}" stroke="${stroke}" stroke-width="${done ? 2 : 1.5}" ${m.status === 'future' ? 'stroke-dasharray="3 3.4"' : ''}/>
@@ -8099,7 +9073,7 @@ function medallion(m, x, y, side, selected) {
   </g>`;
 }
 
-function landmark(m, x, y, selected) {
+function landmark(m, x, y, selected, night) {
   const done = m.status === 'done';
   const next = m.status === 'next';
   const isCastle = m.id === 'chegada';
@@ -8110,7 +9084,7 @@ function landmark(m, x, y, selected) {
   const label = `${m.title} — ${done ? 'aceso' : next ? 'próximo marco' : 'ainda não aceso'}`;
   const labelY = isCastle ? y - h / 2 - 9 : y + h / 2 + 15;
   return `<g class="jy-node jy-landmark is-${m.status}${selected ? ' is-selected' : ''}" data-jy="${m.id}" tabindex="0" role="button" aria-label="${esc(label)}">
-    ${done || next ? `<ellipse cx="${x}" cy="${y + h / 2 - 3}" rx="${w / 2 + 10}" ry="8" fill="${done ? '#DCE8D6' : '#F5E9CE'}"/>` : ''}
+    ${done || next ? `<ellipse cx="${x}" cy="${y + h / 2 - 3}" rx="${w / 2 + 10}" ry="8" fill="${done ? (night ? '#33502F' : '#DCE8D6') : (night ? '#4A3B1E' : '#F5E9CE')}"/>` : ''}
     ${selected ? `<rect x="${x - w / 2 - 6}" y="${y - h / 2 - 6}" width="${w + 12}" height="${h + 12}" rx="10" fill="none" stroke="#A65A43" stroke-width="1.3" stroke-dasharray="2.5 3.5" opacity=".8"/>` : ''}
     <rect x="${x - w / 2 - 4}" y="${y - h / 2 - 4}" width="${w + 8}" height="${h + 8}" fill="transparent"/>
     <g opacity="${done || next ? 1 : '.62'}">${sprite(rows, px, x - w / 2, y - h / 2)}</g>
@@ -8119,7 +9093,7 @@ function landmark(m, x, y, selected) {
 }
 
 /* ---------- mapa ---------- */
-function mapSvg(journey) {
+function mapSvg(journey, night = false) {
   const pts = journey.list.map((m, i) => POS[i]);
   const d = trailPath(pts);
   const frac = litFraction(journey);
@@ -8128,7 +9102,7 @@ function mapSvg(journey) {
     'M-8 588 C 52 570, 104 602, 168 584 S 300 548, 372 566',
     'M-8 404 C 60 386, 118 418, 182 400 S 306 364, 372 382',
     'M-8 232 C 56 214, 116 246, 180 228 S 304 192, 372 210',
-  ].map((p) => `<path d="${p}" fill="none" stroke="#E8DCC4" stroke-width="1" stroke-dasharray="1 8" stroke-linecap="round"/>`).join('');
+  ].map((p) => `<path d="${p}" fill="none" stroke="${night ? '#2C362B' : '#E8DCC4'}" stroke-width="1" stroke-dasharray="1 8" stroke-linecap="round"/>`).join('');
 
   const trees = [
     [34, 598, 3], [326, 584, 3], [44, 512, 4], [318, 468, 3], [36, 420, 4],
@@ -8146,21 +9120,21 @@ function mapSvg(journey) {
   const nodes = journey.list.map((m, i) => {
     const [x, y, side] = POS[i];
     const selected = m.id === selectedId;
-    if (m.id === 'descoberta' || m.id === 'chegada') return landmark(m, x, y, selected);
-    return medallion(m, x, y, side, selected);
+    if (m.id === 'descoberta' || m.id === 'chegada') return landmark(m, x, y, selected, night);
+    return medallion(m, x, y, side, selected, night);
   }).join('');
 
   return `<svg class="jy-svg" viewBox="0 0 ${MAP_W} ${MAP_H}" role="group" aria-label="Mapa da jornada: ${journey.done} de ${journey.total} marcos acesos. Use Tab para percorrer os marcos.">
     <title>Mapa da jornada com ${journey.done} de ${journey.total} marcos acesos</title>
     <defs>
       <linearGradient id="jyPaper" x1="0" y1="0" x2="0.25" y2="1">
-        <stop offset="0" stop-color="#FCF9F0"/>
-        <stop offset="0.55" stop-color="#F8F1E2"/>
-        <stop offset="1" stop-color="#F2E8D4"/>
+        <stop offset="0" stop-color="${night ? '#1E2721' : '#FCF9F0'}"/>
+        <stop offset="0.55" stop-color="${night ? '#19221C' : '#F8F1E2'}"/>
+        <stop offset="1" stop-color="${night ? '#141C17' : '#F2E8D4'}"/>
       </linearGradient>
       <radialGradient id="jyDawn" cx="0.5" cy="0.5" r="0.5">
-        <stop offset="0" stop-color="#F5E2B2" stop-opacity="0.45"/>
-        <stop offset="1" stop-color="#F5E2B2" stop-opacity="0"/>
+        <stop offset="0" stop-color="${night ? '#E8D9A0' : '#F5E2B2'}" stop-opacity="${night ? '0.22' : '0.45'}"/>
+        <stop offset="1" stop-color="${night ? '#E8D9A0' : '#F5E2B2'}" stop-opacity="0"/>
       </radialGradient>
     </defs>
     <rect x="0" y="0" width="${MAP_W}" height="${MAP_H}" rx="16" fill="url(#jyPaper)"/>
@@ -8171,9 +9145,9 @@ function mapSvg(journey) {
     ${trees}
     ${bushes}
     ${flowers}
-    <path d="${d}" fill="none" stroke="#EADFC6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="${d}" fill="none" stroke="#CBB998" stroke-width="1.3" stroke-dasharray="1.5 6.5" stroke-linecap="round"/>
-    <path d="${d}" pathLength="100" fill="none" stroke="#3D6244" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${(frac * 100).toFixed(2)} 100" opacity=".72"/>
+    <path d="${d}" fill="none" stroke="${night ? '#2B3529' : '#EADFC6'}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d}" fill="none" stroke="${night ? '#3B4634' : '#CBB998'}" stroke-width="1.3" stroke-dasharray="1.5 6.5" stroke-linecap="round"/>
+    <path d="${d}" pathLength="100" fill="none" stroke="${night ? '#8CB27F' : '#3D6244'}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${(frac * 100).toFixed(2)} 100" opacity=".72"/>
     ${nodes}
   </svg>`;
 }
@@ -8255,25 +9229,30 @@ function renderJornadaView(root, ctx) {
   const prepTotal = journey.list.filter((m) => m.kind === 'preparo').length;
   const prepDone = journey.list.filter((m) => m.kind === 'preparo' && m.done).length;
   const daysLeft = journey.ga ? Math.max(0, 280 - journey.ga.totalDays) : null;
+  const baby = isBaby(state);
+  const night = theme.isDark(state.theme);
+  const birthGa = state.birth && state.gestationRef ? calculateGestationalAge(state.gestationRef, state.birth.date) : null;
 
   root.innerHTML = `
     <div class="page-header">
       <div>
         <p class="eyebrow">A Jornada</p>
         <h2 class="page-title">O caminho até ${babyLabel}</h2>
-        <p class="page-subtitle">Os marcos do tempo acendem sozinhos; os de preparo acendem quando ficam prontos de verdade.</p>
+        <p class="page-subtitle">${baby ? 'O caminho que vocês percorreram até a chegada, do jeito que ficou registrado.' : 'Os marcos do tempo acendem sozinhos; os de preparo acendem quando ficam prontos de verdade.'}</p>
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-secondary" id="jy-back">${icon('arrowLeft')} Hoje</button>
-        <button type="button" class="btn btn-secondary" id="jy-gestation">${icon('baby')} Gestação</button>
+        <button type="button" class="btn btn-secondary" id="jy-gestation">${baby ? `${icon('note')} Arquivo` : `${icon('baby')} Gestação`}</button>
       </div>
     </div>
 
     <div class="stat-strip jy-stats">
       <div class="stat">
-        <span class="stat-label">Semana</span>
-        <span class="stat-val">${journey.ga ? `${journey.ga.weeks}` : '—'}${journey.ga ? '<small class="jy-stat-small"> sem</small>' : ''}</span>
-        <span class="stat-note">${journey.ga ? `${journey.ga.days} d · ${daysLeft} dias para 40 semanas` : 'informe a gestação'}</span>
+        <span class="stat-label">${baby ? 'Ao nascer' : 'Semana'}</span>
+        <span class="stat-val">${baby ? (birthGa ? `${birthGa.weeks}` : '—') : journey.ga ? `${journey.ga.weeks}` : '—'}${(baby ? birthGa : journey.ga) ? '<small class="jy-stat-small"> sem</small>' : ''}</span>
+        <span class="stat-note">${baby
+          ? (birthGa && state.birth ? `${birthGa.days} d · chegou em ${formatDateBR(state.birth.date)}` : 'sem referência de gestação')
+          : journey.ga ? `${journey.ga.days} d · ${daysLeft} dias para 40 semanas` : 'informe a gestação'}</span>
       </div>
       <div class="stat ${journey.done === journey.total ? 'ok' : ''}">
         <span class="stat-label">Marcos</span>
@@ -8302,7 +9281,7 @@ function renderJornadaView(root, ctx) {
             <span class="jy-key"><i class="k-future"></i>o que vem</span>
           </div>
         </div>
-        ${mapSvg(journey)}
+        ${mapSvg(journey, night)}
         <p class="jy-hint">${journey.hasGestation
           ? 'Toque em um marco do mapa para ver o que falta para ele acender.'
           : 'Sem a data da gestação, os marcos de tempo ficam apagados. Os de preparo continuam valendo.'}</p>
@@ -8367,7 +9346,7 @@ function renderJornadaView(root, ctx) {
   });
 
   root.querySelector('#jy-back').onclick = () => navigate('today');
-  root.querySelector('#jy-gestation').onclick = () => openGestationModal(ctx);
+  root.querySelector('#jy-gestation').onclick = () => (baby ? navigate('cuidados') : openGestationModal(ctx));
 }
 
 return { renderJornadaView };
@@ -9480,6 +10459,10 @@ const { renderSettingsView } = __m['js/views/settings.js'];
 const { renderConsultaView } = __m['js/views/consulta.js'];
 const { renderMemoriasView } = __m['js/views/memorias.js'];
 const { renderJornadaView } = __m['js/views/jornada.js'];
+const { renderTodayBebeView } = __m['js/views/todayBebe.js'];
+const { renderArquivoView } = __m['js/views/arquivo.js'];
+const { isBaby, phaseOf } = __m['js/phase.js'];
+const theme = __m['js/theme.js'];
 
 
 
@@ -9505,8 +10488,11 @@ const ROUTES = [
 ];
 
 let currentRoute = 'today';
+let lastBabyPhase = null;
 const loaded = loadState();
 let appState = loaded.state;
+theme.apply(appState.theme);
+theme.onChange(() => { theme.apply(appState.theme); render(); });
 if (!loaded.ok) showGlobalAlert(loaded.error, 'error');
 
 const rootEl = document.getElementById('view-root');
@@ -9562,10 +10548,20 @@ function consumeSection(route) {
   return undefined;
 }
 
+function routeLabel(r) {
+  if (r.id === 'cuidados' && isBaby(appState)) return 'Arquivo';
+  return r.label;
+}
+
+function routeIcon(r) {
+  if (r.id === 'cuidados' && isBaby(appState)) return 'note';
+  return r.icon;
+}
+
 function buildNav() {
   const nav = document.getElementById('main-nav');
   nav.innerHTML = ROUTES.filter((r) => r.nav !== false).map(
-    (r) => `<button type="button" class="nav-btn" data-route="${r.id}">${icon(r.icon)}<span>${r.label}</span></button>`
+    (r) => `<button type="button" class="nav-btn" data-route="${r.id}">${icon(routeIcon(r))}<span>${routeLabel(r)}</span></button>`
   ).join('');
   nav.querySelectorAll('[data-route]').forEach((b) => b.addEventListener('click', () => navigate(b.dataset.route)));
 
@@ -9573,7 +10569,7 @@ function buildNav() {
   const bottomRoutes = ROUTES.filter((r) => r.nav !== false);
   bottom.style.gridTemplateColumns = `repeat(${bottomRoutes.length}, 1fr)`;
   bottom.innerHTML = bottomRoutes
-    .map((r) => `<button type="button" data-route="${r.id}">${icon(r.icon)}<span>${r.label}</span></button>`)
+    .map((r) => `<button type="button" data-route="${r.id}">${icon(routeIcon(r))}<span>${routeLabel(r)}</span></button>`)
     .join('');
   bottom.querySelectorAll('[data-route]').forEach((b) => b.addEventListener('click', () => navigate(b.dataset.route)));
 }
@@ -9588,11 +10584,18 @@ function syncNav() {
 }
 
 function render() {
+  theme.apply(appState.theme);
+  const baby = isBaby(appState);
+  if (baby !== lastBabyPhase) {
+    lastBabyPhase = baby;
+    buildNav();
+  }
   syncNav();
   const ctx = { state: appState, navigate, updateState, replaceState, section: undefined };
   switch (currentRoute) {
     case 'today':
-      renderTodayView(rootEl, ctx);
+      if (baby) renderTodayBebeView(rootEl, ctx);
+      else renderTodayView(rootEl, ctx);
       break;
     case 'agenda':
       ctx.section = consumeSection('agenda');
@@ -9600,7 +10603,8 @@ function render() {
       break;
     case 'cuidados':
       ctx.section = consumeSection('cuidados');
-      renderCuidadosView(rootEl, ctx);
+      if (baby) renderArquivoView(rootEl, ctx);
+      else renderCuidadosView(rootEl, ctx);
       break;
     case 'enxoval':
       renderEnxovalView(rootEl, ctx);
@@ -9670,7 +10674,7 @@ scheduleMidnightRefresh();
 
 render();
 
-window.__diario = { getState, navigate, updateState, render };
+window.__diario = { getState, navigate, updateState, render, phase: () => phaseOf(appState) };
 
 const quickEntry = __m['js/quickEntry.js'];
 quickEntry.init({ getState, navigate, replaceState, updateState, render });
