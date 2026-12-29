@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- Diário do Condado · versão 6 · arquivo único (HTML + CSS + JS). Sem dependências externas. -->
+<!-- Diário do Condado · versão 7 · arquivo único (HTML + CSS + JS). Sem dependências externas. -->
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/4SaFHLu1nZdN66CfZL3ZFsp0d1WN0clyyvRCHzWGRA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-5rx6zfSsRP9sGFsQLjh/YpZ7AWpRZ9s5ztqPM83l//4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="theme-color" content="#FAF6EC" />
   <title>Diário do Condado</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgCiAgPHJlY3QgeD0iMTEiIHk9IjEwIiB3aWR0aD0iMiIgaGVpZ2h0PSI1IiBmaWxsPSIjMzQ0NzMyIiAvPgogIDxyZWN0IHg9IjYiIHk9IjciIHdpZHRoPSI1IiBoZWlnaHQ9IjMiIGZpbGw9IiM2RUE4NUMiIC8+CiAgPHJlY3QgeD0iNyIgeT0iNiIgd2lkdGg9IjMiIGhlaWdodD0iMSIgZmlsbD0iIzlCRDE4MyIgLz4KICA8cmVjdCB4PSIxMyIgeT0iNiIgd2lkdGg9IjUiIGhlaWdodD0iMyIgZmlsbD0iIzZFQTg1QyIgLz4KICA8cmVjdCB4PSIxNCIgeT0iNSIgd2lkdGg9IjMiIGhlaWdodD0iMSIgZmlsbD0iIzlCRDE4MyIgLz4KICA8cmVjdCB4PSI3IiB5PSIxNCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjIiIGZpbGw9IiM5MTQ5MzkiIC8+CiAgPHJlY3QgeD0iOCIgeT0iMTYiIHdpZHRoPSI4IiBoZWlnaHQ9IjQiIGZpbGw9IiNCNDYyNEUiIC8+CiAgPHJlY3QgeD0iOCIgeT0iMjAiIHdpZHRoPSI4IiBoZWlnaHQ9IjEiIGZpbGw9IiMyOTJCMjQiIC8+Cjwvc3ZnPg==" type="image/svg+xml">
@@ -1410,6 +1410,75 @@ details.fold > summary { padding: .95rem 1.05rem; }
   #view-root .split > .stack { gap: .85rem; }
 }
 
+
+/* =========================================================
+   v7 — reta final da gestação
+   Plano de parto, contagem de movimentos do bebê e candidatos do enxoval.
+   ========================================================= */
+
+/* ---------- plano de parto ---------- */
+.plan-grid { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: .2rem 0 1rem; }
+.plan-item {
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm);
+  padding: .6rem .7rem; min-width: 0;
+}
+.plan-item dt { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); font-weight: 700; margin-bottom: .25rem; }
+.plan-item dd { margin: 0; font-size: .92rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.plan-item dd a { color: var(--moss); font-weight: 700; font-family: var(--font-num); text-decoration: none; }
+.plan-item dd a:hover { text-decoration: underline; }
+.plan-item.wide { grid-column: 1 / -1; }
+.plan-item.plan-empty { border-style: dashed; background: transparent; box-shadow: none; }
+.plan-hint { color: var(--ink-faint); font-size: .82rem; font-style: italic; }
+.bag-list { display: grid; gap: .1rem; margin-top: .2rem; }
+.bag-row { display: flex; align-items: flex-start; gap: .55rem; padding: .4rem .1rem; border-bottom: 1px dashed var(--line); }
+.bag-row:last-child { border-bottom: none; }
+.bag-row .check-title { flex: 1; min-width: 0; }
+
+/* ---------- movimentos do bebê ---------- */
+.movement-card { border-left: 4px solid var(--rose); }
+.movement-tap { width: 100%; padding: .9rem 1rem; font-size: 1.02rem; border-radius: var(--r-pill); }
+.movement-times { display: flex; flex-wrap: wrap; gap: .3rem; margin: .6rem 0 .2rem; }
+.movement-time {
+  display: inline-flex; align-items: center; gap: .1rem;
+  background: var(--rose-tint); border: 1px solid #EDD2DE; color: #7E4359;
+  border-radius: var(--r-pill); padding: .1rem .15rem .1rem .55rem;
+  font-family: var(--font-num); font-size: .78rem; font-weight: 700;
+}
+.movement-time button { border: none; background: none; color: inherit; font: inherit; cursor: pointer; padding: 0 .3rem; line-height: 1; opacity: .6; }
+.movement-time button:hover { opacity: 1; }
+.bar-fill.rose { background: linear-gradient(180deg, #B96C87, #D8A0B3); }
+
+/* ---------- candidatos do enxoval ---------- */
+.cand-list { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(224px, 1fr)); }
+.cand {
+  display: flex; flex-direction: column; gap: .3rem; min-width: 0;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm);
+  padding: .7rem .75rem;
+}
+.cand.is-cheapest { border-color: #CBE0CB; background: linear-gradient(180deg, #FFFFFF, var(--ok-tint)); }
+.cand.is-chosen { border-color: var(--moss); box-shadow: inset 0 0 0 1px var(--moss); }
+.cand-head { display: flex; align-items: flex-start; gap: .35rem; }
+.cand-title { font-family: var(--font-serif); font-size: .98rem; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+.cand-store { font-size: .76rem; color: var(--ink-faint); margin: 0; }
+.cand-price { font-family: var(--font-num); font-size: 1.16rem; font-weight: 700; letter-spacing: -.02em; margin: .1rem 0 0; }
+.cand-price small { font-family: var(--font-sans); font-size: .72rem; font-weight: 600; color: var(--ink-soft); letter-spacing: 0; }
+.cand-note { font-size: .82rem; color: var(--ink-soft); font-style: italic; margin: 0; overflow-wrap: anywhere; }
+.cand-badges { display: flex; gap: .25rem; flex-wrap: wrap; }
+.cand-actions { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; margin-top: auto; padding-top: .4rem; }
+.cand-fav { flex: none; }
+.cand-fav.on { color: var(--gold); background: var(--gold-tint); }
+.cand-fav.on svg { fill: currentColor; stroke-width: 1.2; }
+.cand-budget { background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--r-sm); padding: .55rem .7rem; font-size: .85rem; }
+.store-link { color: var(--moss); font-weight: 700; font-size: .8rem; text-decoration: none; white-space: nowrap; }
+.store-link:hover { text-decoration: underline; }
+
+@media (max-width: 560px) {
+  .cand-list { grid-template-columns: minmax(0, 1fr); }
+  .plan-grid { grid-template-columns: minmax(0, 1fr); }
+  /* a orientação da equipe ficava espremida em uma coluna estreita */
+  .guidance-box { flex-direction: column; align-items: stretch; }
+  .guidance-box .btn { align-self: flex-start; }
+}
 </style>
 </head>
 <body>
@@ -1978,7 +2047,63 @@ function diaperStockSummary(state, todayISO = todayLocalISO()) {
   return { size, initial: entry.initial || 0, used, remaining, avg, daysLeft, sizes: stock.sizes || {} };
 }
 
-return { DIAPER_SIZES, GLUCOSE_CONTEXTS, ROUTINE_KINDS, addDaysISO, calculateGestationalAge, calculateSleepDurationMinutes, canSelectOfferForBudget, careDay, careRange, computeBudget, contractionEnd, contractionStart, contractionStats, diaperStockSummary, diffCalendarDays, enxovalProgress, formatBRL, formatClock, formatDateBR, formatDateShort, formatDuration, formatRelativeDay, formatSince, formatWeekday, getItemEstimate, getItemQuantities, getOfferMetrics, glucoseSeries, glucoseStats, isDiaperItem, isValidHttpUrl, isoFromDate, lastBathDaysAgo, litersLabel, logsForDay, nowTimeHM, parseBRLToCents, parseLocalDate, plural, routineDaySummary, routineLabel, routineRangeSeries, sleepMinutesOf, symptomCounts, timeToMinutes, todayLocalISO, vaccineSummary, waterTotalMl };
+/* ---------------- candidatos do enxoval ---------------- */
+
+/** Valor usado para comparar candidatos: total (preço + frete) ou preço por unidade em fraldas. */
+function candidateCompareCents(item, offer) {
+  const m = getOfferMetrics(offer);
+  if (!m.comparable) return null;
+  return isDiaperItem(item) ? m.unitPriceRawCents : m.totalWithShippingCents;
+}
+
+function candidateSummary(item) {
+  const offers = Array.isArray(item.offers) ? item.offers : [];
+  const rows = offers.map((offer) => ({ offer, metrics: getOfferMetrics(offer), compare: candidateCompareCents(item, offer) }));
+  const comparable = rows.filter((r) => r.compare !== null);
+  const cheapest = comparable.length ? comparable.reduce((a, b) => (b.compare < a.compare ? b : a)) : null;
+  const favorite = offers.find((o) => o.favorite) || null;
+  return {
+    count: offers.length,
+    rows,
+    comparableCount: comparable.length,
+    cheapestId: cheapest ? cheapest.offer.id : null,
+    cheapestCents: cheapest ? cheapest.metrics.totalWithShippingCents : null,
+    favoriteId: favorite ? favorite.id : null,
+  };
+}
+
+/* ---------------- movimentos do bebê ---------------- */
+
+function movementsForDay(movements, dayISO) {
+  return (Array.isArray(movements) ? movements : [])
+    .filter((m) => m && m.date === dayISO)
+    .sort((a, b) => String(a.time || '').localeCompare(String(b.time || '')));
+}
+
+function movementStats(movements, todayISO = todayLocalISO(), days = 7) {
+  const list = (Array.isArray(movements) ? movements : []).filter((m) => m && /^\d{4}-\d{2}-\d{2}$/.test(m.date || ''));
+  const todayList = movementsForDay(list, todayISO);
+  const sorted = [...list].sort((a, b) => `${a.date}${a.time || ''}`.localeCompare(`${b.date}${b.time || ''}`));
+  const last = sorted.length ? sorted[sorted.length - 1] : null;
+  const series = [];
+  for (let i = days - 1; i >= 0; i -= 1) {
+    const day = addDaysISO(todayISO, -i);
+    series.push({ day, label: formatDateShort(day), value: movementsForDay(list, day).length });
+  }
+  const weekTotal = series.reduce((a, d) => a + d.value, 0);
+  const daysWithData = series.filter((d) => d.value > 0).length;
+  return {
+    todayCount: todayList.length,
+    todayList,
+    last,
+    series,
+    weekTotal,
+    daysWithData,
+    avgPerDay: daysWithData ? weekTotal / daysWithData : null,
+  };
+}
+
+return { DIAPER_SIZES, GLUCOSE_CONTEXTS, ROUTINE_KINDS, addDaysISO, calculateGestationalAge, calculateSleepDurationMinutes, canSelectOfferForBudget, candidateCompareCents, candidateSummary, careDay, careRange, computeBudget, contractionEnd, contractionStart, contractionStats, diaperStockSummary, diffCalendarDays, enxovalProgress, formatBRL, formatClock, formatDateBR, formatDateShort, formatDuration, formatRelativeDay, formatSince, formatWeekday, getItemEstimate, getItemQuantities, getOfferMetrics, glucoseSeries, glucoseStats, isDiaperItem, isValidHttpUrl, isoFromDate, lastBathDaysAgo, litersLabel, logsForDay, movementStats, movementsForDay, nowTimeHM, parseBRLToCents, parseLocalDate, plural, routineDaySummary, routineLabel, routineRangeSeries, sleepMinutesOf, symptomCounts, timeToMinutes, todayLocalISO, vaccineSummary, waterTotalMl };
 })();
 __m['js/state.js'] = (function () {
 const { parseLocalDate, todayLocalISO } = __m['js/calculations.js'];
@@ -1994,7 +2119,7 @@ const DEFAULT_LIST_SECTIONS = [
 function defaultListSections() {
   return DEFAULT_LIST_SECTIONS.map((s) => ({ ...s }));
 }
-const SCHEMA_VERSION = 6;
+const SCHEMA_VERSION = 7;
 
 const ENXOVAL_CATEGORIES = [
   'Roupas e acessórios',
@@ -2179,6 +2304,9 @@ function createEmptyState() {
     diaperStock: { currentSize: 'RN', sizes: { RN: { initial: 0, baseline: null }, P: { initial: 0, baseline: null }, M: { initial: 0, baseline: null }, G: { initial: 0, baseline: null } } },
     growth: [], // { id, date, weightG, heightCm, headCm, notes }
     consultationSince: '',
+    // versão 7 — reta final da gestação
+    birthPlan: { maternity: '', address: '', route: '', teamPhone: '', maternityPhone: '', firstCall: '', bag: [] },
+    movements: [], // { id, date, time }
   };
 }
 
@@ -2218,9 +2346,9 @@ function validateAndMigrateBackup(data, opts = {}) {
   if (Number.isInteger(data.schemaVersion) && data.schemaVersion > SCHEMA_VERSION) {
     return { ok: false, error: 'Este backup é de uma versão mais nova do Diário do Condado.' };
   }
-  const known = ['listSections', 'schemaVersion', 'babyName', 'gestationRef', 'prenatalAppointments', 'prenatalQuestions', 'agendaEvents', 'lists', 'enxovalItems', 'enxovalCategories', 'enxovalFilters', 'budgetCapCents', 'routineLogs', 'careDays', 'glucoseReadings', 'vaccines', 'careSettings', 'contractions', 'memories', 'diaperStock', 'growth'];
+  const known = ['listSections', 'schemaVersion', 'babyName', 'gestationRef', 'prenatalAppointments', 'prenatalQuestions', 'agendaEvents', 'lists', 'enxovalItems', 'enxovalCategories', 'enxovalFilters', 'budgetCapCents', 'routineLogs', 'careDays', 'glucoseReadings', 'vaccines', 'careSettings', 'contractions', 'memories', 'diaperStock', 'growth', 'birthPlan', 'movements'];
   if (!known.some((k) => Object.hasOwn(data, k))) return { ok: false, error: 'Este JSON não parece ser um backup do Diário do Condado.' };
-  for (const field of ['prenatalAppointments', 'prenatalQuestions', 'agendaEvents', 'lists', 'enxovalItems', 'routineLogs', 'glucoseReadings', 'vaccines', 'contractions', 'memories', 'growth']) {
+  for (const field of ['prenatalAppointments', 'prenatalQuestions', 'agendaEvents', 'lists', 'enxovalItems', 'routineLogs', 'glucoseReadings', 'vaccines', 'contractions', 'memories', 'growth', 'movements']) {
     if (field in data && (!Array.isArray(data[field]) || data[field].some((r) => !r || typeof r !== 'object' || Array.isArray(r)))) {
       return { ok: false, error: 'O backup tem registros incompatíveis.' };
     }
@@ -2338,12 +2466,15 @@ function validateAndMigrateBackup(data, opts = {}) {
       offers: Array.isArray(item.offers)
         ? item.offers.filter((o) => o && typeof o === 'object').map((o) => ({
             id: str(o.id) || generateId('off'),
+            name: str(o.name).slice(0, 80),
             store: str(o.store),
             url: str(o.url),
             packagePriceCents: int(o.packagePriceCents, 0),
             unitsPerPackage: int(o.unitsPerPackage, 1),
             shippingCents: int(o.shippingCents, 0),
             diaperSize: str(o.diaperSize),
+            note: str(o.note).slice(0, 200),
+            favorite: o.favorite === true,
             reviewConfirmed: o.reviewConfirmed === true,
           }))
         : [],
@@ -2398,6 +2529,29 @@ function validateAndMigrateBackup(data, opts = {}) {
       }));
   }
   state.laborGuidance = str(data.laborGuidance);
+
+  if (data.birthPlan && typeof data.birthPlan === 'object' && !Array.isArray(data.birthPlan)) {
+    const bp = data.birthPlan;
+    state.birthPlan = {
+      maternity: str(bp.maternity).slice(0, 120),
+      address: str(bp.address).slice(0, 400),
+      route: str(bp.route).slice(0, 600),
+      teamPhone: str(bp.teamPhone).slice(0, 40),
+      maternityPhone: str(bp.maternityPhone).slice(0, 40),
+      firstCall: str(bp.firstCall).slice(0, 600),
+      bag: Array.isArray(bp.bag)
+        ? bp.bag
+            .filter((b) => b && typeof b === 'object' && str(b.text).trim())
+            .map((b) => ({ id: str(b.id) || generateId('bag'), text: str(b.text).trim().slice(0, 120), done: b.done === true }))
+        : [],
+    };
+  }
+
+  if (Array.isArray(data.movements)) {
+    state.movements = data.movements
+      .filter((m) => m && typeof m === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(m.date || ''))
+      .map((m) => ({ id: str(m.id) || generateId('mov'), date: m.date, time: time(m.time) }));
+  }
 
   if (Array.isArray(data.memories)) {
     state.memories = data.memories
@@ -2595,6 +2749,9 @@ const P = {
   scale: '<path d="M5 20h14"/><path d="M7 20V9.5A5 5 0 0 1 12 4.5a5 5 0 0 1 5 5V20"/><path d="M12 9.5v3"/>',
   more: '<circle cx="5.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.5" fill="currentColor" stroke="none"/>',
   moonStars: '<path d="M17 15.4A6.2 6.2 0 0 1 9.6 8a6.4 6.4 0 1 0 7.4 7.4Z"/><path d="M15 3.6l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6Z"/>',
+  star: '<path d="m12 4.3 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 10l5.4-.8Z"/>',
+  map: '<path d="M9 4.6 4 6.6v13l5-2 6 2 5-2v-13l-5 2Z"/><path d="M9 4.6v13M15 6.6v13"/>',
+  phone: '<path d="M6.4 4h3.1l1.5 3.9-2 1.4a10.4 10.4 0 0 0 5.7 5.7l1.4-2 3.9 1.5v3.1a2 2 0 0 1-2.2 2A15.6 15.6 0 0 1 4.4 6.2 2 2 0 0 1 6.4 4Z"/>',
 };
 
 function icon(name, cls = '') {
@@ -4129,7 +4286,7 @@ function bindGlucoseCard(root, ctx) {
 return { bindGlucoseCard, glucoseCardHtml };
 })();
 __m['js/views/cuidados.js'] = (function () {
-const { todayLocalISO, formatDateBR, formatDuration, litersLabel, addDaysISO, parseLocalDate, careDay, waterTotalMl, careRange, symptomCounts, formatRelativeDay, nowTimeHM, contractionStats, formatClock, plural } = __m['js/calculations.js'];
+const { todayLocalISO, formatDateBR, formatDateShort, formatDuration, litersLabel, addDaysISO, parseLocalDate, careDay, waterTotalMl, careRange, symptomCounts, formatRelativeDay, nowTimeHM, contractionStats, formatClock, movementStats, plural } = __m['js/calculations.js'];
 const { escapeHtml: esc, openModal, confirmAction, toast } = __m['js/components.js'];
 const { icon } = __m['js/icons.js'];
 const { barChart } = __m['js/charts.js'];
@@ -4722,6 +4879,8 @@ function renderParto(body, ctx, actions) {
   stopPartoTimer();
   const stats = contractionStats(state.contractions, new Date());
   const today = todayLocalISO();
+  const mov = movementStats(state.movements, today);
+  const lastMovement = mov.last ? `${mov.last.date === today ? 'hoje' : formatDateBR(mov.last.date)} às ${mov.last.time || '—'}` : '';
 
   actions.innerHTML = `<button type="button" class="btn btn-secondary" id="labor-guidance">${icon('note')} Orientação da equipe</button>`;
 
@@ -4749,6 +4908,35 @@ function renderParto(body, ctx, actions) {
       <div class="stat"><span class="stat-label">Intervalo médio</span><span class="stat-val">${stats.avgInterval !== null ? formatClock(stats.avgInterval) : '—'}</span><span class="stat-note">${stats.lastInterval !== null ? `último ${formatClock(stats.lastInterval)}` : 'entre começos'}</span></div>
       <div class="stat"><span class="stat-label">Total</span><span class="stat-val">${stats.count}</span><span class="stat-note">registradas</span></div>
     </div>
+
+
+    <section class="card movement-card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Movimentos do bebê</p>
+          <h3 style="margin:0">${mov.todayCount === 0 ? 'Nenhum movimento hoje' : plural(mov.todayCount, 'movimento hoje', 'movimentos hoje')}</h3>
+          <p class="help-text">${mov.last ? `Último: ${esc(lastMovement)} · ` : ''}${plural(mov.weekTotal, 'registro', 'registros')} nos últimos 7 dias</p>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary movement-tap" id="mov-add">${icon('baby')} Senti o bebê mexer</button>
+      <div class="btn-row" style="margin-top:.55rem">
+        <button type="button" class="btn btn-ghost btn-sm" id="mov-manual">Registrar horário</button>
+        ${mov.todayCount ? `<span class="badge badge-rose">${mov.todayCount} hoje</span>` : ''}
+      </div>
+      ${mov.todayList.length
+        ? `<div class="movement-times">${mov.todayList.map((m) => `<span class="movement-time">${esc(m.time || '—')}<button type="button" data-del-mov="${esc(m.id)}" aria-label="Remover registro das ${esc(m.time || '')}">✕</button></span>`).join('')}</div>`
+        : '<p class="help-text" style="margin-top:.5rem">Toque no botão sempre que sentir o bebê mexer. O app guarda a hora de cada registro.</p>'}
+      <details class="fold" style="margin-top:.8rem">
+        <summary>Últimos 7 dias <span class="fold-chev">›</span></summary>
+        <div class="fold-body">
+          ${barChart(mov.series.map((d) => ({ label: d.label, value: d.value, title: `${formatDateBR(d.day)}: ${plural(d.value, 'movimento', 'movimentos')}` })), { tone: 'rose', ariaLabel: 'Movimentos do bebê nos últimos 7 dias' })}
+          ${mov.avgPerDay !== null ? `<p class="help-text">Média de ${mov.avgPerDay.toFixed(1).replace('.', ',')} por dia nos dias com registro.</p>` : ''}
+        </div>
+      </details>
+      <p class="help-text" style="margin-top:.6rem">O app só registra. Como contar os movimentos e o que observar é combinado com a equipe de pré-natal.</p>
+    </section>
+
+    ${birthPlanHtml(state)}
 
     <section class="card">
       <div class="section-head"><div><h3>Quando ir para a maternidade</h3>
@@ -4834,6 +5022,72 @@ function renderParto(body, ctx, actions) {
     const ok = ctx.updateState((s) => { s.contractions = []; });
     if (ok) toast('Histórico limpo', { label: 'Desfazer', run: () => ctx.updateState((s) => { s.contractions = backup; }) });
   });
+
+  /* --- movimentos do bebê --- */
+  body.querySelector('#mov-add').onclick = () => {
+    const rec = { id: generateId('mov'), date: todayLocalISO(), time: nowTimeHM() };
+    const ok = ctx.updateState((s) => s.movements.push(rec));
+    if (ok) toast(`Movimento registrado às ${rec.time}`, { label: 'Desfazer', run: () => ctx.updateState((s) => { s.movements = s.movements.filter((m) => m.id !== rec.id); }) });
+  };
+  body.querySelector('#mov-manual').onclick = () => {
+    openModal('Registrar movimento', `<form id="mov-form" class="form-grid">
+      <div class="form-field"><label for="mov-date">Dia</label><input id="mov-date" type="date" value="${today}" max="${today}"></div>
+      <div class="form-field"><label for="mov-time">Hora</label><input id="mov-time" type="time" value="${nowTimeHM()}"></div>
+      <p class="field-error form-field full" id="mov-err" role="alert"></p>
+      <div class="btn-row form-field full"><button type="submit" class="btn btn-primary">Registrar</button><button type="button" class="btn btn-secondary" id="mov-cancel">Cancelar</button></div>
+    </form>`, (b2, close) => {
+      b2.querySelector('#mov-cancel').onclick = close;
+      b2.querySelector('#mov-form').onsubmit = (e) => {
+        e.preventDefault();
+        const date = b2.querySelector('#mov-date').value;
+        const time = b2.querySelector('#mov-time').value;
+        if (!date || !time) { b2.querySelector('#mov-err').textContent = 'Informe dia e hora.'; return; }
+        const rec = { id: generateId('mov'), date, time };
+        if (ctx.updateState((s) => s.movements.push(rec))) close();
+      };
+    });
+  };
+  body.querySelectorAll('[data-del-mov]').forEach((b) => {
+    b.onclick = () => {
+      const rec = (state.movements || []).find((m) => m.id === b.dataset.delMov);
+      if (!rec) return;
+      const ok = ctx.updateState((s) => { s.movements = s.movements.filter((m) => m.id !== rec.id); });
+      if (ok) toast('Registro removido', { label: 'Desfazer', run: () => ctx.updateState((s) => { s.movements.push(rec); }) });
+    };
+  });
+
+  /* --- plano de parto --- */
+  body.querySelector('#bp-edit').onclick = () => openBirthPlanModal(ctx);
+  body.querySelectorAll('[data-bag-toggle]').forEach((cb) => {
+    cb.onchange = () => {
+      ctx.updateState((s) => {
+        const item = ((s.birthPlan || {}).bag || []).find((x) => x.id === cb.dataset.bagToggle);
+        if (item) item.done = cb.checked;
+      });
+    };
+  });
+  body.querySelectorAll('[data-bag-del]').forEach((b) => {
+    b.onclick = () => {
+      const bag = (ctx.state.birthPlan || {}).bag || [];
+      const idx = bag.findIndex((x) => x.id === b.dataset.bagDel);
+      if (idx < 0) return;
+      const rec = bag[idx];
+      const ok = ctx.updateState((s) => { s.birthPlan.bag = (s.birthPlan.bag || []).filter((x) => x.id !== rec.id); });
+      if (ok) toast('Item removido', { label: 'Desfazer', run: () => ctx.updateState((s) => { (s.birthPlan.bag ||= []).splice(idx, 0, rec); }) });
+    };
+  });
+  body.querySelector('#bag-add').onsubmit = (e) => {
+    e.preventDefault();
+    const input = body.querySelector('#bag-text');
+    const text = input.value.trim();
+    if (!text) return;
+    const ok = ctx.updateState((s) => {
+      if (!s.birthPlan) s.birthPlan = { maternity: '', address: '', route: '', teamPhone: '', maternityPhone: '', firstCall: '', bag: [] };
+      if (!Array.isArray(s.birthPlan.bag)) s.birthPlan.bag = [];
+      s.birthPlan.bag.push({ id: generateId('bag'), text, done: false });
+    });
+    if (ok) requestAnimationFrame(() => body.querySelector('#bag-text')?.focus());
+  };
 }
 
 function openGuidanceModal(ctx) {
@@ -4884,6 +5138,97 @@ function openContractionModal(ctx, existing) {
   });
 }
 
+/* --------------------------- plano de parto --------------------------- */
+
+function telHref(value) {
+  return `tel:${String(value || '').replace(/[^\d+]/g, '')}`;
+}
+
+function birthPlanHtml(state) {
+  const bp = state.birthPlan || {};
+  const bag = Array.isArray(bp.bag) ? bp.bag : [];
+  const bagDone = bag.filter((b) => b.done).length;
+  const fields = [
+    { key: 'maternity', label: 'Maternidade escolhida' },
+    { key: 'teamPhone', label: 'Telefone da equipe', phone: true },
+    { key: 'maternityPhone', label: 'Telefone da maternidade', phone: true },
+    { key: 'address', label: 'Endereço e caminho', wide: true },
+    { key: 'route', label: 'Como chegar', wide: true },
+    { key: 'firstCall', label: 'Quem avisar primeiro', wide: true },
+  ];
+  const filled = fields.filter((f) => String(bp[f.key] || '').trim()).length;
+  return `<section class="card birthplan-card">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Parto</p>
+        <h3 style="margin:0">Plano de parto</h3>
+        <p class="help-text">${filled === 0 ? 'Ainda em branco: toque em Editar e preencha com calma.' : `${filled} de ${fields.length} campos preenchidos · toque em Editar para atualizar.`}</p>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="bp-edit">${icon('edit')} Editar</button>
+    </div>
+    <dl class="plan-grid">
+      ${fields.map((f) => {
+        const value = String(bp[f.key] || '').trim();
+        const body = value
+          ? (f.phone ? `<a href="${esc(telHref(value))}">${esc(value)}</a>` : esc(value))
+          : '<span class="plan-hint">a preencher</span>';
+        return `<div class="plan-item ${f.wide ? 'wide' : ''} ${value ? '' : 'plan-empty'}"><dt>${esc(f.label)}</dt><dd>${body}</dd></div>`;
+      }).join('')}
+    </dl>
+    <div class="section-head" style="margin:.1rem 0 .35rem">
+      <div><h4 style="margin:0">O que não pode faltar na mala</h4>
+        <p class="help-text">${bag.length ? `${bagDone} de ${bag.length} conferidos` : 'A lista do que não pode ficar de fora.'}</p></div>
+    </div>
+    <div class="bag-list">
+      ${bag.length ? bag.map((b) => `<div class="bag-row">
+        <input type="checkbox" class="check-box" data-bag-toggle="${esc(b.id)}" ${b.done ? 'checked' : ''} aria-label="${esc(b.text)}">
+        <span class="check-title ${b.done ? 'done-text' : ''}">${esc(b.text)}</span>
+        <button type="button" class="icon-btn danger" data-bag-del="${esc(b.id)}" aria-label="Excluir ${esc(b.text)}">${icon('trash')}</button>
+      </div>`).join('') : '<p class="help-text">Nada na lista ainda. Adicione o essencial abaixo.</p>'}
+    </div>
+    <form class="inline-input" id="bag-add" style="margin-top:.6rem">
+      <input type="text" id="bag-text" placeholder="Adicionar item e Enter" maxlength="120" aria-label="Novo item da mala">
+      <button type="submit" class="btn btn-secondary btn-sm">${icon('plus')}</button>
+    </form>
+  </section>`;
+}
+
+function openBirthPlanModal(ctx) {
+  const bp = ctx.state.birthPlan || {};
+  openModal('Plano de parto', `<form id="bp-form" class="stack">
+    <p class="help-text">Fica salvo neste aparelho e aparece na aba Parto. Na hora H, tudo numa tela, sem internet.</p>
+    <div class="form-field"><label for="bp-maternity">Maternidade escolhida</label><input id="bp-maternity" type="text" maxlength="120" value="${esc(bp.maternity || '')}" placeholder="ex.: a maternidade que vocês escolherem"></div>
+    <div class="form-field"><label for="bp-address">Endereço</label><input id="bp-address" type="text" maxlength="400" value="${esc(bp.address || '')}" placeholder="rua, número, bairro, ponto de referência"></div>
+    <div class="form-field"><label for="bp-route">Caminho</label><textarea id="bp-route" maxlength="600" placeholder="trajeto, tempo, estacionamento, por onde entrar">${esc(bp.route || '')}</textarea></div>
+    <div class="form-grid">
+      <div class="form-field"><label for="bp-teamPhone">Telefone da equipe</label><input id="bp-teamPhone" type="tel" maxlength="40" value="${esc(bp.teamPhone || '')}"></div>
+      <div class="form-field"><label for="bp-maternityPhone">Telefone da maternidade</label><input id="bp-maternityPhone" type="tel" maxlength="40" value="${esc(bp.maternityPhone || '')}"></div>
+    </div>
+    <div class="form-field"><label for="bp-firstCall">Quem avisar primeiro</label><textarea id="bp-firstCall" maxlength="600" placeholder="nomes e telefones, na ordem">${esc(bp.firstCall || '')}</textarea></div>
+    <p class="help-text">A lista do que não pode faltar na mala fica logo abaixo, na própria seção Parto, com caixinhas para conferir.</p>
+    <div class="btn-row"><button type="submit" class="btn btn-primary">Salvar</button><button type="button" class="btn btn-secondary" id="bp-cancel">Cancelar</button></div>
+  </form>`, (body, close) => {
+    body.querySelector('#bp-cancel').onclick = close;
+    body.querySelector('#bp-form').onsubmit = (e) => {
+      e.preventDefault();
+      const val = (id) => body.querySelector(`#${id}`).value.trim();
+      const ok = ctx.updateState((s) => {
+        s.birthPlan = {
+          ...(s.birthPlan || {}),
+          maternity: val('bp-maternity'),
+          address: val('bp-address'),
+          route: val('bp-route'),
+          teamPhone: val('bp-teamPhone'),
+          maternityPhone: val('bp-maternityPhone'),
+          firstCall: val('bp-firstCall'),
+          bag: Array.isArray((s.birthPlan || {}).bag) ? s.birthPlan.bag : [],
+        };
+      });
+      if (ok) close();
+    };
+  });
+}
+
 return { renderCuidadosView };
 })();
 __m['js/storeMatcher.js'] = (function () {
@@ -4915,7 +5260,7 @@ function recognizeStoreFromUrl(rawUrl) {
 return { SUPPORTED_STORES, recognizeStoreFromUrl };
 })();
 __m['js/views/enxoval.js'] = (function () {
-const { formatBRL, parseBRLToCents, formatDateBR, isDiaperItem, getItemQuantities, getOfferMetrics, canSelectOfferForBudget, getItemEstimate, computeBudget, enxovalProgress, todayLocalISO } = __m['js/calculations.js'];
+const { formatBRL, parseBRLToCents, formatDateBR, isDiaperItem, getItemQuantities, getOfferMetrics, canSelectOfferForBudget, getItemEstimate, computeBudget, enxovalProgress, candidateSummary, todayLocalISO } = __m['js/calculations.js'];
 const { recognizeStoreFromUrl, SUPPORTED_STORES } = __m['js/storeMatcher.js'];
 const { escapeHtml: esc, openModal, confirmAction, toast } = __m['js/components.js'];
 const { icon } = __m['js/icons.js'];
@@ -4938,6 +5283,25 @@ const SIZES = ['RN', 'P', 'M', 'G'];
 const TONES = ['#2E4A33', '#A65A43', '#B98B3F', '#46688A', '#AE5F7C', '#5B6E4F', '#8A6B4A', '#4F6F6B'];
 
 const tone = (name) => TONES[[...String(name)].reduce((a, c) => a + c.charCodeAt(0), 0) % TONES.length];
+
+/** Estado sempre atual: o ctx desta view é o do render, que fica velho depois de updateState. */
+const liveState = (ctx) => (window.__diario && typeof window.__diario.getState === 'function' ? window.__diario.getState() : ctx.state);
+const liveItem = (ctx, id) => (liveState(ctx).enxovalItems || []).find((x) => x.id === id) || null;
+
+function candLine(item) {
+  const cs = candidateSummary(item);
+  if (!cs.count) return '';
+  const bits = [];
+  if (cs.cheapestCents !== null) bits.push(`mais barato ${formatBRL(cs.cheapestCents)}`);
+  if (cs.favoriteId) {
+    const fav = (item.offers || []).find((o) => o.id === cs.favoriteId);
+    if (fav) bits.push(`favorito: ${esc(o2name(fav))}`);
+  }
+  if (item.selectedOfferId) bits.push('no orçamento');
+  return `<p class="help-text" style="margin:0">${bits.length ? bits.join(' · ') : 'candidatos sem preço e frete completos'}</p>`;
+}
+
+const o2name = (o) => (o && (o.name || o.store)) || 'candidato';
 const productLink = (raw, label = 'Abrir anúncio') => {
   const r = recognizeStoreFromUrl(raw);
   return r.valid ? `<a class="store-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>` : '';
@@ -4978,7 +5342,7 @@ function renderEnxovalView(root, ctx) {
       <div>
         <p class="eyebrow">Caderno de compras</p>
         <h2 class="page-title">Enxoval</h2>
-        <p class="page-subtitle">Cada item em uma coluna de “tenho”, com comprados e presentes juntos. Tudo editável aqui mesmo.</p>
+        <p class="page-subtitle">Cada item em uma coluna de “tenho”, com comprados e presentes juntos. Um item pode ter vários candidatos, e o orçamento segue o que você escolher.</p>
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-secondary" id="btn-cats">${icon('tag')} Categorias</button>
@@ -5180,7 +5544,7 @@ function drawCards(container, ctx, items) {
             <div class="tile-head">
               <div style="min-width:0">
                 <h4 class="tile-title">${esc(item.name)} ${item.size ? `<span class="badge">${esc(item.size)}</span>` : ''}</h4>
-                <p class="tile-sub">${item.priority === 'Pode esperar' ? 'Pode esperar' : 'Antes do parto'}${item.offers.length ? ` · ${item.offers.length} oferta(s)` : ''}</p>
+                <p class="tile-sub">${item.priority === 'Pode esperar' ? 'Pode esperar' : 'Antes do parto'}${item.offers.length ? ` · ${item.offers.length} candidato${item.offers.length > 1 ? 's' : ''}` : ''}</p>
               </div>
               <div style="text-align:right;flex:none">
                 <div class="tile-figure" style="color:${q.missingQty ? 'var(--clay)' : 'var(--ok)'}">${q.ownedQty}<span style="font-size:.8rem;color:var(--ink-faint)">/${q.plannedQty}</span></div>
@@ -5189,12 +5553,13 @@ function drawCards(container, ctx, items) {
             </div>
             <div class="progress"><div class="progress-fill ${q.missingQty ? 'clay' : ''}" style="width:${q.pct}%"></div></div>
             <p class="help-text" style="margin:0">Tenho ${q.ownedQty} de ${q.plannedQty}: ${q.boughtQty} comprado(s), ${q.giftedQty} presente(s)</p>
+            ${candLine(item)}
             <div class="btn-row" style="gap:.4rem;flex-wrap:nowrap">
               <button type="button" class="btn btn-secondary btn-sm" style="flex:1" data-buy-one="${esc(item.id)}">${icon('plus')} Comprei</button>
               <button type="button" class="btn btn-secondary btn-sm" style="flex:1" data-gift-one="${esc(item.id)}">${icon('sparkle')} Ganhei</button>
             </div>
             <div class="hstack" style="margin-top:-.15rem">
-              <button type="button" class="btn btn-ghost btn-sm" data-offers="${esc(item.id)}">Ofertas${item.offers.length ? ` (${item.offers.length})` : ''}</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-offers="${esc(item.id)}">${icon('star')} Candidatos${item.offers.length ? ` (${item.offers.length})` : ''}</button>
               <span class="right hstack" style="gap:.1rem">
                 <button type="button" class="icon-btn" data-edit-item="${esc(item.id)}" aria-label="Editar ${esc(item.name)}">${icon('edit')}</button>
                 <button type="button" class="icon-btn danger" data-del-item="${esc(item.id)}" aria-label="Excluir ${esc(item.name)}">${icon('trash')}</button>
@@ -5368,7 +5733,7 @@ function openItemQuick(ctx, item) {
     <div class="hstack">
       <button type="button" class="btn btn-ghost btn-sm" id="q-plan">Quantidade planejada</button>
       <button type="button" class="btn btn-ghost btn-sm" id="q-edit">Editar item</button>
-      <button type="button" class="btn btn-ghost btn-sm" id="q-offers">Ofertas (${item.offers.length})</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="q-offers">Candidatos (${item.offers.length})</button>
       <button type="button" class="btn btn-ghost btn-sm" id="q-del" style="color:var(--danger)">Excluir</button>
     </div>
   </div>`, (body, close) => {
@@ -5653,57 +6018,107 @@ function openLinkModal(ctx) {
 }
 
 function openOffersModal(ctx, item) {
-  openModal(`Ofertas — ${item.name}`, `<div class="stack">
+  const sum = candidateSummary(item);
+  const est = getItemEstimate(item);
+  const chosen = item.selectedOfferId ? (item.offers || []).find((o) => o.id === item.selectedOfferId) : null;
+  const budgetLine = chosen
+    ? `No orçamento: <strong>${esc(o2name(chosen))}</strong>${Number.isInteger(est.cents) ? ` — ${formatBRL(est.cents)} para o que falta` : ''}.`
+    : est.status === 'to_quote'
+      ? 'Nenhum candidato escolhido e sem estimativa: este item aparece como <strong>a cotar</strong>.'
+      : `Nenhum candidato escolhido: o orçamento usa a sua estimativa de <strong>${formatBRL(est.cents)}</strong>.`;
+
+  const card = (o) => {
+    const m = getOfferMetrics(o);
+    const check = canSelectOfferForBudget(item, o);
+    const isChosen = item.selectedOfferId === o.id;
+    const isCheapest = sum.cheapestId === o.id && (item.offers || []).length > 1;
+    const perUnit = isDiaperItem(item) && m.comparable ? ` · ${formatBRL(Math.round(m.unitPriceRawCents))}/un.` : '';
+    return `<article class="cand ${isCheapest ? 'is-cheapest' : ''} ${isChosen ? 'is-chosen' : ''}">
+      <div class="cand-head">
+        <div style="min-width:0;flex:1">
+          <p class="cand-title">${esc(o2name(o))}</p>
+          <p class="cand-store">${esc(o.store || 'Loja não informada')}${Number.isInteger(o.unitsPerPackage) && o.unitsPerPackage > 1 ? ` · ${o.unitsPerPackage} un.` : ''}${isDiaperItem(item) && o.diaperSize ? ` · ${esc(o.diaperSize)}` : ''}</p>
+        </div>
+        <button type="button" class="icon-btn cand-fav ${o.favorite ? 'on' : ''}" data-fav="${esc(o.id)}" aria-pressed="${o.favorite ? 'true' : 'false'}" aria-label="Favoritar ${esc(o2name(o))}">${icon('star')}</button>
+      </div>
+      <p class="cand-price">${o.packagePriceCents !== null ? formatBRL(o.packagePriceCents) : '—'} <small>${o.shippingCents === null ? 'frete a conferir' : o.shippingCents === 0 ? 'frete grátis' : `+ ${formatBRL(o.shippingCents)} de frete`}</small></p>
+      <p class="help-text" style="margin:0">${m.comparable ? `Total ${formatBRL(m.totalWithShippingCents)}${perUnit}` : 'Falta preço, unidades ou frete para comparar.'}</p>
+      ${o.note ? `<p class="cand-note">“${esc(o.note)}”</p>` : ''}
+      <div class="cand-badges">
+        ${isCheapest ? '<span class="badge badge-ok">mais barato</span>' : ''}
+        ${o.favorite ? '<span class="badge badge-gold">favorito</span>' : ''}
+        ${isChosen ? '<span class="badge">no orçamento</span>' : ''}
+        ${check.ok ? '' : `<span class="badge badge-warn">${esc(check.reason)}</span>`}
+      </div>
+      <div class="cand-actions">
+        <button type="button" class="btn ${isChosen ? 'btn-secondary' : 'btn-primary'} btn-sm" data-use="${esc(o.id)}" ${check.ok ? '' : 'disabled'}>${isChosen ? 'No orçamento' : 'Usar no orçamento'}</button>
+        ${productLink(o.url, 'Ver anúncio')}
+        <span class="right hstack" style="gap:.1rem">
+          <button type="button" class="icon-btn" data-edit-off="${esc(o.id)}" aria-label="Editar ${esc(o2name(o))}">${icon('edit')}</button>
+          <button type="button" class="icon-btn danger" data-del-off="${esc(o.id)}" aria-label="Excluir ${esc(o2name(o))}">${icon('trash')}</button>
+        </span>
+      </div>
+    </article>`;
+  };
+
+  const refresh = () => {
+    const fresh = liveItem(ctx, item.id);
+    if (fresh) openOffersModal(ctx, fresh);
+  };
+
+  openModal(`Candidatos — ${item.name}`, `<div class="stack">
+    <p class="help-text">Um item, várias opções. Cada candidato tem modelo, loja, preço, frete e link. Escolher aqui <strong>não registra compra</strong>.</p>
+    <div class="cand-budget">${budgetLine}</div>
     <div class="btn-row">
-      <button type="button" class="btn btn-primary btn-sm" id="off-new">${icon('plus')} Oferta manual</button>
+      <button type="button" class="btn btn-primary btn-sm" id="off-new">${icon('plus')} Candidato</button>
       <button type="button" class="btn btn-secondary btn-sm" id="off-link">${icon('link')} Por link</button>
       ${item.selectedOfferId ? '<button type="button" class="btn btn-ghost btn-sm" id="off-clear">Tirar do orçamento</button>' : ''}
     </div>
-    <p class="help-text">Lojas reconhecidas pelo domínio: ${SUPPORTED_STORES.map((s) => s.name).join(', ')}.</p>
-    ${item.offers.length ? `<div class="table-wrap"><table><thead><tr><th>Loja</th><th class="num">Pacote</th><th class="num">Frete</th><th class="num">Por un.</th><th></th></tr></thead><tbody>
-      ${item.offers.map((o) => {
-        const m = getOfferMetrics(o);
-        const check = canSelectOfferForBudget(item, o);
-        return `<tr>
-          <td>${esc(o.store || 'Loja não informada')} ${productLink(o.url)} ${item.selectedOfferId === o.id ? '<span class="badge badge-ok">no orçamento</span>' : ''}
-            ${isDiaperItem(item) && o.diaperSize ? `<span class="badge">${esc(o.diaperSize)}</span>` : ''}</td>
-          <td class="num">${o.packagePriceCents !== null ? formatBRL(o.packagePriceCents) : '—'}<br><small>${o.unitsPerPackage || '?'} un.</small></td>
-          <td class="num">${o.shippingCents === null ? 'a conferir' : o.shippingCents === 0 ? 'grátis' : formatBRL(o.shippingCents)}</td>
-          <td class="num">${m.comparable ? formatBRL(m.unitPriceRawCents) : '—'}</td>
-          <td><div class="btn-row">
-            <button type="button" class="btn btn-primary btn-sm" data-use="${esc(o.id)}" ${check.ok ? '' : 'disabled'}>Usar</button>
-            <button type="button" class="icon-btn" data-edit-off="${esc(o.id)}" aria-label="Editar oferta">${icon('edit')}</button>
-            <button type="button" class="icon-btn danger" data-del-off="${esc(o.id)}" aria-label="Excluir oferta">${icon('trash')}</button>
-          </div>${check.ok ? '' : `<p class="help-text">${esc(check.reason)}</p>`}</td>
-        </tr>`;
-      }).join('')}
-    </tbody></table></div>` : '<p class="help-text">Nenhuma oferta cadastrada.</p>'}
+    ${(item.offers || []).length
+      ? `<div class="cand-list">${item.offers.map(card).join('')}</div>`
+      : '<p class="help-text">Nenhum candidato cadastrado ainda. Cadastre o primeiro com preço e frete para o app comparar os totais.</p>'}
+    <p class="help-text">${isDiaperItem(item) ? 'Fraldas são comparadas pelo preço por unidade.' : 'O “mais barato” considera o preço mais o frete.'} Lojas reconhecidas pelo domínio: ${SUPPORTED_STORES.map((x) => x.name).join(', ')}.</p>
   </div>`, (body, close) => {
-    body.querySelector('#off-new').onclick = () => { close(); openOfferModal(ctx, item, null); };
+    body.querySelector('#off-new').onclick = () => openOfferModal(ctx, item, null);
     body.querySelector('#off-link').onclick = () => { close(); openLinkModal(ctx); };
     body.querySelector('#off-clear')?.addEventListener('click', () => {
-      if (ctx.updateState((s) => { const t = s.enxovalItems.find((x) => x.id === item.id); if (t) t.selectedOfferId = null; })) close();
+      if (ctx.updateState((s) => { const t = s.enxovalItems.find((x) => x.id === item.id); if (t) t.selectedOfferId = null; })) refresh();
     });
     body.querySelectorAll('[data-use]').forEach((b) => {
       b.onclick = () => {
-        if (ctx.updateState((s) => { const t = s.enxovalItems.find((x) => x.id === item.id); if (t) t.selectedOfferId = b.dataset.use; })) close();
+        if (ctx.updateState((s) => { const t = s.enxovalItems.find((x) => x.id === item.id); if (t) t.selectedOfferId = b.dataset.use; })) {
+          refresh();
+          toast('Orçamento passa a seguir este candidato');
+        }
+      };
+    });
+    body.querySelectorAll('[data-fav]').forEach((b) => {
+      b.onclick = () => {
+        if (ctx.updateState((s) => {
+          const t = s.enxovalItems.find((x) => x.id === item.id);
+          const target = t?.offers.find((x) => x.id === b.dataset.fav);
+          if (!target) return;
+          const next = !target.favorite;
+          t.offers.forEach((x) => { x.favorite = false; });
+          target.favorite = next;
+        })) refresh();
       };
     });
     body.querySelectorAll('[data-edit-off]').forEach((b) => {
       b.onclick = () => {
-        const o = item.offers.find((x) => x.id === b.dataset.editOff);
-        if (o) { close(); openOfferModal(ctx, item, o); }
+        const o = (item.offers || []).find((x) => x.id === b.dataset.editOff);
+        if (o) openOfferModal(ctx, item, o);
       };
     });
     body.querySelectorAll('[data-del-off]').forEach((b) => {
       b.onclick = () => {
-        if (!confirmAction('Excluir esta oferta?')) return;
+        if (!confirmAction('Excluir este candidato?')) return;
         if (ctx.updateState((s) => {
           const t = s.enxovalItems.find((x) => x.id === item.id);
           if (!t) return;
           t.offers = t.offers.filter((x) => x.id !== b.dataset.delOff);
           if (t.selectedOfferId === b.dataset.delOff) t.selectedOfferId = null;
-        })) close();
+        })) refresh();
       };
     });
   });
@@ -5711,22 +6126,26 @@ function openOffersModal(ctx, item) {
 
 function openOfferModal(ctx, item, preset) {
   const existing = preset && preset.id ? preset : null;
-  const o = preset || { store: '', url: '', packagePriceCents: null, unitsPerPackage: null, shippingCents: null, diaperSize: item.size || '', reviewConfirmed: false };
+  const o = preset || { name: '', store: '', url: '', packagePriceCents: null, unitsPerPackage: null, shippingCents: null, diaperSize: item.size || '', note: '', favorite: false, reviewConfirmed: false };
   const diaper = isDiaperItem(item);
   const money = (c) => (Number.isInteger(c) ? (c / 100).toFixed(2).replace('.', ',') : '');
-  openModal(existing ? 'Editar oferta' : 'Nova oferta', `<form id="of-form" class="stack" novalidate>
+  openModal(existing ? 'Editar candidato' : 'Novo candidato', `<form id="of-form" class="stack" novalidate>
     ${preset?.store || preset?.url ? `<p class="offer-note">${preset.store ? `Loja reconhecida: <strong>${esc(preset.store)}</strong>.` : 'Loja não reconhecida.'}${preset.short ? ' Link curto: o destino não foi conferido.' : ''} ${productLink(preset.url, 'Ver anúncio')}</p>` : ''}
+    <div class="form-field"><label for="of-name">Modelo ou nome do candidato</label><input id="of-name" type="text" maxlength="80" value="${esc(o.name || '')}" placeholder="ex.: Berço Qmovi Doce Sonho"></div>
     <div class="form-grid">
       <div class="form-field"><label for="of-store">Loja</label><input id="of-store" type="text" value="${esc(o.store)}"></div>
       <div class="form-field"><label for="of-url">Link</label><input id="of-url" type="text" inputmode="url" value="${esc(o.url)}"></div>
       <div class="form-field"><label for="of-price">Preço do pacote (R$)</label><input id="of-price" type="text" value="${esc(money(o.packagePriceCents))}"></div>
-      <div class="form-field"><label for="of-units">Unidades no pacote</label><input id="of-units" type="number" min="1" step="1" value="${o.unitsPerPackage || ''}"></div>
+      <div class="form-field"><label for="of-units">Unidades no pacote</label><input id="of-units" type="number" min="1" step="1" value="${o.unitsPerPackage || ''}" placeholder="1"></div>
       <div class="form-field"><label for="of-ship">Frete (R$; 0 = grátis)</label><input id="of-ship" type="text" value="${esc(money(o.shippingCents))}"></div>
       ${diaper ? `<div class="form-field"><label for="of-size">Tamanho da fralda</label><input id="of-size" type="text" value="${esc(o.diaperSize || '')}" placeholder="RN, P, M"></div>` : ''}
+      <div class="form-field"><label for="of-note">Nota</label><input id="of-note" type="text" maxlength="200" value="${esc(o.note || '')}" placeholder="ex.: lindo, mas caro"></div>
     </div>
     ${diaper ? `<label class="hstack" style="font-size:.82rem"><input type="checkbox" id="of-conf" ${o.reviewConfirmed ? 'checked' : ''}> Confirmei tamanho, unidades, preço e frete no anúncio.</label>` : ''}
+    <label class="hstack" style="font-size:.82rem"><input type="checkbox" id="of-fav" ${o.favorite ? 'checked' : ''}> Marcar como favorito</label>
+    <p class="help-text">O app não consulta lojas nem compra nada: modelo, preço, frete e link são o que você digitar.</p>
     <p class="field-error" id="of-err" role="alert"></p>
-    <div class="btn-row"><button type="submit" class="btn btn-primary">Salvar oferta</button></div>
+    <div class="btn-row"><button type="submit" class="btn btn-primary">Salvar candidato</button></div>
   </form>`, (body, close) => {
     body.querySelector('#of-form').onsubmit = (e) => {
       e.preventDefault();
@@ -5742,23 +6161,31 @@ function openOfferModal(ctx, item, preset) {
       if (units !== null && (!Number.isInteger(units) || units < 1)) { err.textContent = 'Unidades deve ser inteiro positivo.'; return; }
       const rec = {
         id: existing?.id || generateId('off'),
+        name: body.querySelector('#of-name').value.trim().slice(0, 80),
         store: body.querySelector('#of-store').value.trim(),
         url: parsed.valid ? parsed.url : '',
         packagePriceCents: p.empty ? null : p.cents,
         unitsPerPackage: units,
         shippingCents: f.empty ? null : f.cents,
         diaperSize: diaper ? body.querySelector('#of-size').value.trim() : '',
+        note: body.querySelector('#of-note').value.trim().slice(0, 200),
+        favorite: body.querySelector('#of-fav').checked,
         reviewConfirmed: diaper ? body.querySelector('#of-conf').checked : true,
       };
       const ok = ctx.updateState((s) => {
         const t = s.enxovalItems.find((x) => x.id === item.id);
         if (!t) return;
+        if (rec.favorite) t.offers.forEach((x) => { if (x.id !== rec.id) x.favorite = false; });
         if (existing) {
           t.offers = t.offers.map((x) => (x.id === existing.id ? rec : x));
           if (t.selectedOfferId === rec.id && !canSelectOfferForBudget(t, rec).ok) t.selectedOfferId = null;
         } else t.offers.push(rec);
       });
-      if (ok) close();
+      if (ok) {
+        close();
+        const fresh = liveItem(ctx, item.id);
+        if (fresh) openOffersModal(ctx, fresh);
+      }
     };
   });
 }
@@ -6418,6 +6845,9 @@ function renderSettingsView(root, ctx) {
     ['Registros da rotina', state.routineLogs.length],
     ['Vacinas', state.vaccines.length],
     ['Contrações', state.contractions.length],
+    ['Movimentos do bebê', state.movements.length],
+    ['Candidatos no enxoval', state.enxovalItems.reduce((a, i) => a + ((i.offers || []).length), 0)],
+    ['Itens na lista da mala', ((state.birthPlan || {}).bag || []).length],
     ['Memórias', state.memories.length],
     ['Medições de crescimento', state.growth.length],
   ];
@@ -6436,7 +6866,7 @@ function renderSettingsView(root, ctx) {
         <h3>Baixar backup</h3>
         <p class="help-text">Um arquivo JSON com todo o diário. Ele pode conter dados privados sobre a gestação, a rotina e as compras: guarde em local privado.</p>
         <button type="button" class="btn btn-primary" id="btn-export">${icon('download')} Baixar backup JSON</button>
-        <p class="help-text" style="margin-top:.5rem">Versão do formato: ${SCHEMA_VERSION}. Backups antigos (versão 2 e 3) continuam aceitos.</p>
+        <p class="help-text" style="margin-top:.5rem">Versão do formato: ${SCHEMA_VERSION}. Backups das versões 3 a 6 continuam aceitos.</p>
       </section>
 
       <section class="card">
@@ -6513,6 +6943,8 @@ function renderSettingsView(root, ctx) {
             <li>Enxoval: ${st.enxovalItems.length} itens</li>
             <li>Diário da mãe: ${plural(Object.keys(st.careDays).length, 'dia', 'dias')} · glicose: ${st.glucoseReadings.length}</li>
             <li>Rotina: ${st.routineLogs.length} · vacinas: ${st.vaccines.length}</li>
+            <li>Plano de parto: ${['maternity', 'address', 'route', 'teamPhone', 'maternityPhone', 'firstCall'].filter((k) => String((st.birthPlan || {})[k] || '').trim()).length} campo(s) · movimentos do bebê: ${st.movements.length}</li>
+            <li>Candidatos no enxoval: ${st.enxovalItems.reduce((a, i) => a + ((i.offers || []).length), 0)}</li>
           </ul>
           <button type="button" class="btn btn-danger" id="btn-confirm-import">Substituir os dados atuais</button>
         </div>`;
@@ -7229,7 +7661,7 @@ return { renderMemoriasView };
 __m['js/quickEntry.js'] = (function () {
 /* Lançamento rápido — chat local, sem IA externa, sem dependências.
    Interpreta frases curtas, pergunta só o que falta e só salva após confirmação. */
-const { todayLocalISO, nowTimeHM, GLUCOSE_CONTEXTS, formatDuration, litersLabel, timeToMinutes, plural } = __m['js/calculations.js'];
+const { todayLocalISO, nowTimeHM, GLUCOSE_CONTEXTS, formatDuration, litersLabel, timeToMinutes, calculateGestationalAge, plural } = __m['js/calculations.js'];
 const { escapeHtml: esc, toast, openModal } = __m['js/components.js'];
 const { icon } = __m['js/icons.js'];
 const { generateId } = __m['js/state.js'];
@@ -7385,6 +7817,10 @@ function suggestChips(state, now = new Date()) {
   if (hour >= 5 && hour < 11 && glucoseToday.length === 0) {
     out.push({ label: 'Glicose em jejum', text: 'glicose ', caret: 8, icon: 'chart' });
   }
+  const ga = state.gestationRef ? calculateGestationalAge(state.gestationRef, today) : null;
+  if (ga && ga.weeks >= 24) {
+    out.push({ label: 'Senti o bebê mexer', text: 'senti o bebe mexer', send: true, icon: 'baby' });
+  }
   if (state.activeSleep) {
     out.push({ label: 'Acordou agora', text: 'acordou agora', send: true, icon: 'sun' });
   } else if (sinceMamada !== null && sinceMamada >= 180) {
@@ -7525,6 +7961,29 @@ const INTENTS = {
     },
     commit(ctx, v) {
       return addWater(ctx, v.ml);
+    },
+  },
+
+  movimento: {
+    label: 'Movimento do bebê',
+    icon: 'baby',
+    accent: 'rose',
+    slots: [],
+    defs: {},
+    detect(text) {
+      const t = norm(text);
+      if (!/mexeu|mexer|mexendo|chut|pontape|moviment|se mexendo/.test(t)) return null;
+      return { time: parseTime(text) || nowTimeHM() };
+    },
+    title: 'Registrar movimento',
+    summary(v) {
+      return [['Movimento', 'senti o bebê mexer'], ['Hora', timeLabel(v.time)]];
+    },
+    commit(ctx, v) {
+      const rec = { id: generateId('mov'), date: todayLocalISO(), time: v.time || nowTimeHM() };
+      const ok = ctx.updateState((s) => s.movements.push(rec));
+      if (ok) toast('Movimento registrado', { label: 'Desfazer', run: () => ctx.updateState((s) => { s.movements = s.movements.filter((m) => m.id !== rec.id); }) });
+      return ok;
     },
   },
 
@@ -7747,7 +8206,7 @@ const INTENTS = {
   },
 };
 
-const INTENT_ORDER = ['enxoval', 'tarefa', 'glicose', 'agua', 'mamada', 'troca', 'banho', 'sono', 'anotacao'];
+const INTENT_ORDER = ['enxoval', 'tarefa', 'glicose', 'agua', 'movimento', 'mamada', 'troca', 'banho', 'sono', 'anotacao'];
 
 /* ------------------------------ motor ------------------------------ */
 
@@ -8184,7 +8643,7 @@ function bindPanel() {
     }
     if (chip.dataset.fallback === 'pick') {
       ui.fallback = null;
-      bot('Escreva o registro. Exemplos: “glicose 102”, “bebi 500 ml”, “mamou 15:40”, “troquei a fralda”, “tarefa comprar fralda” e “comprei 2 pacotes de fralda P por 60”.');
+      bot('Escreva o registro. Exemplos: “glicose 102”, “bebi 500 ml”, “senti o bebê mexer”, “mamou 15:40”, “troquei a fralda”, “tarefa comprar fralda” e “comprei 2 pacotes de fralda P por 60”.');
       return renderPanel();
     }
     const text = chip.dataset.suggest || '';
@@ -8211,7 +8670,7 @@ function open() {
   document.body.style.overflow = 'hidden';
   if (!ui.seeded) {
     ui.seeded = true;
-    bot('Oi! Escreva do seu jeito — eu pergunto o que faltar e você confirma antes de salvar.<span class="qe-small">glicose 102 · bebi 500 ml · mamou 15:40 · troquei a fralda · link de loja</span>');
+    bot('Oi! Escreva do seu jeito — eu pergunto o que faltar e você confirma antes de salvar.<span class="qe-small">glicose 102 · bebi 500 ml · senti o bebê mexer · mamou 15:40 · troquei a fralda · link de loja</span>');
   }
   renderPanel();
   els.input.focus({ preventScroll: true });
